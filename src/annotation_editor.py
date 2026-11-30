@@ -7,7 +7,20 @@ import tempfile
 import uuid
 from pathlib import Path
 
-CATEGORIES = {'pothole', 'shadow', 'repaired_patch', 'manhole', 'ordinary_road'}
+CATEGORIES = {
+    'pothole',
+    'shadow',
+    'repaired_patch',
+    'manhole',
+    'manhole_cover',
+    'road_crack',
+    'crack',
+    'road_marking',
+    'water_reflection',
+    'ordinary_road',
+    'ordinary_background',
+    'other_confusing',
+}
 
 
 def editor_boxes(annotation):
@@ -51,7 +64,9 @@ def apply_editor_boxes(annotation, boxes, width, height):
 
 
 def update_inventory(path: Path, image_id: str, updates: dict):
-    """Publish a complete CSV atomically; preserve existing columns and other rows."""
+    """Publish a complete CSV atomically; preserve existing columns, line endings, and other rows."""
+    raw_bytes = path.read_bytes() if path.exists() else b""
+    lineterm = "\r\n" if b"\r\n" in raw_bytes else "\n"
     with path.open(newline='', encoding='utf-8') as file:
         reader = csv.DictReader(file)
         fields = list(reader.fieldnames or [])
@@ -64,7 +79,7 @@ def update_inventory(path: Path, image_id: str, updates: dict):
         with tempfile.NamedTemporaryFile(mode='w', newline='', encoding='utf-8',
                 dir=path.parent, suffix='.part', delete=False) as file:
             name = file.name
-            writer = csv.DictWriter(file, fieldnames=fields)
+            writer = csv.DictWriter(file, fieldnames=fields, lineterminator=lineterm)
             writer.writeheader(); writer.writerows(rows)
         os.replace(name, path)
     finally:

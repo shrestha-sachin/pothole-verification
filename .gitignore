@@ -14,6 +14,7 @@ data/annotated/local/*/images/
 
 # Regeneratable model draft proposals & temporary staging
 data/manifests/assisted_proposals.json
+data/manifests/*_ai_proposals.json
 **/.tmp_candidates/
 
 # Model weights and training runs (keep .meta.json provenance sidecars tracked)
@@ -35,6 +36,11 @@ weights/
 checkpoints/
 
 # Runtime results & local databases (keep concise Markdown/JSON reports committable)
+results/cache/
+results/contributions_staging/
+results/redacted/
+results/annotated_videos/
+results/evidence/
 results/predictions/
 results/evaluations/
 results/reports/*
@@ -58,7 +64,14 @@ __pycache__/
 htmlcov/
 *.egg-info/
 dist/
+!frontend/dist/
 build/
+
+# Frontend (Node / Vite / TypeScript; keep built frontend/dist/ committable)
+frontend/node_modules/
+frontend/.vite/
+*.tsbuildinfo
+npm-debug.log*
 
 # Secrets & environment variables
 .env

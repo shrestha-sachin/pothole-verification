@@ -34,10 +34,23 @@
       "h": 37,
       "_editor_id": "f826e469-b5f8-4d02-ad47-771c7285f610",
       "subtype": "repaired_patch"
+    },
+    {
+      "x": 1734,
+      "y": 1408,
+      "w": 314,
+      "h": 128,
+      "gt_event_id": "",
+      "_editor_id": "box_1795670204871_bzz9h",
+      "subtype": "repaired_patch"
     }
   ],
   "annotation_version": 1,
   "ground_truth_verified": false,
   "video_id": "",
-  "standardized_id": "mapillary_1003293847370487"
+  "standardized_id": "mapillary_1003293847370487",
+  "_revision": 2,
+  "unsuitable": false,
+  "unsuitable_reason": "",
+  "negative_subcategory": ""
 }

@@ -128,3 +128,33 @@ Builds `data/processed/detector/` and `data/manifests/master_manifest.csv` deter
 - Held-out `test` images (RDD2022 USA) and held-out test video (`local_smartphone_video_0002.mp4`) are never used for training, hyperparameter tuning, or hard-negative mining.
 - Frames from the same driving session or video stay in the same split.
 - Unreviewed frames are excluded and never treated as negative examples.
+
+
+---
+
+## Municipal-Grade Web Platform (`RoadLens Municipal`)
+
+In addition to the CLI pipelines and legacy Streamlit utilities, this repository includes a unified municipal road intelligence platform powered by a Starlette REST API (`src/api/`) and React 19 + TypeScript workspace (`frontend/`).
+
+### Launch the Unified Platform
+
+```bash
+python scripts/run_platform.py --host 127.0.0.1 --port 8000
+```
+
+Then open `http://127.0.0.1:8000` in your browser.
+
+### Frontend Development Workflow
+
+```bash
+cd frontend
+npm install
+npm run build   # Outputs optimized bundle into frontend/dist/ served by run_platform.py
+```
+
+### Workspaces & Architecture
+- **Operations (`Municipal Inspector`):** Operations Overview, Field Inspections with non-blocking background job tracking, Inspection Reports registry with slide-over evidence verification drawer & CSV/GeoJSON/printable exports, interactive Leaflet Infrastructure Map with GPS provenance tags, dark-stage Annotation Studio (bounding-box editing, AI draft proposals, license plate redaction, video frame timeline), and Contributor Review Queue.
+- **Public (`Public Contributor`):** Plain-language road defect submission, visual recognition practice quiz, staged upload with privacy consent, guided labeling, and redaction masking.
+- **Research & Admin (`Research Admin`):** Frozen dataset & manifest explorer, model checkpoint registry, Experiments A–E benchmarks, live Capstone Policy A/B/C video evaluator, hard-negative staging queue, `dashboard_settings.json` management, security posture & audit logs.
+
+See [docs/PLATFORM_ARCHITECTURE.md](docs/PLATFORM_ARCHITECTURE.md) for the full architecture rationale and production readiness checklist.

@@ -13,12 +13,12 @@ from pathlib import Path
 
 
 DEFAULT_SETTINGS = {
-    "detector_path": "models/detector/yolo26x_us_v5_960.pt",
+    "detector_path": "models/detector/yolo11n_exp_c.pt",
     "verifier_path": "models/verifier/verifier_v1.pt",
     "detector_conf": 0.35,
     "detector_iou": 0.45,
     "sample_fps": 5.0,
-    "imgsz": 640,
+    "imgsz": 960,
     "min_obs": 2,
     "temporal_window": 5,
     "verifier_threshold": 0.5,

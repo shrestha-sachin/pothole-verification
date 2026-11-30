@@ -1,0 +1,61 @@
+/* RoadLens Municipal Design System Tokens */
+:root {
+  --rl-navy: #142B45;
+  --rl-navy-hover: #1C3A5E;
+  --rl-blue: #2563EB;
+  --rl-blue-hover: #1D4ED8;
+  --rl-blue-soft: #EFF6FF;
+  --rl-bg: #F7F9FC;
+  --rl-surface: #FFFFFF;
+  --rl-surface-muted: #F1F5F9;
+  --rl-surface-stage: #0F172A;
+  --rl-stage-panel: #162238;
+  --rl-text-primary: #172033;
+  --rl-text-secondary: #475569; /* >= 4.5:1 WCAG AA on #FFFFFF and #F7F9FC */
+  --rl-text-muted: #64748B;
+  --rl-text-on-dark: #F8FAFC;
+  --rl-border: #E2E8F0;
+  --rl-border-strong: #CBD5E1;
+
+  --rl-success: #15803D;
+  --rl-success-bg: #F0FDF4;
+  --rl-success-border: #BBF7D0;
+
+  --rl-warning: #B45309;
+  --rl-warning-bg: #FFFBEB;
+  --rl-warning-border: #FDE68A;
+
+  --rl-critical: #B91C1C;
+  --rl-critical-bg: #FEF2F2;
+  --rl-critical-border: #FECACA;
+
+  --rl-info: #1D4ED8;
+  --rl-info-bg: #EFF6FF;
+  --rl-info-border: #BFDBFE;
+
+  /* Label colors for annotation ontology */
+  --lbl-pothole: #EF4444;
+  --lbl-shadow: #A855F7;
+  --lbl-repaired-patch: #3B82F6;
+  --lbl-manhole: #10B981;
+  --lbl-crack: #F97316;
+  --lbl-road-marking: #14B8A6;
+  --lbl-water-reflection: #0EA5E9;
+  --lbl-ordinary-road: #EAB308;
+  --lbl-other-confusing: #D946EF;
+
+  --rl-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --rl-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --rl-radius-sm: 4px;
+  --rl-radius-md: 6px;
+  --rl-radius-lg: 8px;
+
+  --rl-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --rl-shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --rl-shadow-drawer: -4px 0 24px rgba(15, 23, 42, 0.14);
+
+  --rl-nav-width: 248px;
+  --rl-nav-collapsed-width: 64px;
+  --rl-header-height: 56px;
+}

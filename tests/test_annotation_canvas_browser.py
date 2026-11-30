@@ -22,8 +22,14 @@ def test_canvas_draw_select_resize_zoom_undo_and_button_hit_areas():
     data='data:image/png;base64,'+base64.b64encode(output.getvalue()).decode()
     try:
         with playwright.sync_playwright() as p:
-            try: browser=p.chromium.launch(headless=True)
-            except playwright.Error as exc: pytest.skip(f'Chromium unavailable: {exc}')
+            chrome_path = Path('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
+            try:
+                browser = p.chromium.launch(headless=True)
+            except playwright.Error as exc:
+                if chrome_path.exists():
+                    browser = p.chromium.launch(executable_path=str(chrome_path), headless=True)
+                else:
+                    pytest.skip(f'Chromium unavailable: {exc}')
             page=browser.new_page(viewport={'width':1200,'height':900})
             errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
             page.goto(f'http://127.0.0.1:{server.server_port}/index.html')

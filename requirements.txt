@@ -13,7 +13,13 @@ pandas>=2.0
 requests>=2.31
 urllib3>=2.0
 
-# Dashboards
+# Web Platform API & Server
+starlette>=0.45
+uvicorn>=0.32
+python-multipart>=0.0.18
+httpx>=0.27
+
+# Legacy Streamlit Dashboards (retained for compatibility)
 streamlit>=1.45
 
 # Configuration

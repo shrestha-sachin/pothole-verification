@@ -5,7 +5,7 @@
   "image_height": 1536,
   "review_status": "reviewed",
   "shadows_present": false,
-  "patches_present": false,
+  "patches_present": true,
   "manholes_present": false,
   "uncertain": false,
   "notes": "",
@@ -39,5 +39,9 @@
   "annotation_version": 1,
   "ground_truth_verified": false,
   "video_id": "",
-  "standardized_id": "mapillary_1028727661471617"
+  "standardized_id": "mapillary_1028727661471617",
+  "_revision": 2,
+  "unsuitable": false,
+  "unsuitable_reason": "",
+  "negative_subcategory": ""
 }

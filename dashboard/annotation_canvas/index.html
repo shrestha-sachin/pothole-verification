@@ -5,10 +5,10 @@
 </style></head><body>
 <div id="app">
 <div class="toolbar" role="toolbar" aria-label="Annotation tools">
-<button id="draw" aria-pressed="true" title="Draw boxes (D)"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1"/><path d="M2 5h6M5 2v6"/></svg><span class="tooltext">Draw</span></button>
+<button id="draw" aria-pressed="true" title="Draw boxes (B or D)"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1"/><path d="M2 5h6M5 2v6"/></svg><span class="tooltext">Draw</span></button>
 <button id="select" aria-pressed="false" title="Select, move and resize boxes (V)"><svg viewBox="0 0 24 24"><path d="m5 3 14 9-7 1-3 7z"/></svg><span class="tooltext">Select</span></button>
 <button id="pan" aria-pressed="false" title="Pan image (H). Hold Space temporarily."><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18m-12-6 3-3 3 3m-9 3-3 3 3 3m12-6 3 3-3 3m-12 3 3 3 3-3"/></svg><span class="tooltext">Pan</span></button>
-<select id="category" aria-label="Box category"><option value="pothole">Pothole</option><option value="shadow">Shadow</option><option value="repaired_patch">Repaired patch</option><option value="manhole">Manhole</option><option value="ordinary_road">Ordinary road</option></select>
+<select id="category" aria-label="Box category"><option value="pothole">Pothole</option><option value="shadow">Shadow</option><option value="repaired_patch">Repaired patch</option><option value="manhole">Manhole</option><option value="crack">Road crack</option><option value="road_marking">Road marking</option><option value="water_reflection">Water / reflection</option><option value="ordinary_road">Ordinary road</option><option value="other_confusing">Other confusing</option></select>
 <span class="separator"></span>
 <button id="undo" title="Undo (Ctrl/Cmd+Z)" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M8 5 3 10l5 5M3 10h10a7 7 0 0 1 7 7"/></svg></button>
 <button id="redo" title="Redo (Ctrl/Cmd+Shift+Z)" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="m16 5 5 5-5 5m5-5H11a7 7 0 0 0-7 7"/></svg></button>

@@ -1,0 +1,229 @@
+{
+  "segment": "segment_004",
+  "cleaned_at": "2026-11-27T00:07:18.630832+00:00",
+  "initial_image_count": 683,
+  "retained_count": 632,
+  "protected_reviewed_retained": [
+    "10075104355920922"
+  ],
+  "deleted_count": 51,
+  "deleted_file_counts": {
+    "raw_images": 51,
+    "vlm_caches": 51,
+    "shared_thumbs": 51,
+    "transient_sheets": 6
+  },
+  "total_files_deleted": 159,
+  "bytes_reclaimed": 50051465,
+  "mb_reclaimed": 47.73,
+  "deletion_reason_counts": {
+    "pruned_weak_or_coarse_unlocalized_noise": 51
+  },
+  "orphans_remaining": 0,
+  "deleted_ids_by_reason": [
+    {
+      "image_id": "1014612805738408",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "143311141113877",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "161530912507906",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "187022013278178",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "1930311984371315",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "1943624302442383",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "198340928784516",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "200845852113264",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "2011474955666302",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "209966540939593",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "215469970130434",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "219007293078336",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "225139659413981",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "275836004258686",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "2914332022149196",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "2926690810900119",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "294954632113410",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "295849552248848",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "298789295217189",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "3002767240048758",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "311765377123694",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "311865813852576",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "316507759882759",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "3195495720606791",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "332090705009705",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "3730972503860991",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "380421896602392",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "4122964097764624",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "4182689011751176",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "4310411735656676",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "475518133744449",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "481579089588998",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "482618656188360",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "499966284545912",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "505023037349597",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "510865326610790",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "512332756615595",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "537238377285606",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "568183367921122",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "574848930586011",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "618942409065004",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "676579568339400",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "799154744069724",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "809610046329028",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "843715103207902",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "846316489570076",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "848069609423866",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "924248798370661",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "938111383428045",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "943190803139533",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    },
+    {
+      "image_id": "990112819927794",
+      "reason": "pruned_weak_or_coarse_unlocalized_noise"
+    }
+  ]
+}

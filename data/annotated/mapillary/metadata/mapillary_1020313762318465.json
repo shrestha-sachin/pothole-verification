@@ -5,7 +5,7 @@
   "image_height": 1536,
   "review_status": "reviewed",
   "shadows_present": false,
-  "patches_present": false,
+  "patches_present": true,
   "manholes_present": false,
   "uncertain": false,
   "notes": "",
@@ -50,10 +50,23 @@
       "h": 35,
       "_editor_id": "c4c42778-8519-4da3-b93d-5c35c8e157c2",
       "subtype": "repaired_patch"
+    },
+    {
+      "x": 1608,
+      "y": 1201,
+      "w": 143,
+      "h": 85,
+      "gt_event_id": "",
+      "_editor_id": "box_1795670279462_svp42",
+      "subtype": "repaired_patch"
     }
   ],
   "annotation_version": 1,
   "ground_truth_verified": false,
   "video_id": "",
-  "standardized_id": "mapillary_1020313762318465"
+  "standardized_id": "mapillary_1020313762318465",
+  "_revision": 2,
+  "unsuitable": false,
+  "unsuitable_reason": "",
+  "negative_subcategory": ""
 }

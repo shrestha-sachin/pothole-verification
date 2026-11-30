@@ -6,10 +6,19 @@
   "review_status": "reviewed",
   "shadows_present": false,
   "patches_present": false,
-  "manholes_present": false,
+  "manholes_present": true,
   "uncertain": false,
   "notes": "",
-  "pothole_boxes": [],
+  "pothole_boxes": [
+    {
+      "x": 704,
+      "y": 1032,
+      "w": 49,
+      "h": 17,
+      "gt_event_id": "",
+      "_editor_id": "box_1795670265758_wlwci"
+    }
+  ],
   "negative_regions": [
     {
       "x": 1741,
@@ -23,5 +32,9 @@
   "annotation_version": 1,
   "ground_truth_verified": false,
   "video_id": "",
-  "standardized_id": "mapillary_1012857239728280"
+  "standardized_id": "mapillary_1012857239728280",
+  "_revision": 3,
+  "unsuitable": false,
+  "unsuitable_reason": "",
+  "negative_subcategory": ""
 }

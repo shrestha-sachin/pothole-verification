@@ -37,7 +37,19 @@ from pathlib import Path
 ANNOTATION_VERSION = 1
 
 VALID_STATUSES = {"unreviewed", "reviewed", "uncertain"}
-VALID_NEGATIVE_SUBTYPES = {"shadow", "repaired_patch", "manhole", "ordinary_road"}
+VALID_NEGATIVE_SUBTYPES = {
+    "shadow",
+    "repaired_patch",
+    "manhole",
+    "manhole_cover",
+    "road_crack",
+    "crack",
+    "road_marking",
+    "water_reflection",
+    "ordinary_road",
+    "ordinary_background",
+    "other_confusing",
+}
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 ANNOTATIONS_ROOT = PROJECT_ROOT / "data" / "annotations"
@@ -69,6 +81,8 @@ def load(image_id: str, source: str | None = None) -> dict:
         data.setdefault("pothole_boxes", [])
         data.setdefault("negative_regions", [])
         data.setdefault("annotation_version", ANNOTATION_VERSION)
+        data.setdefault("_revision", 1)
+        data.setdefault("unsuitable", False)
         return data
     return _empty(image_id)
 
@@ -84,10 +98,12 @@ def _empty(image_id: str) -> dict:
         "patches_present": False,
         "manholes_present": False,
         "uncertain": False,
+        "unsuitable": False,
         "notes": "",
         "pothole_boxes": [],
         "negative_regions": [],
         "annotation_version": ANNOTATION_VERSION,
+        "_revision": 1,
     }
 
 
