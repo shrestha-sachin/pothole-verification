@@ -22,13 +22,13 @@
   "hint_date": "",
   "days_from_hint": "",
   "geographic_overlap_flag": false,
-  "annotation_source": "ai_generated",
-  "model_name": "grok-4.20-0309-non-reasoning + gemini-4-hydrogen-visual-review",
-  "model_version": "vlm-tiled-roi-v1",
-  "review_status": "unreviewed",
-  "requires_human_review": true,
+  "annotation_source": "human_reviewed",
+  "model_name": "yolo26x_us_v5_960.pt",
+  "model_version": "yolo26x_us_v5_960",
+  "review_status": "reviewed",
+  "requires_human_review": false,
   "requires_manual_localization": false,
-  "triage_bucket": "strong_pothole_candidate",
+  "triage_bucket": "no_detected_potholes",
   "road_visible": true,
   "pavement_wet": false,
   "pavement_condition": "dry",
@@ -38,35 +38,67 @@
   "quality_flags": [],
   "laplacian_var": 504.61,
   "brightness_mean": 112.29,
-  "shadows_present": false,
+  "shadows_present": true,
   "patches_present": false,
-  "manholes_present": false,
+  "manholes_present": true,
   "uncertain": false,
   "unsuitable": false,
   "unsuitable_reason": "",
   "negative_subcategory": "",
   "notes": "Visually verified strong lane pothole.",
-  "pothole_boxes": [],
-  "negative_regions": [],
-  "draft_ai_boxes": [
+  "pothole_boxes": [
     {
-      "id": "ai_mapillary_1305298613351071_0",
-      "category": "pothole",
-      "x": 907,
-      "y": 1796,
-      "w": 524,
-      "h": 107,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning + gemini-4-hydrogen-visual-review",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": true,
-      "note": "Large rough jagged pothole in foreground lane"
+      "x": 1065,
+      "y": 1866,
+      "w": 391,
+      "h": 133,
+      "gt_event_id": "",
+      "_editor_id": "box_1796080624443_f5c8b"
     }
   ],
+  "negative_regions": [
+    {
+      "x": 1947,
+      "y": 1583,
+      "w": 146,
+      "h": 37,
+      "gt_event_id": "",
+      "_editor_id": "box_1796080635532_rpu2q",
+      "subtype": "shadow"
+    },
+    {
+      "x": 1676,
+      "y": 1549,
+      "w": 123,
+      "h": 45,
+      "gt_event_id": "",
+      "_editor_id": "box_1796080636555_aj87q",
+      "subtype": "shadow"
+    },
+    {
+      "x": 988,
+      "y": 1555,
+      "w": 152,
+      "h": 50,
+      "gt_event_id": "",
+      "_editor_id": "box_1796080640739_adpir",
+      "subtype": "manhole"
+    },
+    {
+      "x": 1381,
+      "y": 1497,
+      "w": 124,
+      "h": 20,
+      "gt_event_id": "",
+      "_editor_id": "box_1796080641771_1ndx2",
+      "subtype": "manhole"
+    }
+  ],
+  "draft_ai_boxes": [],
   "annotation_version": 1,
   "ground_truth_verified": false,
   "video_id": "",
-  "_revision": 1
+  "_revision": 2,
+  "ai_draft_source": "ai_generated",
+  "split": "train"
 }

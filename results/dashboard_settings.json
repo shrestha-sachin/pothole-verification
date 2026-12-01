@@ -1,0 +1,14 @@
+{
+  "detector_path": "models/detector/yolo26x_us_v5_960.pt",
+  "verifier_path": "models/verifier/verifier_v1.pt",
+  "detector_conf": 0.35,
+  "detector_iou": 0.45,
+  "sample_fps": 5.0,
+  "imgsz": 960,
+  "min_obs": 2,
+  "temporal_window": 5,
+  "verifier_threshold": 0.5,
+  "tracking": true,
+  "generate_clips": false,
+  "research_tools": false
+}

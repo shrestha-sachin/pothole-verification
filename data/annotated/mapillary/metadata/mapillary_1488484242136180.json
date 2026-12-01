@@ -22,13 +22,13 @@
   "hint_date": "",
   "days_from_hint": "",
   "geographic_overlap_flag": false,
-  "annotation_source": "ai_generated",
-  "model_name": "grok-4.20-0309-non-reasoning",
-  "model_version": "vlm-tiled-roi-v1",
-  "review_status": "unreviewed",
-  "requires_human_review": true,
+  "annotation_source": "human_reviewed",
+  "model_name": "yolo26x_us_v5_960.pt",
+  "model_version": "yolo26x_us_v5_960",
+  "review_status": "reviewed",
+  "requires_human_review": false,
   "requires_manual_localization": false,
-  "triage_bucket": "strong_pothole_candidate",
+  "triage_bucket": "uncertain_detection",
   "road_visible": true,
   "pavement_wet": false,
   "pavement_condition": "dry",
@@ -46,57 +46,111 @@
   "unsuitable_reason": "",
   "negative_subcategory": "crack",
   "notes": "",
-  "pothole_boxes": [],
+  "pothole_boxes": [
+    {
+      "x": 1973,
+      "y": 2417,
+      "w": 84,
+      "h": 41,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081202480_0_6gi3"
+    },
+    {
+      "x": 1092,
+      "y": 2360,
+      "w": 114,
+      "h": 49,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081202480_1_xs66"
+    },
+    {
+      "x": 1792,
+      "y": 2258,
+      "w": 66,
+      "h": 27,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081207496_5u0fu"
+    },
+    {
+      "x": 1920,
+      "y": 2358,
+      "w": 107,
+      "h": 33,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081209303_w8ssj"
+    },
+    {
+      "x": 2107,
+      "y": 2360,
+      "w": 58,
+      "h": 41,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081210271_4787b"
+    },
+    {
+      "x": 1472,
+      "y": 2125,
+      "w": 44,
+      "h": 27,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081213128_kjv9i"
+    },
+    {
+      "x": 1288,
+      "y": 2277,
+      "w": 43,
+      "h": 27,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081215023_brd4n"
+    },
+    {
+      "x": 1427,
+      "y": 2228,
+      "w": 36,
+      "h": 23,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081216031_ukklh"
+    },
+    {
+      "x": 2303,
+      "y": 2254,
+      "w": 189,
+      "h": 55,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081221888_md6yn"
+    }
+  ],
   "negative_regions": [],
   "draft_ai_boxes": [
     {
-      "id": "ai_mly_1488484242136180_0",
+      "id": "ai_mapillary_1488484242136180_0",
       "category": "pothole",
-      "x": 1693,
-      "y": 2304,
-      "w": 1123,
-      "h": 336,
+      "x": 1973,
+      "y": 2417,
+      "w": 84,
+      "h": 41,
       "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Large irregular area of broken and sunken asphalt with multiple cavities and spalled edges visible in the foreground and mid-ground of the road surface."
+      "model_name": "yolo26x_us_v5_960.pt",
+      "model_version": "yolo26x_us_v5_960",
+      "confidence": 0.3637
     },
     {
-      "id": "ai_mly_1488484242136180_1",
+      "id": "ai_mapillary_1488484242136180_1",
       "category": "pothole",
-      "x": 889,
-      "y": 2204,
-      "w": 631,
-      "h": 218,
+      "x": 1092,
+      "y": 2360,
+      "w": 114,
+      "h": 49,
       "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Large irregular area of broken and sunken asphalt with jagged edges and debris in the center of the road."
-    },
-    {
-      "id": "ai_mly_1488484242136180_2",
-      "category": "crack",
-      "x": 468,
-      "y": 2136,
-      "w": 1520,
-      "h": 235,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Network of interconnected cracks and spalling across the pavement surface."
+      "model_name": "yolo26x_us_v5_960.pt",
+      "model_version": "yolo26x_us_v5_960",
+      "confidence": 0.2629
     }
   ],
   "annotation_version": 1,
   "ground_truth_verified": false,
   "video_id": "",
-  "_revision": 1
+  "_revision": 2,
+  "ai_draft_source": "ai_generated",
+  "split": "train"
 }

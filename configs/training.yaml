@@ -1,7 +1,7 @@
 # Canonical training, preprocessing, and controlled experiment configurations
 seed: 42
 
-active_experiment: exp_b_roi_90_10
+active_experiment: exp_f_balanced_50_50
 
 experiments:
   exp_a_full_90_10:
@@ -44,6 +44,14 @@ experiments:
     positive_ratio: 0.80
     hard_negative_ratio: 0.16
     ordinary_negative_ratio: 0.04
+  exp_f_balanced_50_50:
+    description: "Experiment F: Balanced 50% positive / 40% hard-neg / 10% ordinary-neg composition at 960 ROI"
+    preprocessing: roi
+    tile_wide_roi: false
+    imgsz: 960
+    positive_ratio: 0.50
+    hard_negative_ratio: 0.40
+    ordinary_negative_ratio: 0.10
 
 # Source-aware Road ROI coordinates [x1, y1, x2, y2] calibrated from training bounding-box distributions
 source_rois:

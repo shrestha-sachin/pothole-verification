@@ -22,13 +22,13 @@
   "hint_date": "",
   "days_from_hint": "",
   "geographic_overlap_flag": false,
-  "annotation_source": "ai_generated",
-  "model_name": "grok-4.20-0309-non-reasoning",
-  "model_version": "vlm-tiled-roi-v1",
-  "review_status": "unreviewed",
-  "requires_human_review": true,
+  "annotation_source": "human_reviewed",
+  "model_name": "yolo26x_us_v5_960.pt",
+  "model_version": "yolo26x_us_v5_960",
+  "review_status": "reviewed",
+  "requires_human_review": false,
   "requires_manual_localization": true,
-  "triage_bucket": "strong_pothole_candidate",
+  "triage_bucket": "high_conf_candidate",
   "road_visible": true,
   "pavement_wet": false,
   "pavement_condition": "dry",
@@ -46,42 +46,35 @@
   "unsuitable_reason": "",
   "negative_subcategory": "",
   "notes": "",
-  "pothole_boxes": [],
+  "pothole_boxes": [
+    {
+      "x": 1842,
+      "y": 1201,
+      "w": 59,
+      "h": 31,
+      "gt_event_id": "",
+      "_editor_id": "box_1796078490508_0_1h5m"
+    }
+  ],
   "negative_regions": [],
   "draft_ai_boxes": [
     {
-      "id": "ai_mly_481613066490751_0",
+      "id": "ai_mapillary_481613066490751_0",
       "category": "pothole",
-      "x": 1780,
-      "y": 1319,
-      "w": 256,
-      "h": 97,
+      "x": 1842,
+      "y": 1201,
+      "w": 59,
+      "h": 31,
       "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Genuine open asphalt cavity with broken edges and depth visible in the center of the road surface."
-    },
-    {
-      "id": "ai_mly_481613066490751_1",
-      "category": "pothole",
-      "x": 616,
-      "y": 1254,
-      "w": 331,
-      "h": 65,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": false,
-      "verified_by_visual_audit": false,
-      "note": "Irregular shaped open cavity with broken edges and visible depth in the asphalt pavement."
+      "model_name": "yolo26x_us_v5_960.pt",
+      "model_version": "yolo26x_us_v5_960",
+      "confidence": 0.4032
     }
   ],
   "annotation_version": 1,
   "ground_truth_verified": false,
   "video_id": "",
-  "_revision": 1
+  "_revision": 2,
+  "ai_draft_source": "ai_generated",
+  "split": "val"
 }

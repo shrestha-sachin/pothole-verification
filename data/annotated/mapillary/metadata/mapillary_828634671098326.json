@@ -22,13 +22,13 @@
   "hint_date": "",
   "days_from_hint": "",
   "geographic_overlap_flag": false,
-  "annotation_source": "ai_generated",
-  "model_name": "grok-4.20-0309-non-reasoning",
-  "model_version": "vlm-tiled-roi-v1",
-  "review_status": "unreviewed",
-  "requires_human_review": true,
+  "annotation_source": "human_reviewed",
+  "model_name": "yolo26x_us_v5_960.pt",
+  "model_version": "yolo26x_us_v5_960",
+  "review_status": "reviewed",
+  "requires_human_review": false,
   "requires_manual_localization": false,
-  "triage_bucket": "strong_pothole_candidate",
+  "triage_bucket": "no_detected_potholes",
   "road_visible": true,
   "pavement_wet": false,
   "pavement_condition": "dry",
@@ -46,42 +46,62 @@
   "unsuitable_reason": "",
   "negative_subcategory": "",
   "notes": "",
-  "pothole_boxes": [],
-  "negative_regions": [],
-  "draft_ai_boxes": [
+  "pothole_boxes": [
     {
-      "id": "ai_mly_828634671098326_0",
-      "category": "pothole",
-      "x": 423,
-      "y": 697,
-      "w": 268,
-      "h": 66,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Large irregular crack network with spalled broken edges and sunken appearance in the center of the lane ahead."
+      "x": 1058,
+      "y": 787,
+      "w": 62,
+      "h": 51,
+      "gt_event_id": "",
+      "_editor_id": "box_1796085374669_ebbyf"
     },
     {
-      "id": "ai_mly_828634671098326_1",
-      "category": "pothole",
-      "x": 1564,
-      "y": 757,
-      "w": 155,
-      "h": 30,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Genuine open pothole with broken edges visible in the asphalt near the curb."
+      "x": 1149,
+      "y": 762,
+      "w": 85,
+      "h": 44,
+      "gt_event_id": "",
+      "_editor_id": "box_1796085375564_x92ca"
+    },
+    {
+      "x": 941,
+      "y": 749,
+      "w": 57,
+      "h": 48,
+      "gt_event_id": "",
+      "_editor_id": "box_1796085377004_c5bty"
+    },
+    {
+      "x": 1050,
+      "y": 748,
+      "w": 81,
+      "h": 42,
+      "gt_event_id": "",
+      "_editor_id": "box_1796085378005_0knm8"
+    },
+    {
+      "x": 223,
+      "y": 680,
+      "w": 82,
+      "h": 35,
+      "gt_event_id": "",
+      "_editor_id": "box_1796085381541_7m3m1"
+    },
+    {
+      "x": 960,
+      "y": 813,
+      "w": 41,
+      "h": 23,
+      "gt_event_id": "",
+      "_editor_id": "box_1796085386806_xk9gn"
     }
   ],
+  "negative_regions": [],
+  "draft_ai_boxes": [],
   "annotation_version": 1,
   "ground_truth_verified": false,
   "video_id": "",
-  "_revision": 1
+  "_revision": 3,
+  "ai_draft_source": "ai_generated",
+  "split": "train"
 }

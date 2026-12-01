@@ -22,13 +22,13 @@
   "hint_date": "",
   "days_from_hint": "",
   "geographic_overlap_flag": false,
-  "annotation_source": "ai_generated",
-  "model_name": "grok-4.20-0309-non-reasoning + gemini-4-hydrogen-visual-review",
-  "model_version": "vlm-tiled-roi-v1",
-  "review_status": "unreviewed",
-  "requires_human_review": true,
+  "annotation_source": "human_reviewed",
+  "model_name": "yolo26x_us_v5_960.pt",
+  "model_version": "yolo26x_us_v5_960",
+  "review_status": "reviewed",
+  "requires_human_review": false,
   "requires_manual_localization": true,
-  "triage_bucket": "potential_pothole_needs_localization",
+  "triage_bucket": "no_detected_potholes",
   "road_visible": true,
   "pavement_wet": false,
   "pavement_condition": "dry",
@@ -46,27 +46,30 @@
   "unsuitable_reason": "",
   "negative_subcategory": "",
   "notes": "Visually localized along longitudinal centerline crack; flagged for human verification.",
-  "pothole_boxes": [],
-  "negative_regions": [],
-  "draft_ai_boxes": [
+  "pothole_boxes": [
     {
-      "id": "ai_mapillary_523912142318593_0",
-      "category": "pothole",
-      "x": 538,
-      "y": 723,
-      "w": 144,
-      "h": 23,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning + gemini-4-hydrogen-visual-review",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": true,
-      "note": "Broken pothole cavities along centerline crack"
+      "x": 819,
+      "y": 741,
+      "w": 49,
+      "h": 33,
+      "gt_event_id": "",
+      "_editor_id": "box_1796086402916_4r8wl"
+    },
+    {
+      "x": 745,
+      "y": 824,
+      "w": 32,
+      "h": 22,
+      "gt_event_id": "",
+      "_editor_id": "box_1796086403892_6el3e"
     }
   ],
+  "negative_regions": [],
+  "draft_ai_boxes": [],
   "annotation_version": 1,
   "ground_truth_verified": false,
   "video_id": "",
-  "_revision": 1
+  "_revision": 2,
+  "ai_draft_source": "ai_generated",
+  "split": "val"
 }

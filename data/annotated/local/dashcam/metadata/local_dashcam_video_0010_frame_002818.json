@@ -1,0 +1,77 @@
+{
+  "image_id": "local_dashcam_video_0010_frame_002818",
+  "standardized_id": "local_dashcam_video_0010_frame_002818",
+  "legacy_image_id": "20261126232343_000006_0002818",
+  "source_filepath": "data/processed/video_frames/20261126232343_000006/20261126232343_000006_t000000093933.jpg",
+  "image_width": 3840,
+  "image_height": 2160,
+  "review_status": "reviewed",
+  "shadows_present": false,
+  "patches_present": false,
+  "manholes_present": false,
+  "uncertain": false,
+  "notes": "",
+  "pothole_boxes": [
+    {
+      "x": 2291,
+      "y": 1815,
+      "w": 55,
+      "h": 29,
+      "gt_event_id": "",
+      "_editor_id": "box_1796088780272_0_jqks"
+    },
+    {
+      "x": 827,
+      "y": 1682,
+      "w": 56,
+      "h": 28,
+      "gt_event_id": "",
+      "_editor_id": "box_1796088780272_1_836o"
+    }
+  ],
+  "negative_regions": [],
+  "annotation_version": 1,
+  "video_id": "",
+  "parent_video": "local_dashcam_video_0010",
+  "frame_index": 2818,
+  "timestamp_ms": 93933,
+  "split": "train",
+  "group_id": "dashcam_20261126",
+  "ground_truth_verified": false,
+  "target_annotation_complete": false,
+  "draft_ai_boxes": [
+    {
+      "id": "ai_local_dashcam_video_0010_frame_002818_0",
+      "category": "pothole",
+      "x": 2291,
+      "y": 1815,
+      "w": 55,
+      "h": 29,
+      "annotation_source": "ai_generated",
+      "model_name": "yolo26x_us_v5_960.pt",
+      "model_version": "yolo26x_us_v5_960",
+      "confidence": 0.3813
+    },
+    {
+      "id": "ai_local_dashcam_video_0010_frame_002818_1",
+      "category": "pothole",
+      "x": 827,
+      "y": 1682,
+      "w": 56,
+      "h": 28,
+      "annotation_source": "ai_generated",
+      "model_name": "yolo26x_us_v5_960.pt",
+      "model_version": "yolo26x_us_v5_960",
+      "confidence": 0.3525
+    }
+  ],
+  "model_name": "yolo26x_us_v5_960.pt",
+  "model_version": "yolo26x_us_v5_960",
+  "triage_bucket": "uncertain_detection",
+  "_revision": 2,
+  "unsuitable": false,
+  "annotation_source": "human_reviewed",
+  "requires_human_review": false,
+  "unsuitable_reason": "",
+  "negative_subcategory": ""
+}

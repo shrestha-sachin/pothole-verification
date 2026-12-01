@@ -22,13 +22,13 @@
   "hint_date": "",
   "days_from_hint": "",
   "geographic_overlap_flag": false,
-  "annotation_source": "ai_generated",
-  "model_name": "grok-4.20-0309-non-reasoning",
-  "model_version": "vlm-tiled-roi-v1",
-  "review_status": "unreviewed",
-  "requires_human_review": true,
+  "annotation_source": "human_reviewed",
+  "model_name": "yolo26x_us_v5_960.pt",
+  "model_version": "yolo26x_us_v5_960",
+  "review_status": "reviewed",
+  "requires_human_review": false,
   "requires_manual_localization": false,
-  "triage_bucket": "strong_pothole_candidate",
+  "triage_bucket": "uncertain_detection",
   "road_visible": true,
   "pavement_wet": false,
   "pavement_condition": "dry",
@@ -46,42 +46,35 @@
   "unsuitable_reason": "",
   "negative_subcategory": "crack",
   "notes": "",
-  "pothole_boxes": [],
+  "pothole_boxes": [
+    {
+      "x": 1626,
+      "y": 2038,
+      "w": 65,
+      "h": 35,
+      "gt_event_id": "",
+      "_editor_id": "box_1796082836591_0_egw8"
+    }
+  ],
   "negative_regions": [],
   "draft_ai_boxes": [
     {
-      "id": "ai_mly_2368310113580589_0",
+      "id": "ai_mapillary_2368310113580589_0",
       "category": "pothole",
-      "x": 1357,
-      "y": 2053,
-      "w": 327,
-      "h": 134,
+      "x": 1626,
+      "y": 2038,
+      "w": 65,
+      "h": 35,
       "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Genuine open pothole with broken edges and depth visible in the center of the road surface."
-    },
-    {
-      "id": "ai_mly_2368310113580589_1",
-      "category": "crack",
-      "x": 1693,
-      "y": 2086,
-      "w": 1053,
-      "h": 336,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Network of cracks and surface wear visible on the asphalt in the foreground and mid-ground along the road edge."
+      "model_name": "yolo26x_us_v5_960.pt",
+      "model_version": "yolo26x_us_v5_960",
+      "confidence": 0.2143
     }
   ],
   "annotation_version": 1,
   "ground_truth_verified": false,
   "video_id": "",
-  "_revision": 1
+  "_revision": 2,
+  "ai_draft_source": "ai_generated",
+  "split": "train"
 }

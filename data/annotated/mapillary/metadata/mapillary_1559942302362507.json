@@ -22,13 +22,13 @@
   "hint_date": "",
   "days_from_hint": "",
   "geographic_overlap_flag": false,
-  "annotation_source": "ai_generated",
-  "model_name": "grok-4.20-0309-non-reasoning",
-  "model_version": "vlm-tiled-roi-v1",
-  "review_status": "unreviewed",
-  "requires_human_review": true,
+  "annotation_source": "human_reviewed",
+  "model_name": "yolo26x_us_v5_960.pt",
+  "model_version": "yolo26x_us_v5_960",
+  "review_status": "reviewed",
+  "requires_human_review": false,
   "requires_manual_localization": false,
-  "triage_bucket": "strong_pothole_candidate",
+  "triage_bucket": "uncertain_detection",
   "road_visible": true,
   "pavement_wet": false,
   "pavement_condition": "dry",
@@ -46,42 +46,163 @@
   "unsuitable_reason": "",
   "negative_subcategory": "",
   "notes": "",
-  "pothole_boxes": [],
+  "pothole_boxes": [
+    {
+      "x": 1773,
+      "y": 2218,
+      "w": 91,
+      "h": 57,
+      "gt_event_id": "",
+      "_editor_id": "box_1796080649427_0_j5lb"
+    },
+    {
+      "x": 1559,
+      "y": 2276,
+      "w": 56,
+      "h": 45,
+      "gt_event_id": "",
+      "_editor_id": "box_1796080652731_rz5fk"
+    },
+    {
+      "x": 1683,
+      "y": 2299,
+      "w": 73,
+      "h": 41,
+      "gt_event_id": "",
+      "_editor_id": "box_1796080654780_pm8r7"
+    },
+    {
+      "x": 2253,
+      "y": 2349,
+      "w": 82,
+      "h": 33,
+      "gt_event_id": "",
+      "_editor_id": "box_1796080656075_wz5sm"
+    },
+    {
+      "x": 2096,
+      "y": 2332,
+      "w": 128,
+      "h": 44,
+      "gt_event_id": "",
+      "_editor_id": "box_1796080657291_ek4r4"
+    },
+    {
+      "x": 2049,
+      "y": 2149,
+      "w": 99,
+      "h": 53,
+      "gt_event_id": "",
+      "_editor_id": "box_1796080658699_sdlwj"
+    },
+    {
+      "x": 1861,
+      "y": 2183,
+      "w": 84,
+      "h": 28,
+      "gt_event_id": "",
+      "_editor_id": "box_1796080659723_r6pbq"
+    },
+    {
+      "x": 1840,
+      "y": 2114,
+      "w": 68,
+      "h": 34,
+      "gt_event_id": "",
+      "_editor_id": "box_1796080660571_69416"
+    },
+    {
+      "x": 1430,
+      "y": 2398,
+      "w": 133,
+      "h": 45,
+      "gt_event_id": "",
+      "_editor_id": "box_1796080662371_n0vmy"
+    },
+    {
+      "x": 2320,
+      "y": 2427,
+      "w": 97,
+      "h": 41,
+      "gt_event_id": "",
+      "_editor_id": "box_1796080663498_4vflk"
+    },
+    {
+      "x": 1768,
+      "y": 2266,
+      "w": 126,
+      "h": 27,
+      "gt_event_id": "",
+      "_editor_id": "box_1796080666418_trx2a"
+    },
+    {
+      "x": 2073,
+      "y": 2253,
+      "w": 58,
+      "h": 39,
+      "gt_event_id": "",
+      "_editor_id": "box_1796080667770_fxrp7"
+    },
+    {
+      "x": 2018,
+      "y": 2266,
+      "w": 65,
+      "h": 29,
+      "gt_event_id": "",
+      "_editor_id": "box_1796080669586_dwq12"
+    },
+    {
+      "x": 1627,
+      "y": 2245,
+      "w": 32,
+      "h": 18,
+      "gt_event_id": "",
+      "_editor_id": "box_1796080671939_fmaou"
+    },
+    {
+      "x": 1680,
+      "y": 2253,
+      "w": 74,
+      "h": 26,
+      "gt_event_id": "",
+      "_editor_id": "box_1796080672915_a7sj2"
+    },
+    {
+      "x": 2201,
+      "y": 2302,
+      "w": 100,
+      "h": 30,
+      "gt_event_id": "",
+      "_editor_id": "box_1796080675187_mgvle"
+    },
+    {
+      "x": 1968,
+      "y": 2097,
+      "w": 49,
+      "h": 25,
+      "gt_event_id": "",
+      "_editor_id": "box_1796080679138_qs7tt"
+    }
+  ],
   "negative_regions": [],
   "draft_ai_boxes": [
     {
-      "id": "ai_mly_1559942302362507_0",
+      "id": "ai_mapillary_1559942302362507_0",
       "category": "pothole",
-      "x": 1693,
-      "y": 2086,
-      "w": 1520,
-      "h": 503,
+      "x": 1773,
+      "y": 2218,
+      "w": 91,
+      "h": 57,
       "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Large irregular area of broken and spalled asphalt with sunken cavities and jagged broken edges visible in the foreground and mid-ground of the road surface."
-    },
-    {
-      "id": "ai_mly_1559942302362507_1",
-      "category": "pothole",
-      "x": 1310,
-      "y": 2120,
-      "w": 374,
-      "h": 151,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Irregular open cavity with broken, jagged edges in the asphalt surface, consistent with a genuine pothole."
+      "model_name": "yolo26x_us_v5_960.pt",
+      "model_version": "yolo26x_us_v5_960",
+      "confidence": 0.3824
     }
   ],
   "annotation_version": 1,
   "ground_truth_verified": false,
   "video_id": "",
-  "_revision": 1
+  "_revision": 2,
+  "ai_draft_source": "ai_generated",
+  "split": "train"
 }

@@ -22,13 +22,13 @@
   "hint_date": "",
   "days_from_hint": "",
   "geographic_overlap_flag": false,
-  "annotation_source": "ai_generated",
-  "model_name": "grok-4.20-0309-non-reasoning",
-  "model_version": "vlm-tiled-roi-v1",
-  "review_status": "unreviewed",
-  "requires_human_review": true,
+  "annotation_source": "human_reviewed",
+  "model_name": "yolo26x_us_v5_960.pt",
+  "model_version": "yolo26x_us_v5_960",
+  "review_status": "reviewed",
+  "requires_human_review": false,
   "requires_manual_localization": false,
-  "triage_bucket": "strong_pothole_candidate",
+  "triage_bucket": "no_detected_potholes",
   "road_visible": true,
   "pavement_wet": false,
   "pavement_condition": "dry",
@@ -46,42 +46,70 @@
   "unsuitable_reason": "",
   "negative_subcategory": "crack",
   "notes": "",
-  "pothole_boxes": [],
-  "negative_regions": [],
-  "draft_ai_boxes": [
+  "pothole_boxes": [
     {
-      "id": "ai_mly_663823529596378_0",
-      "category": "pothole",
-      "x": 889,
-      "y": 1952,
-      "w": 678,
-      "h": 184,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Large irregular open pothole with broken edges and spalled asphalt in the center of the lane."
+      "x": 622,
+      "y": 2125,
+      "w": 183,
+      "h": 116,
+      "gt_event_id": "",
+      "_editor_id": "box_1796085874237_vhj1s"
     },
     {
-      "id": "ai_mly_663823529596378_1",
-      "category": "crack",
-      "x": 1693,
-      "y": 2086,
-      "w": 1286,
-      "h": 503,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Longitudinal and transverse cracks with some spalling along edges but no genuine open cavity or sunken breakout meeting pothole criteria."
+      "x": 856,
+      "y": 2313,
+      "w": 142,
+      "h": 57,
+      "gt_event_id": "",
+      "_editor_id": "box_1796085876132_fsjqo"
+    },
+    {
+      "x": 2312,
+      "y": 2253,
+      "w": 74,
+      "h": 114,
+      "gt_event_id": "",
+      "_editor_id": "box_1796085878573_xl55t"
+    },
+    {
+      "x": 2336,
+      "y": 2220,
+      "w": 145,
+      "h": 31,
+      "gt_event_id": "",
+      "_editor_id": "box_1796085879748_5yix7"
+    },
+    {
+      "x": 1442,
+      "y": 1964,
+      "w": 93,
+      "h": 40,
+      "gt_event_id": "",
+      "_editor_id": "box_1796085882245_asl3o"
+    },
+    {
+      "x": 1108,
+      "y": 2213,
+      "w": 83,
+      "h": 33,
+      "gt_event_id": "",
+      "_editor_id": "box_1796085892573_00ad8"
+    },
+    {
+      "x": 2015,
+      "y": 1977,
+      "w": 124,
+      "h": 35,
+      "gt_event_id": "",
+      "_editor_id": "box_1796085898020_b4d8w"
     }
   ],
+  "negative_regions": [],
+  "draft_ai_boxes": [],
   "annotation_version": 1,
   "ground_truth_verified": false,
   "video_id": "",
-  "_revision": 1
+  "_revision": 3,
+  "ai_draft_source": "ai_generated",
+  "split": "train"
 }

@@ -1,0 +1,284 @@
+{
+  "dataset_version": "curated_v1",
+  "experiment_profile": "exp_f_balanced_50_50",
+  "preprocessing_mode": "roi",
+  "tile_wide_roi": false,
+  "seed": 42,
+  "frozen_manifests": {
+    "version": "curated_v1",
+    "status": "created_or_updated",
+    "manifest_csv": "data/manifests/curated_v1_exp_f_balanced_50_50_manifest.csv",
+    "manifest_sha256": "05cd103b1c80aa65114b79dd3edc4494ff2544cc23aee4c46ee83077e7a24b9b",
+    "summary_json": "data/manifests/curated_v1_exp_f_balanced_50_50_summary.json"
+  },
+  "raw_audit_by_source": {
+    "rdd2022_usa": {
+      "total": 4805,
+      "reviewed": 4805,
+      "unreviewed": 0,
+      "uncertain": 0,
+      "positives": 116,
+      "reviewed_negatives": 4689,
+      "total_boxes": 135,
+      "corrupt": 0,
+      "missing_label": 0,
+      "invalid_boxes": 0,
+      "neg_subcategories": {
+        "crack": 4689
+      }
+    },
+    "local_smartphone": {
+      "total": 154,
+      "reviewed": 154,
+      "unreviewed": 0,
+      "uncertain": 0,
+      "positives": 38,
+      "reviewed_negatives": 116,
+      "total_boxes": 90,
+      "corrupt": 0,
+      "missing_label": 0,
+      "invalid_boxes": 0,
+      "neg_subcategories": {
+        "ordinary_background": 109,
+        "repaired_patch": 6,
+        "manhole_cover": 1
+      }
+    },
+    "local_dashcam": {
+      "total": 198,
+      "reviewed": 198,
+      "unreviewed": 0,
+      "uncertain": 0,
+      "positives": 84,
+      "reviewed_negatives": 114,
+      "total_boxes": 224,
+      "corrupt": 0,
+      "missing_label": 0,
+      "invalid_boxes": 0,
+      "neg_subcategories": {
+        "ordinary_background": 114
+      }
+    },
+    "mapillary": {
+      "total": 838,
+      "reviewed": 838,
+      "unreviewed": 0,
+      "uncertain": 0,
+      "positives": 269,
+      "reviewed_negatives": 569,
+      "total_boxes": 917,
+      "corrupt": 0,
+      "missing_label": 0,
+      "invalid_boxes": 0,
+      "neg_subcategories": {
+        "ordinary_background": 244,
+        "crack": 166,
+        "shadow": 92,
+        "manhole_cover": 49,
+        "repaired_patch": 13,
+        "road_marking": 4,
+        "water_reflection": 1
+      }
+    }
+  },
+  "object_vs_physical_counts": {
+    "rdd2022_usa": {
+      "images": 4805,
+      "positive_images": 116,
+      "bounding_box_instances": 135,
+      "verified_unique_physical_potholes": 0,
+      "estimated_temporal_encounters_unverified": null,
+      "note": "Static imagery without multi-frame physical pothole tracking IDs."
+    },
+    "local_smartphone": {
+      "images": 154,
+      "positive_images": 38,
+      "bounding_box_instances": 90,
+      "verified_unique_physical_potholes": 0,
+      "estimated_temporal_encounters_unverified": 16,
+      "note": "Estimated temporal encounters (<=4s video gap) are NOT verified unique physical pothole IDs."
+    },
+    "local_dashcam": {
+      "images": 198,
+      "positive_images": 84,
+      "bounding_box_instances": 224,
+      "verified_unique_physical_potholes": 0,
+      "estimated_temporal_encounters_unverified": 22,
+      "note": "Estimated temporal encounters (<=4s video gap) are NOT verified unique physical pothole IDs."
+    },
+    "mapillary": {
+      "images": 838,
+      "positive_images": 269,
+      "bounding_box_instances": 917,
+      "verified_unique_physical_potholes": 0,
+      "estimated_temporal_encounters_unverified": null,
+      "note": "Static imagery without multi-frame physical pothole tracking IDs."
+    }
+  },
+  "splits": {
+    "train": {
+      "images": 790,
+      "positive_images": 395,
+      "negative_images": 395,
+      "pothole_boxes": 1086
+    },
+    "val": {
+      "images": 148,
+      "positive_images": 56,
+      "negative_images": 92,
+      "pothole_boxes": 128
+    },
+    "test": {
+      "images": 113,
+      "positive_images": 56,
+      "negative_images": 57,
+      "pothole_boxes": 150
+    }
+  },
+  "by_source_and_split": {
+    "local_dashcam": {
+      "train": {
+        "positive": 84,
+        "negative": 27
+      },
+      "val": {
+        "positive": 0,
+        "negative": 0
+      },
+      "test": {
+        "positive": 0,
+        "negative": 0
+      }
+    },
+    "local_smartphone": {
+      "train": {
+        "positive": 38,
+        "negative": 33
+      },
+      "val": {
+        "positive": 0,
+        "negative": 0
+      },
+      "test": {
+        "positive": 0,
+        "negative": 0
+      }
+    },
+    "mapillary": {
+      "train": {
+        "positive": 181,
+        "negative": 181
+      },
+      "val": {
+        "positive": 44,
+        "negative": 89
+      },
+      "test": {
+        "positive": 44,
+        "negative": 54
+      }
+    },
+    "rdd2022_usa": {
+      "train": {
+        "positive": 92,
+        "negative": 154
+      },
+      "val": {
+        "positive": 12,
+        "negative": 3
+      },
+      "test": {
+        "positive": 12,
+        "negative": 3
+      }
+    }
+  },
+  "train_composition": {
+    "target": {
+      "positive": 0.5,
+      "hard_negative": 0.4,
+      "ordinary_negative": 0.1
+    },
+    "achieved": {
+      "positive": 0.5,
+      "hard_negative": 0.4,
+      "ordinary_negative": 0.1
+    },
+    "unused_reviewed_negatives_preserved": 859
+  },
+  "unique_groups": 363,
+  "unique_videos": 3,
+  "deduplication": {
+    "exact_duplicates": 0,
+    "cross_split_near_duplicates": 0,
+    "adjacent_video_negative_duplicates": 13
+  },
+  "roi_stats": {
+    "original_boxes": 1366,
+    "retained_boxes": 1364,
+    "truncated_boxes": 7,
+    "dropped_boxes_train": 2,
+    "dropped_boxes_eval_misses": 0
+  },
+  "effective_resolution_at_imgsz": {
+    "640": {
+      "median_w_px": 18.1,
+      "median_h_px": 9.4,
+      "p10_w_px": 9.4,
+      "p10_h_px": 4.7,
+      "pct_boxes_min_side_lt_16px": 80.3
+    },
+    "960": {
+      "median_w_px": 27.1,
+      "median_h_px": 14.0,
+      "p10_w_px": 14.0,
+      "p10_h_px": 7.0,
+      "pct_boxes_min_side_lt_16px": 59.5
+    },
+    "1280": {
+      "median_w_px": 36.2,
+      "median_h_px": 18.7,
+      "p10_w_px": 18.7,
+      "p10_h_px": 9.3,
+      "pct_boxes_min_side_lt_16px": 40.8
+    }
+  },
+  "verifier_dataset": {
+    "pad_fraction": 0.15,
+    "splits": {
+      "train": {
+        "pothole": 1087,
+        "non_pothole": 1630
+      },
+      "val": {
+        "pothole": 128,
+        "non_pothole": 93
+      },
+      "test": {
+        "pothole": 150,
+        "non_pothole": 30
+      }
+    },
+    "negative_subcategories_by_split": {
+      "train": {
+        "crack": 1284,
+        "manhole_cover": 139,
+        "repaired_patch": 194,
+        "road_marking": 1,
+        "shadow": 12
+      },
+      "val": {
+        "manhole_cover": 19,
+        "repaired_patch": 47,
+        "shadow": 17,
+        "crack": 10
+      },
+      "test": {
+        "manhole_cover": 14,
+        "repaired_patch": 11,
+        "crack": 5
+      }
+    }
+  },
+  "validation_passed": true
+}

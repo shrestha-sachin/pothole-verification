@@ -1,6 +1,6 @@
 # Pothole Detection Dataset Quality & Curation Report
 
-**Active Experiment Profile:** `exp_b_roi_90_10` (`roi`)
+**Active Experiment Profile:** `exp_f_balanced_50_50` (`roi`)
 
 ## 1. Original Annotated Inventory (Approved Sources Only)
 
@@ -8,8 +8,8 @@
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `rdd2022_usa` | 4805 | 4805 | 0 | 0 | 116 | 4689 | 135 |
 | `local_smartphone` | 154 | 154 | 0 | 0 | 38 | 116 | 90 |
-| `local_dashcam` | 840 | 103 | 736 | 1 | 58 | 45 | 128 |
-| `mapillary` | 206 | 206 | 0 | 0 | 17 | 189 | 27 |
+| `local_dashcam` | 198 | 198 | 0 | 0 | 84 | 114 | 224 |
+| `mapillary` | 838 | 838 | 0 | 0 | 269 | 569 | 917 |
 
 ## 1B. Object vs. Physical Pothole Accounting (Explicit Distinction)
 
@@ -20,34 +20,34 @@
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | `rdd2022_usa` | 4805 | 116 | 135 | 0 | N/A (still images) |
 | `local_smartphone` | 154 | 38 | 90 | 0 | 16 |
-| `local_dashcam` | 840 | 58 | 128 | 0 | 36 |
-| `mapillary` | 206 | 17 | 27 | 0 | N/A (still images) |
+| `local_dashcam` | 198 | 84 | 224 | 0 | 22 |
+| `mapillary` | 838 | 269 | 917 | 0 | N/A (still images) |
 
 ## 2. Active Curated Detector Splits
 
 | Split | Images | Positive Images | Negative Images | Pothole Boxes |
 | :--- | ---: | ---: | ---: | ---: |
-| **train** | 201 | 181 | 20 | 292 |
-| **val** | 107 | 36 | 71 | 76 |
-| **test** | 15 | 12 | 3 | 12 |
+| **train** | 790 | 395 | 395 | 1086 |
+| **val** | 148 | 56 | 92 | 128 |
+| **test** | 113 | 56 | 57 | 150 |
 
 ### Training Composition (Target vs. Achieved)
-- **Target:** Positive `90%`, Hard-Negative `8%`, Ordinary-Negative `2%`
-- **Achieved:** Positive `90.05%`, Hard-Negative `7.96%`, Ordinary-Negative `1.99%`
-- **Unused reviewed negatives preserved:** 873 (plus full RDD2022 USA pool)
+- **Target:** Positive `50%`, Hard-Negative `40%`, Ordinary-Negative `10%`
+- **Achieved:** Positive `50.00%`, Hard-Negative `40.00%`, Ordinary-Negative `10.00%`
+- **Unused reviewed negatives preserved:** 859 (plus full RDD2022 USA pool)
 
 ## 3. Small-Object Effective Pixel Resolution (Full Frame vs. ROI vs. Horizontal 2-Tile)
 
 | Mode | imgsz=640 Median (W×H px) | imgsz=960 Median (W×H px) | imgsz=1280 Median (W×H px) | % <16px @960 |
 | :--- | :---: | :---: | :---: | ---: |
-| `full_frame` | 22.0×12.5 | 33.0×18.8 | 44.0×25.0 | 43.4% |
-| `roi` | 24.0×13.4 | 36.0×20.0 | 48.0×26.7 | 37.9% |
-| `roi_tiled` | 33.8×18.6 | 50.7×28.0 | 67.5×37.3 | 13.2% |
+| `full_frame` | 17.6×9.2 | 26.3×13.8 | 35.1×18.3 | 61.7% |
+| `roi` | 18.1×9.4 | 27.1×14.1 | 36.2×18.8 | 59.4% |
+| `roi_tiled` | 27.3×14.4 | 41.0×21.6 | 54.7×28.8 | 28.3% |
 
 ## 4. ROI Coverage, Deduplication & Exclusions
-- **ROI Box Retention:** 380 / 380 boxes retained (0 dropped, 0 truncated).
-- **Deduplication:** {'exact_duplicates': 0, 'cross_split_near_duplicates': 0, 'adjacent_video_negative_duplicates': 1}
-- **Excluded/Flagged records logged:** 738 (see `data/manifests/excluded_images.csv`).
+- **ROI Box Retention:** 1364 / 1366 boxes retained (0 dropped, 0 truncated).
+- **Deduplication:** {'exact_duplicates': 0, 'cross_split_near_duplicates': 0, 'adjacent_video_negative_duplicates': 13}
+- **Excluded/Flagged records logged:** 14 (see `data/manifests/excluded_images.csv`).
 
 ## 5. Visual Previews
 - `results/reports/visuals/roi_before_after.png`

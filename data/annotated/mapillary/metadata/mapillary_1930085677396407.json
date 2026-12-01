@@ -22,13 +22,13 @@
   "hint_date": "",
   "days_from_hint": "",
   "geographic_overlap_flag": false,
-  "annotation_source": "ai_generated",
-  "model_name": "grok-4.20-0309-non-reasoning",
-  "model_version": "vlm-tiled-roi-v1",
-  "review_status": "unreviewed",
-  "requires_human_review": true,
+  "annotation_source": "human_reviewed",
+  "model_name": "yolo26x_us_v5_960.pt",
+  "model_version": "yolo26x_us_v5_960",
+  "review_status": "reviewed",
+  "requires_human_review": false,
   "requires_manual_localization": true,
-  "triage_bucket": "strong_pothole_candidate",
+  "triage_bucket": "uncertain_detection",
   "road_visible": true,
   "pavement_wet": false,
   "pavement_condition": "dry",
@@ -46,72 +46,75 @@
   "unsuitable_reason": "",
   "negative_subcategory": "crack",
   "notes": "",
-  "pothole_boxes": [],
+  "pothole_boxes": [
+    {
+      "x": 1824,
+      "y": 2790,
+      "w": 151,
+      "h": 72,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081460823_0_2gf5"
+    },
+    {
+      "x": 401,
+      "y": 2482,
+      "w": 163,
+      "h": 64,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081469879_dtoge"
+    },
+    {
+      "x": 51,
+      "y": 2570,
+      "w": 106,
+      "h": 36,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081471271_zegw3"
+    },
+    {
+      "x": 163,
+      "y": 2417,
+      "w": 69,
+      "h": 34,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081472230_0acy0"
+    },
+    {
+      "x": 2677,
+      "y": 2453,
+      "w": 291,
+      "h": 171,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081478407_7kf86"
+    },
+    {
+      "x": 401,
+      "y": 2347,
+      "w": 168,
+      "h": 36,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081483846_tus1l"
+    }
+  ],
   "negative_regions": [],
   "draft_ai_boxes": [
     {
-      "id": "ai_mly_1930085677396407_1",
+      "id": "ai_mapillary_1930085677396407_0",
       "category": "pothole",
-      "x": 2562,
-      "y": 2352,
-      "w": 556,
-      "h": 150,
+      "x": 1824,
+      "y": 2790,
+      "w": 151,
+      "h": 72,
       "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Genuine open pothole with broken edges and spalled asphalt visible in the foreground road surface."
-    },
-    {
-      "id": "ai_mly_1930085677396407_0",
-      "category": "pothole",
-      "x": 0,
-      "y": 2452,
-      "w": 858,
-      "h": 450,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": false,
-      "verified_by_visual_audit": false,
-      "note": "Large irregular area of broken and spalled asphalt with sunken cavities and rough broken edges in the foreground left of the double yellow line."
-    },
-    {
-      "id": "ai_mly_1930085677396407_2",
-      "category": "crack",
-      "x": 882,
-      "y": 2352,
-      "w": 626,
-      "h": 100,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Linear cracks and minor surface wear along the road."
-    },
-    {
-      "id": "ai_mly_1930085677396407_3",
-      "category": "road_marking",
-      "x": 0,
-      "y": 2236,
-      "w": 1508,
-      "h": 499,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Double yellow painted lines on the road surface."
+      "model_name": "yolo26x_us_v5_960.pt",
+      "model_version": "yolo26x_us_v5_960",
+      "confidence": 0.2834
     }
   ],
   "annotation_version": 1,
   "ground_truth_verified": false,
   "video_id": "",
-  "_revision": 1
+  "_revision": 2,
+  "ai_draft_source": "ai_generated",
+  "split": "test"
 }

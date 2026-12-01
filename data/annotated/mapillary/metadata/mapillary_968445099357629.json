@@ -22,13 +22,13 @@
   "hint_date": "",
   "days_from_hint": "",
   "geographic_overlap_flag": false,
-  "annotation_source": "ai_generated",
-  "model_name": "grok-4.20-0309-non-reasoning",
-  "model_version": "vlm-tiled-roi-v1",
-  "review_status": "unreviewed",
-  "requires_human_review": true,
+  "annotation_source": "human_reviewed",
+  "model_name": "yolo26x_us_v5_960.pt",
+  "model_version": "yolo26x_us_v5_960",
+  "review_status": "reviewed",
+  "requires_human_review": false,
   "requires_manual_localization": true,
-  "triage_bucket": "strong_pothole_candidate",
+  "triage_bucket": "no_detected_potholes",
   "road_visible": true,
   "pavement_wet": false,
   "pavement_condition": "dry",
@@ -46,57 +46,102 @@
   "unsuitable_reason": "",
   "negative_subcategory": "crack",
   "notes": "",
-  "pothole_boxes": [],
-  "negative_regions": [],
-  "draft_ai_boxes": [
+  "pothole_boxes": [
     {
-      "id": "ai_mly_968445099357629_0",
-      "category": "pothole",
-      "x": 982,
-      "y": 2204,
-      "w": 609,
-      "h": 251,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Large irregular area of broken and spalled asphalt with sunken cavities and jagged edges in the center of the road."
+      "x": 1327,
+      "y": 2406,
+      "w": 123,
+      "h": 54,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087076715_788kj"
     },
     {
-      "id": "ai_mly_968445099357629_1",
-      "category": "pothole",
-      "x": 1693,
-      "y": 2086,
-      "w": 2339,
-      "h": 671,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": false,
-      "verified_by_visual_audit": false,
-      "note": "Large irregular area of broken and spalled asphalt with multiple cavities and uneven broken edges visible across the road surface in the foreground and mid-ground."
+      "x": 2194,
+      "y": 2422,
+      "w": 199,
+      "h": 60,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087078155_cho5u"
     },
     {
-      "id": "ai_mly_968445099357629_2",
-      "category": "crack",
-      "x": 655,
-      "y": 2136,
-      "w": 1333,
-      "h": 118,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Network of interconnected cracks and minor spalling along the road surface."
+      "x": 2013,
+      "y": 2411,
+      "w": 117,
+      "h": 30,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087079123_x8kdg"
+    },
+    {
+      "x": 2077,
+      "y": 2275,
+      "w": 86,
+      "h": 50,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087080435_12ok1"
+    },
+    {
+      "x": 1373,
+      "y": 2237,
+      "w": 126,
+      "h": 51,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087082283_3z0au"
+    },
+    {
+      "x": 1367,
+      "y": 2358,
+      "w": 85,
+      "h": 27,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087083282_lkm7z"
+    },
+    {
+      "x": 1557,
+      "y": 2192,
+      "w": 93,
+      "h": 44,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087084594_k0nsj"
+    },
+    {
+      "x": 1808,
+      "y": 2095,
+      "w": 43,
+      "h": 23,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087086523_6zo7j"
+    },
+    {
+      "x": 1790,
+      "y": 2124,
+      "w": 46,
+      "h": 16,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087087491_cpjkz"
+    },
+    {
+      "x": 1987,
+      "y": 2157,
+      "w": 48,
+      "h": 38,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087088938_gy8zf"
+    },
+    {
+      "x": 458,
+      "y": 2370,
+      "w": 475,
+      "h": 68,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087103235_ggx91"
     }
   ],
+  "negative_regions": [],
+  "draft_ai_boxes": [],
   "annotation_version": 1,
   "ground_truth_verified": false,
   "video_id": "",
-  "_revision": 1
+  "_revision": 3,
+  "ai_draft_source": "ai_generated",
+  "split": "train"
 }

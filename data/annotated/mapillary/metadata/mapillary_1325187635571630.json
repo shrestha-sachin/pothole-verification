@@ -22,13 +22,13 @@
   "hint_date": "",
   "days_from_hint": "",
   "geographic_overlap_flag": false,
-  "annotation_source": "ai_generated",
-  "model_name": "grok-4.20-0309-non-reasoning",
-  "model_version": "vlm-tiled-roi-v1",
-  "review_status": "unreviewed",
-  "requires_human_review": true,
+  "annotation_source": "human_reviewed",
+  "model_name": "yolo26x_us_v5_960.pt",
+  "model_version": "yolo26x_us_v5_960",
+  "review_status": "reviewed",
+  "requires_human_review": false,
   "requires_manual_localization": false,
-  "triage_bucket": "strong_pothole_candidate",
+  "triage_bucket": "uncertain_detection",
   "road_visible": true,
   "pavement_wet": false,
   "pavement_condition": "dry",
@@ -46,87 +46,99 @@
   "unsuitable_reason": "",
   "negative_subcategory": "shadow",
   "notes": "",
-  "pothole_boxes": [],
+  "pothole_boxes": [
+    {
+      "x": 1824,
+      "y": 2175,
+      "w": 114,
+      "h": 83,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081236167_owap4"
+    },
+    {
+      "x": 1721,
+      "y": 2026,
+      "w": 148,
+      "h": 38,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081238057_4x87a"
+    },
+    {
+      "x": 1319,
+      "y": 2050,
+      "w": 119,
+      "h": 60,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081239960_d1axm"
+    },
+    {
+      "x": 1341,
+      "y": 1964,
+      "w": 74,
+      "h": 43,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081241408_f4uet"
+    },
+    {
+      "x": 745,
+      "y": 2259,
+      "w": 90,
+      "h": 54,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081243136_9zbfu"
+    },
+    {
+      "x": 885,
+      "y": 2328,
+      "w": 95,
+      "h": 62,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081244264_te7hx"
+    },
+    {
+      "x": 1919,
+      "y": 2285,
+      "w": 109,
+      "h": 74,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081246832_qspmn"
+    },
+    {
+      "x": 1624,
+      "y": 1926,
+      "w": 102,
+      "h": 52,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081248687_w1ivc"
+    },
+    {
+      "x": 1826,
+      "y": 1932,
+      "w": 109,
+      "h": 51,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081254095_0_nxyn"
+    }
+  ],
   "negative_regions": [],
   "draft_ai_boxes": [
     {
-      "id": "ai_mly_1325187635571630_0",
+      "id": "ai_mapillary_1325187635571630_0",
       "category": "pothole",
-      "x": 889,
-      "y": 2204,
-      "w": 327,
-      "h": 167,
+      "x": 1826,
+      "y": 1932,
+      "w": 109,
+      "h": 51,
       "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Genuine open pothole with broken edges and depth visible in the left lane."
-    },
-    {
-      "id": "ai_mly_1325187635571630_1",
-      "category": "crack",
-      "x": 1693,
-      "y": 2086,
-      "w": 2337,
-      "h": 336,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Network of interconnected cracks and surface wear across the asphalt, but no genuine open potholes or spalled breakouts with broken edges visible."
-    },
-    {
-      "id": "ai_mly_1325187635571630_2",
-      "category": "crack",
-      "x": 117,
-      "y": 2086,
-      "w": 936,
-      "h": 420,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Network of alligator/fatigue cracks and longitudinal cracking along the left side of the road."
-    },
-    {
-      "id": "ai_mly_1325187635571630_3",
-      "category": "road_marking",
-      "x": 1403,
-      "y": 1969,
-      "w": 351,
-      "h": 117,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Faded white dashed lane marking."
-    },
-    {
-      "id": "ai_mly_1325187635571630_4",
-      "category": "shadow",
-      "x": 0,
-      "y": 1834,
-      "w": 1520,
-      "h": 588,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Long shadow cast across the road surface from an off-camera object (likely the vehicle or roadside feature)."
+      "model_name": "yolo26x_us_v5_960.pt",
+      "model_version": "yolo26x_us_v5_960",
+      "confidence": 0.2799
     }
   ],
   "annotation_version": 1,
   "ground_truth_verified": false,
   "video_id": "",
-  "_revision": 1
+  "_revision": 2,
+  "ai_draft_source": "ai_generated",
+  "split": "train"
 }

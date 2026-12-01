@@ -22,13 +22,13 @@
   "hint_date": "",
   "days_from_hint": "",
   "geographic_overlap_flag": false,
-  "annotation_source": "ai_generated",
-  "model_name": "grok-4.20-0309-non-reasoning + gemini-4-hydrogen-visual-review",
-  "model_version": "vlm-tiled-roi-v1",
-  "review_status": "unreviewed",
-  "requires_human_review": true,
+  "annotation_source": "human_reviewed",
+  "model_name": "yolo26x_us_v5_960.pt",
+  "model_version": "yolo26x_us_v5_960",
+  "review_status": "reviewed",
+  "requires_human_review": false,
   "requires_manual_localization": false,
-  "triage_bucket": "strong_pothole_candidate",
+  "triage_bucket": "uncertain_detection",
   "road_visible": true,
   "pavement_wet": false,
   "pavement_condition": "dry",
@@ -39,64 +39,106 @@
   "laplacian_var": 582.63,
   "brightness_mean": 85.51,
   "shadows_present": false,
-  "patches_present": false,
+  "patches_present": true,
   "manholes_present": false,
   "uncertain": false,
   "unsuitable": false,
   "unsuitable_reason": "",
   "negative_subcategory": "crack",
   "notes": "Replaced oversized VLM road box with tight pothole cavity boxes.",
-  "pothole_boxes": [],
-  "negative_regions": [],
+  "pothole_boxes": [
+    {
+      "x": 1473,
+      "y": 2049,
+      "w": 95,
+      "h": 44,
+      "gt_event_id": "",
+      "_editor_id": "box_1796077601110_qzc4"
+    }
+  ],
+  "negative_regions": [
+    {
+      "x": 2316,
+      "y": 2141,
+      "w": 312,
+      "h": 153,
+      "gt_event_id": "",
+      "_editor_id": "box_1796077609222_jbuzo",
+      "subtype": "repaired_patch"
+    },
+    {
+      "x": 2062,
+      "y": 1963,
+      "w": 550,
+      "h": 199,
+      "gt_event_id": "",
+      "_editor_id": "box_1796077611022_i9b3h",
+      "subtype": "repaired_patch"
+    },
+    {
+      "x": 3195,
+      "y": 2034,
+      "w": 442,
+      "h": 162,
+      "gt_event_id": "",
+      "_editor_id": "box_1796077613766_dno9d",
+      "subtype": "repaired_patch"
+    },
+    {
+      "x": 37,
+      "y": 1977,
+      "w": 337,
+      "h": 136,
+      "gt_event_id": "",
+      "_editor_id": "box_1796077615663_7ouze",
+      "subtype": "repaired_patch"
+    },
+    {
+      "x": 2744,
+      "y": 1881,
+      "w": 286,
+      "h": 87,
+      "gt_event_id": "",
+      "_editor_id": "box_1796077617919_ejjc8",
+      "subtype": "repaired_patch"
+    },
+    {
+      "x": 2341,
+      "y": 2366,
+      "w": 415,
+      "h": 117,
+      "gt_event_id": "",
+      "_editor_id": "box_1796077621199_pjetw",
+      "subtype": "repaired_patch"
+    },
+    {
+      "x": 767,
+      "y": 1804,
+      "w": 214,
+      "h": 58,
+      "gt_event_id": "",
+      "_editor_id": "box_1796077625382_brx6p",
+      "subtype": "repaired_patch"
+    }
+  ],
   "draft_ai_boxes": [
     {
       "id": "ai_mapillary_1111668159311026_0",
       "category": "pothole",
-      "x": 2309,
-      "y": 2131,
-      "w": 457,
-      "h": 243,
+      "x": 1473,
+      "y": 2049,
+      "w": 95,
+      "h": 44,
       "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning + gemini-4-hydrogen-visual-review",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": true,
-      "note": "Primary deep spalled pothole in intersection"
-    },
-    {
-      "id": "ai_mapillary_1111668159311026_1",
-      "category": "pothole",
-      "x": 1810,
-      "y": 1968,
-      "w": 291,
-      "h": 90,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning + gemini-4-hydrogen-visual-review",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": true,
-      "note": "Secondary seam pothole"
-    },
-    {
-      "id": "ai_mapillary_1111668159311026_2",
-      "category": "crack",
-      "x": 2746,
-      "y": 2009,
-      "w": 374,
-      "h": 284,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning + gemini-4-hydrogen-visual-review",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": true,
-      "note": "Adjacent transverse asphalt crack"
+      "model_name": "yolo26x_us_v5_960.pt",
+      "model_version": "yolo26x_us_v5_960",
+      "confidence": 0.2438
     }
   ],
   "annotation_version": 1,
   "ground_truth_verified": false,
   "video_id": "",
-  "_revision": 1
+  "_revision": 2,
+  "ai_draft_source": "ai_generated",
+  "split": "test"
 }

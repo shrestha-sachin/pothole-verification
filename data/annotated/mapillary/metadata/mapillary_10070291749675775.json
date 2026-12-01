@@ -22,13 +22,13 @@
   "hint_date": "",
   "days_from_hint": "",
   "geographic_overlap_flag": false,
-  "annotation_source": "ai_generated",
-  "model_name": "grok-4.20-0309-non-reasoning",
-  "model_version": "vlm-tiled-roi-v1",
-  "review_status": "unreviewed",
-  "requires_human_review": true,
+  "annotation_source": "human_reviewed",
+  "model_name": "yolo26x_us_v5_960.pt",
+  "model_version": "yolo26x_us_v5_960",
+  "review_status": "reviewed",
+  "requires_human_review": false,
   "requires_manual_localization": true,
-  "triage_bucket": "strong_pothole_candidate",
+  "triage_bucket": "uncertain_detection",
   "road_visible": true,
   "pavement_wet": false,
   "pavement_condition": "dry",
@@ -46,57 +46,99 @@
   "unsuitable_reason": "",
   "negative_subcategory": "crack",
   "notes": "",
-  "pothole_boxes": [],
+  "pothole_boxes": [
+    {
+      "x": 2460,
+      "y": 2416,
+      "w": 159,
+      "h": 194,
+      "gt_event_id": "",
+      "_editor_id": "box_1796079335315_ngacb"
+    },
+    {
+      "x": 2511,
+      "y": 2695,
+      "w": 236,
+      "h": 123,
+      "gt_event_id": "",
+      "_editor_id": "box_1796079339946_nx9g9"
+    },
+    {
+      "x": 2382,
+      "y": 2219,
+      "w": 187,
+      "h": 123,
+      "gt_event_id": "",
+      "_editor_id": "box_1796079341537_458nw"
+    },
+    {
+      "x": 2777,
+      "y": 2053,
+      "w": 240,
+      "h": 76,
+      "gt_event_id": "",
+      "_editor_id": "box_1796079342850_stt4a"
+    },
+    {
+      "x": 3122,
+      "y": 2839,
+      "w": 300,
+      "h": 132,
+      "gt_event_id": "",
+      "_editor_id": "box_1796079346067_vcdy8"
+    },
+    {
+      "x": 2853,
+      "y": 2765,
+      "w": 187,
+      "h": 134,
+      "gt_event_id": "",
+      "_editor_id": "box_1796079347642_kybk7"
+    },
+    {
+      "x": 3482,
+      "y": 2878,
+      "w": 349,
+      "h": 120,
+      "gt_event_id": "",
+      "_editor_id": "box_1796079349203_uhkgk"
+    },
+    {
+      "x": 2162,
+      "y": 2698,
+      "w": 321,
+      "h": 227,
+      "gt_event_id": "",
+      "_editor_id": "box_1796079350834_9krfm"
+    },
+    {
+      "x": 2601,
+      "y": 2467,
+      "w": 169,
+      "h": 148,
+      "gt_event_id": "",
+      "_editor_id": "box_1796079353923_q7kl1"
+    }
+  ],
   "negative_regions": [],
   "draft_ai_boxes": [
     {
-      "id": "ai_mly_10070291749675775_1",
+      "id": "ai_mapillary_10070291749675775_0",
       "category": "pothole",
-      "x": 1438,
-      "y": 2186,
-      "w": 372,
-      "h": 166,
+      "x": 906,
+      "y": 2451,
+      "w": 113,
+      "h": 76,
       "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Smaller broken asphalt section with open cavity adjacent to the larger defect."
-    },
-    {
-      "id": "ai_mly_10070291749675775_0",
-      "category": "pothole",
-      "x": 1680,
-      "y": 2069,
-      "w": 2320,
-      "h": 916,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": false,
-      "verified_by_visual_audit": false,
-      "note": "Large irregular area of severely deteriorated pavement with multiple interconnected potholes, spalled broken edges, and sunken cavities across the foreground and mid-ground of the road surface."
-    },
-    {
-      "id": "ai_mly_10070291749675775_2",
-      "category": "crack",
-      "x": 2724,
-      "y": 1820,
-      "w": 696,
-      "h": 249,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Network of alligator and longitudinal cracks visible in the mid-road surface."
+      "model_name": "yolo26x_us_v5_960.pt",
+      "model_version": "yolo26x_us_v5_960",
+      "confidence": 0.3545
     }
   ],
   "annotation_version": 1,
   "ground_truth_verified": false,
   "video_id": "",
-  "_revision": 1
+  "_revision": 2,
+  "ai_draft_source": "ai_generated",
+  "split": "test"
 }

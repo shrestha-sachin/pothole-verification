@@ -22,13 +22,13 @@
   "hint_date": "",
   "days_from_hint": "",
   "geographic_overlap_flag": false,
-  "annotation_source": "ai_generated",
-  "model_name": "grok-4.20-0309-non-reasoning",
-  "model_version": "vlm-tiled-roi-v1",
-  "review_status": "unreviewed",
-  "requires_human_review": true,
+  "annotation_source": "human_reviewed",
+  "model_name": "yolo26x_us_v5_960.pt",
+  "model_version": "yolo26x_us_v5_960",
+  "review_status": "reviewed",
+  "requires_human_review": false,
   "requires_manual_localization": false,
-  "triage_bucket": "strong_pothole_candidate",
+  "triage_bucket": "uncertain_detection",
   "road_visible": true,
   "pavement_wet": false,
   "pavement_condition": "dry",
@@ -46,72 +46,83 @@
   "unsuitable_reason": "",
   "negative_subcategory": "crack",
   "notes": "",
-  "pothole_boxes": [],
+  "pothole_boxes": [
+    {
+      "x": 1511,
+      "y": 2403,
+      "w": 99,
+      "h": 47,
+      "gt_event_id": "",
+      "_editor_id": "box_1796082142220_0_1peh"
+    },
+    {
+      "x": 1722,
+      "y": 2343,
+      "w": 84,
+      "h": 92,
+      "gt_event_id": "",
+      "_editor_id": "box_1796082145916_64arz"
+    },
+    {
+      "x": 1763,
+      "y": 2230,
+      "w": 58,
+      "h": 74,
+      "gt_event_id": "",
+      "_editor_id": "box_1796082146747_yfl76"
+    },
+    {
+      "x": 1837,
+      "y": 2211,
+      "w": 35,
+      "h": 26,
+      "gt_event_id": "",
+      "_editor_id": "box_1796082147803_297v2"
+    },
+    {
+      "x": 1895,
+      "y": 2200,
+      "w": 31,
+      "h": 31,
+      "gt_event_id": "",
+      "_editor_id": "box_1796082148756_8ju36"
+    },
+    {
+      "x": 1991,
+      "y": 2299,
+      "w": 120,
+      "h": 33,
+      "gt_event_id": "",
+      "_editor_id": "box_1796082153468_i28eq"
+    },
+    {
+      "x": 2115,
+      "y": 2430,
+      "w": 130,
+      "h": 51,
+      "gt_event_id": "",
+      "_editor_id": "box_1796082154708_aekwk"
+    }
+  ],
   "negative_regions": [],
   "draft_ai_boxes": [
     {
-      "id": "ai_mly_1614724062964624_0",
+      "id": "ai_mapillary_1614724062964624_0",
       "category": "pothole",
-      "x": 1693,
-      "y": 2204,
-      "w": 1123,
-      "h": 335,
+      "x": 1511,
+      "y": 2403,
+      "w": 99,
+      "h": 47,
       "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Large irregular area of broken and spalled asphalt with multiple cavities and uneven broken edges on the left side of the road."
-    },
-    {
-      "id": "ai_mly_1614724062964624_1",
-      "category": "pothole",
-      "x": 1450,
-      "y": 2053,
-      "w": 374,
-      "h": 151,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Genuine open pothole with broken edges and sunken pavement in the center of the road."
-    },
-    {
-      "id": "ai_mly_1614724062964624_2",
-      "category": "crack",
-      "x": 1053,
-      "y": 2136,
-      "w": 935,
-      "h": 286,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Network of cracks and spalling along the road surface."
-    },
-    {
-      "id": "ai_mly_1614724062964624_3",
-      "category": "crack",
-      "x": 2909,
-      "y": 2136,
-      "w": 772,
-      "h": 235,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Network of interconnected cracks and minor surface breakup in the center of the road."
+      "model_name": "yolo26x_us_v5_960.pt",
+      "model_version": "yolo26x_us_v5_960",
+      "confidence": 0.2961
     }
   ],
   "annotation_version": 1,
   "ground_truth_verified": false,
   "video_id": "",
-  "_revision": 1
+  "_revision": 2,
+  "ai_draft_source": "ai_generated",
+  "split": "train"
 }

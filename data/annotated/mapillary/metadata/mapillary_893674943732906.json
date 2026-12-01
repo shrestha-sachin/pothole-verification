@@ -22,13 +22,13 @@
   "hint_date": "",
   "days_from_hint": "",
   "geographic_overlap_flag": false,
-  "annotation_source": "ai_generated",
-  "model_name": "grok-4.20-0309-non-reasoning",
-  "model_version": "vlm-tiled-roi-v1",
-  "review_status": "unreviewed",
-  "requires_human_review": true,
+  "annotation_source": "human_reviewed",
+  "model_name": "yolo26x_us_v5_960.pt",
+  "model_version": "yolo26x_us_v5_960",
+  "review_status": "reviewed",
+  "requires_human_review": false,
   "requires_manual_localization": true,
-  "triage_bucket": "strong_pothole_candidate",
+  "triage_bucket": "no_detected_potholes",
   "road_visible": true,
   "pavement_wet": false,
   "pavement_condition": "dry",
@@ -46,57 +46,110 @@
   "unsuitable_reason": "",
   "negative_subcategory": "",
   "notes": "",
-  "pothole_boxes": [],
-  "negative_regions": [],
-  "draft_ai_boxes": [
+  "pothole_boxes": [
     {
-      "id": "ai_mly_893674943732906_0",
-      "category": "pothole",
-      "x": 1216,
-      "y": 2204,
-      "w": 608,
-      "h": 218,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Large irregular area of broken and sunken asphalt with multiple cavities and spalled edges in the center of the lane."
+      "x": 2118,
+      "y": 2239,
+      "w": 132,
+      "h": 34,
+      "gt_event_id": "",
+      "_editor_id": "box_1796086996292_pwbmt"
     },
     {
-      "id": "ai_mly_893674943732906_1",
-      "category": "pothole",
-      "x": 959,
-      "y": 2136,
-      "w": 257,
-      "h": 118,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Smaller broken asphalt section with open cavity adjacent to the main pothole area."
+      "x": 2251,
+      "y": 2328,
+      "w": 108,
+      "h": 40,
+      "gt_event_id": "",
+      "_editor_id": "box_1796086997315_blgwi"
     },
     {
-      "id": "ai_mly_893674943732906_2",
-      "category": "pothole",
-      "x": 1693,
-      "y": 2204,
-      "w": 2337,
-      "h": 553,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": false,
-      "verified_by_visual_audit": false,
-      "note": "Multiple areas of broken asphalt with irregular edges and cavities visible across the road surface in the foreground and mid-ground."
+      "x": 1842,
+      "y": 2378,
+      "w": 109,
+      "h": 70,
+      "gt_event_id": "",
+      "_editor_id": "box_1796086998843_pqkxy"
+    },
+    {
+      "x": 1501,
+      "y": 2399,
+      "w": 97,
+      "h": 47,
+      "gt_event_id": "",
+      "_editor_id": "box_1796086999955_v8r8o"
+    },
+    {
+      "x": 1551,
+      "y": 2276,
+      "w": 65,
+      "h": 39,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087001147_p5c3b"
+    },
+    {
+      "x": 1614,
+      "y": 2254,
+      "w": 72,
+      "h": 48,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087002187_tbkol"
+    },
+    {
+      "x": 1653,
+      "y": 2186,
+      "w": 81,
+      "h": 28,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087003563_v8jbq"
+    },
+    {
+      "x": 1634,
+      "y": 2370,
+      "w": 113,
+      "h": 34,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087004787_a537l"
+    },
+    {
+      "x": 1780,
+      "y": 2312,
+      "w": 57,
+      "h": 28,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087005572_bleye"
+    },
+    {
+      "x": 1740,
+      "y": 2199,
+      "w": 80,
+      "h": 39,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087006699_cpkc6"
+    },
+    {
+      "x": 1828,
+      "y": 2115,
+      "w": 85,
+      "h": 21,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087008163_qyduq"
+    },
+    {
+      "x": 1576,
+      "y": 2320,
+      "w": 76,
+      "h": 44,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087011083_560z3"
     }
   ],
+  "negative_regions": [],
+  "draft_ai_boxes": [],
   "annotation_version": 1,
   "ground_truth_verified": false,
   "video_id": "",
-  "_revision": 1
+  "_revision": 2,
+  "ai_draft_source": "ai_generated",
+  "split": "train"
 }

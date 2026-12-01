@@ -83,5 +83,6 @@
   "annotation_version": 1,
   "ground_truth_verified": false,
   "video_id": "",
-  "_revision": 2
+  "_revision": 2,
+  "split": "train"
 }

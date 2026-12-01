@@ -22,13 +22,13 @@
   "hint_date": "",
   "days_from_hint": "",
   "geographic_overlap_flag": false,
-  "annotation_source": "ai_generated",
-  "model_name": "grok-4.20-0309-non-reasoning",
-  "model_version": "vlm-tiled-roi-v1",
-  "review_status": "unreviewed",
-  "requires_human_review": true,
+  "annotation_source": "human_reviewed",
+  "model_name": "yolo26x_us_v5_960.pt",
+  "model_version": "yolo26x_us_v5_960",
+  "review_status": "reviewed",
+  "requires_human_review": false,
   "requires_manual_localization": false,
-  "triage_bucket": "strong_pothole_candidate",
+  "triage_bucket": "uncertain_detection",
   "road_visible": true,
   "pavement_wet": false,
   "pavement_condition": "dry",
@@ -46,42 +46,67 @@
   "unsuitable_reason": "",
   "negative_subcategory": "",
   "notes": "",
-  "pothole_boxes": [],
+  "pothole_boxes": [
+    {
+      "x": 1199,
+      "y": 2464,
+      "w": 67,
+      "h": 55,
+      "gt_event_id": "",
+      "_editor_id": "box_1796082509842_w2gm8"
+    },
+    {
+      "x": 1093,
+      "y": 2412,
+      "w": 70,
+      "h": 52,
+      "gt_event_id": "",
+      "_editor_id": "box_1796082511083_b0xce"
+    },
+    {
+      "x": 742,
+      "y": 2572,
+      "w": 138,
+      "h": 88,
+      "gt_event_id": "",
+      "_editor_id": "box_1796082512578_zf79j"
+    },
+    {
+      "x": 1296,
+      "y": 2350,
+      "w": 84,
+      "h": 34,
+      "gt_event_id": "",
+      "_editor_id": "box_1796082513699_h4vto"
+    },
+    {
+      "x": 710,
+      "y": 2288,
+      "w": 78,
+      "h": 38,
+      "gt_event_id": "",
+      "_editor_id": "box_1796082515979_qgm4"
+    }
+  ],
   "negative_regions": [],
   "draft_ai_boxes": [
     {
-      "id": "ai_mly_1056427079771696_0",
+      "id": "ai_mapillary_1056427079771696_0",
       "category": "pothole",
-      "x": 882,
-      "y": 2186,
-      "w": 672,
-      "h": 250,
+      "x": 710,
+      "y": 2288,
+      "w": 78,
+      "h": 38,
       "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Large irregular spalled breakout with broken, jagged edges and sunken depth in the asphalt surface."
-    },
-    {
-      "id": "ai_mly_1056427079771696_1",
-      "category": "pothole",
-      "x": 2770,
-      "y": 2286,
-      "w": 580,
-      "h": 233,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Large irregular area of broken and sunken asphalt with spalled edges and debris in the center of the lane."
+      "model_name": "yolo26x_us_v5_960.pt",
+      "model_version": "yolo26x_us_v5_960",
+      "confidence": 0.2065
     }
   ],
   "annotation_version": 1,
   "ground_truth_verified": false,
   "video_id": "",
-  "_revision": 1
+  "_revision": 2,
+  "ai_draft_source": "ai_generated",
+  "split": "test"
 }

@@ -22,13 +22,13 @@
   "hint_date": "",
   "days_from_hint": "",
   "geographic_overlap_flag": false,
-  "annotation_source": "ai_generated",
-  "model_name": "grok-4.20-0309-non-reasoning + gemini-4-hydrogen-visual-review",
-  "model_version": "vlm-tiled-roi-v1",
-  "review_status": "unreviewed",
-  "requires_human_review": true,
+  "annotation_source": "human_reviewed",
+  "model_name": "yolo26x_us_v5_960.pt",
+  "model_version": "yolo26x_us_v5_960",
+  "review_status": "reviewed",
+  "requires_human_review": false,
   "requires_manual_localization": false,
-  "triage_bucket": "shadow_candidate",
+  "triage_bucket": "uncertain_detection",
   "road_visible": true,
   "pavement_wet": false,
   "pavement_condition": "dry",
@@ -46,57 +46,135 @@
   "unsuitable_reason": "",
   "negative_subcategory": "shadow",
   "notes": "Audited non-pothole hard negative (manhole/patch/shadow/crack) promoted for 90/8/2 dataset balance.",
-  "pothole_boxes": [],
+  "pothole_boxes": [
+    {
+      "x": 1903,
+      "y": 2248,
+      "w": 78,
+      "h": 45,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081738445_0_vnb8"
+    },
+    {
+      "x": 1463,
+      "y": 2260,
+      "w": 76,
+      "h": 39,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081738445_1_wn70"
+    },
+    {
+      "x": 2263,
+      "y": 2386,
+      "w": 155,
+      "h": 104,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081743677_c9m9g"
+    },
+    {
+      "x": 1880,
+      "y": 2346,
+      "w": 85,
+      "h": 62,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081745093_ghjop"
+    },
+    {
+      "x": 1813,
+      "y": 2204,
+      "w": 86,
+      "h": 36,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081746973_rudan"
+    },
+    {
+      "x": 1575,
+      "y": 2236,
+      "w": 121,
+      "h": 32,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081748413_tuun2"
+    },
+    {
+      "x": 1656,
+      "y": 2149,
+      "w": 49,
+      "h": 31,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081749469_dfqxm"
+    },
+    {
+      "x": 1644,
+      "y": 2208,
+      "w": 112,
+      "h": 18,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081751261_3wx87"
+    },
+    {
+      "x": 1787,
+      "y": 2133,
+      "w": 43,
+      "h": 20,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081752693_ds0re"
+    },
+    {
+      "x": 1690,
+      "y": 2078,
+      "w": 68,
+      "h": 41,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081754061_k6xne"
+    },
+    {
+      "x": 1505,
+      "y": 2326,
+      "w": 67,
+      "h": 32,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081755597_fl08k"
+    },
+    {
+      "x": 1454,
+      "y": 2402,
+      "w": 45,
+      "h": 42,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081759957_2lrre"
+    }
+  ],
   "negative_regions": [],
   "draft_ai_boxes": [
     {
       "id": "ai_mapillary_1563133865459101_0",
-      "category": "crack",
-      "x": 889,
-      "y": 2204,
-      "w": 1099,
-      "h": 218,
+      "category": "pothole",
+      "x": 1903,
+      "y": 2248,
+      "w": 78,
+      "h": 45,
       "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning + gemini-4-hydrogen-visual-review",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": true,
-      "note": "network of interconnected cracks and surface wear on the asphalt"
+      "model_name": "yolo26x_us_v5_960.pt",
+      "model_version": "yolo26x_us_v5_960",
+      "confidence": 0.3374
     },
     {
       "id": "ai_mapillary_1563133865459101_1",
-      "category": "water_reflection",
-      "x": 1216,
-      "y": 2053,
-      "w": 468,
-      "h": 151,
+      "category": "pothole",
+      "x": 1463,
+      "y": 2260,
+      "w": 76,
+      "h": 39,
       "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning + gemini-4-hydrogen-visual-review",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": true,
-      "note": "shallow puddles reflecting the overcast sky in pavement depressions"
-    },
-    {
-      "id": "ai_mapillary_1563133865459101_2",
-      "category": "shadow",
-      "x": 1754,
-      "y": 1969,
-      "w": 164,
-      "h": 117,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning + gemini-4-hydrogen-visual-review",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": true,
-      "note": "shadow cast by vehicle or object on the road surface"
+      "model_name": "yolo26x_us_v5_960.pt",
+      "model_version": "yolo26x_us_v5_960",
+      "confidence": 0.2941
     }
   ],
   "annotation_version": 1,
   "ground_truth_verified": false,
   "video_id": "",
-  "_revision": 1
+  "_revision": 2,
+  "ai_draft_source": "ai_generated",
+  "split": "train"
 }

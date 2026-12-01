@@ -14,5 +14,11 @@
   "annotation_version": 1,
   "ground_truth_verified": false,
   "video_id": "",
-  "standardized_id": "mapillary_2371698729678447"
+  "standardized_id": "mapillary_2371698729678447",
+  "_revision": 2,
+  "unsuitable": false,
+  "annotation_source": "human_reviewed",
+  "requires_human_review": false,
+  "unsuitable_reason": "",
+  "negative_subcategory": ""
 }

@@ -22,13 +22,13 @@
   "hint_date": "",
   "days_from_hint": "",
   "geographic_overlap_flag": false,
-  "annotation_source": "ai_generated",
-  "model_name": "grok-4.20-0309-non-reasoning",
-  "model_version": "vlm-tiled-roi-v1",
-  "review_status": "unreviewed",
-  "requires_human_review": true,
+  "annotation_source": "human_reviewed",
+  "model_name": "yolo26x_us_v5_960.pt",
+  "model_version": "yolo26x_us_v5_960",
+  "review_status": "reviewed",
+  "requires_human_review": false,
   "requires_manual_localization": false,
-  "triage_bucket": "strong_pothole_candidate",
+  "triage_bucket": "no_detected_potholes",
   "road_visible": true,
   "pavement_wet": false,
   "pavement_condition": "dry",
@@ -46,42 +46,70 @@
   "unsuitable_reason": "",
   "negative_subcategory": "",
   "notes": "",
-  "pothole_boxes": [],
-  "negative_regions": [],
-  "draft_ai_boxes": [
+  "pothole_boxes": [
     {
-      "id": "ai_mly_311897867166941_0",
-      "category": "pothole",
-      "x": 895,
-      "y": 727,
-      "w": 334,
-      "h": 60,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Large irregular pothole with broken edges and sunken area in the foreground asphalt."
+      "x": 851,
+      "y": 737,
+      "w": 51,
+      "h": 24,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087437258_dqaqw"
     },
     {
-      "id": "ai_mly_311897867166941_1",
-      "category": "pothole",
-      "x": 758,
-      "y": 733,
-      "w": 155,
+      "x": 930,
+      "y": 762,
+      "w": 40,
+      "h": 27,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087438139_8rdrb"
+    },
+    {
+      "x": 1029,
+      "y": 719,
+      "w": 39,
+      "h": 25,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087439098_rdowy"
+    },
+    {
+      "x": 1046,
+      "y": 688,
+      "w": 46,
+      "h": 35,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087439915_ek79q"
+    },
+    {
+      "x": 1080,
+      "y": 752,
+      "w": 45,
+      "h": 24,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087440771_xum3j"
+    },
+    {
+      "x": 1154,
+      "y": 738,
+      "w": 87,
+      "h": 68,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087442138_zrzm1"
+    },
+    {
+      "x": 997,
+      "y": 753,
+      "w": 97,
       "h": 48,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Genuine open pothole with broken edges and depth visible in the right lane asphalt surface."
+      "gt_event_id": "",
+      "_editor_id": "box_1796087443467_tculi"
     }
   ],
+  "negative_regions": [],
+  "draft_ai_boxes": [],
   "annotation_version": 1,
   "ground_truth_verified": false,
   "video_id": "",
-  "_revision": 1
+  "_revision": 2,
+  "ai_draft_source": "ai_generated",
+  "split": "train"
 }

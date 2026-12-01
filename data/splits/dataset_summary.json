@@ -1,15 +1,15 @@
 {
   "dataset_version": "curated_v1",
-  "experiment_profile": "exp_c_tiled_90_10",
+  "experiment_profile": "exp_f_balanced_50_50",
   "preprocessing_mode": "roi",
-  "tile_wide_roi": true,
+  "tile_wide_roi": false,
   "seed": 42,
   "frozen_manifests": {
     "version": "curated_v1",
-    "status": "preserved_immutable",
-    "manifest_csv": "data/manifests/curated_v1_exp_c_tiled_90_10_manifest.csv",
-    "manifest_sha256": "063e24665958fa706235eb36e804dfd46dfde61896f7e5ffc6dc66b195c67b18",
-    "summary_json": "data/manifests/curated_v1_exp_c_tiled_90_10_summary.json"
+    "status": "created_or_updated",
+    "manifest_csv": "data/manifests/curated_v1_exp_f_balanced_50_50_manifest.csv",
+    "manifest_sha256": "05cd103b1c80aa65114b79dd3edc4494ff2544cc23aee4c46ee83077e7a24b9b",
+    "summary_json": "data/manifests/curated_v1_exp_f_balanced_50_50_summary.json"
   },
   "raw_audit_by_source": {
     "rdd2022_usa": {
@@ -45,35 +45,39 @@
       }
     },
     "local_dashcam": {
-      "total": 840,
-      "reviewed": 103,
-      "unreviewed": 736,
-      "uncertain": 1,
-      "positives": 58,
-      "reviewed_negatives": 45,
-      "total_boxes": 128,
+      "total": 198,
+      "reviewed": 198,
+      "unreviewed": 0,
+      "uncertain": 0,
+      "positives": 84,
+      "reviewed_negatives": 114,
+      "total_boxes": 224,
       "corrupt": 0,
       "missing_label": 0,
       "invalid_boxes": 0,
       "neg_subcategories": {
-        "ordinary_background": 15,
-        "other": 30
+        "ordinary_background": 114
       }
     },
     "mapillary": {
-      "total": 206,
-      "reviewed": 206,
+      "total": 838,
+      "reviewed": 838,
       "unreviewed": 0,
       "uncertain": 0,
-      "positives": 17,
-      "reviewed_negatives": 189,
-      "total_boxes": 27,
+      "positives": 269,
+      "reviewed_negatives": 569,
+      "total_boxes": 917,
       "corrupt": 0,
       "missing_label": 0,
       "invalid_boxes": 0,
       "neg_subcategories": {
-        "ordinary_background": 184,
-        "repaired_patch": 5
+        "ordinary_background": 244,
+        "crack": 166,
+        "shadow": 92,
+        "manhole_cover": 49,
+        "repaired_patch": 13,
+        "road_marking": 4,
+        "water_reflection": 1
       }
     }
   },
@@ -95,17 +99,17 @@
       "note": "Estimated temporal encounters (<=4s video gap) are NOT verified unique physical pothole IDs."
     },
     "local_dashcam": {
-      "images": 840,
-      "positive_images": 58,
-      "bounding_box_instances": 128,
+      "images": 198,
+      "positive_images": 84,
+      "bounding_box_instances": 224,
       "verified_unique_physical_potholes": 0,
-      "estimated_temporal_encounters_unverified": 36,
+      "estimated_temporal_encounters_unverified": 22,
       "note": "Estimated temporal encounters (<=4s video gap) are NOT verified unique physical pothole IDs."
     },
     "mapillary": {
-      "images": 206,
-      "positive_images": 17,
-      "bounding_box_instances": 27,
+      "images": 838,
+      "positive_images": 269,
+      "bounding_box_instances": 917,
       "verified_unique_physical_potholes": 0,
       "estimated_temporal_encounters_unverified": null,
       "note": "Static imagery without multi-frame physical pothole tracking IDs."
@@ -113,33 +117,33 @@
   },
   "splits": {
     "train": {
-      "images": 306,
-      "positive_images": 220,
-      "negative_images": 86,
-      "pothole_boxes": 333
+      "images": 790,
+      "positive_images": 395,
+      "negative_images": 395,
+      "pothole_boxes": 1086
     },
     "val": {
-      "images": 199,
-      "positive_images": 48,
-      "negative_images": 151,
-      "pothole_boxes": 95
+      "images": 148,
+      "positive_images": 56,
+      "negative_images": 92,
+      "pothole_boxes": 128
     },
     "test": {
-      "images": 15,
-      "positive_images": 12,
-      "negative_images": 3,
-      "pothole_boxes": 12
+      "images": 113,
+      "positive_images": 56,
+      "negative_images": 57,
+      "pothole_boxes": 150
     }
   },
   "by_source_and_split": {
     "local_dashcam": {
       "train": {
-        "positive": 58,
-        "negative": 28
+        "positive": 84,
+        "negative": 27
       },
       "val": {
-        "positive": 34,
-        "negative": 72
+        "positive": 0,
+        "negative": 0
       },
       "test": {
         "positive": 0,
@@ -148,8 +152,8 @@
     },
     "local_smartphone": {
       "train": {
-        "positive": 54,
-        "negative": 32
+        "positive": 38,
+        "negative": 33
       },
       "val": {
         "positive": 0,
@@ -162,22 +166,22 @@
     },
     "mapillary": {
       "train": {
-        "positive": 16,
-        "negative": 22
+        "positive": 181,
+        "negative": 181
       },
       "val": {
-        "positive": 2,
-        "negative": 76
+        "positive": 44,
+        "negative": 89
       },
       "test": {
-        "positive": 0,
-        "negative": 0
+        "positive": 44,
+        "negative": 54
       }
     },
     "rdd2022_usa": {
       "train": {
         "positive": 92,
-        "negative": 4
+        "negative": 154
       },
       "val": {
         "positive": 12,
@@ -191,54 +195,90 @@
   },
   "train_composition": {
     "target": {
-      "positive": 0.9,
-      "hard_negative": 0.08,
-      "ordinary_negative": 0.02
+      "positive": 0.5,
+      "hard_negative": 0.4,
+      "ordinary_negative": 0.1
     },
     "achieved": {
-      "positive": 0.719,
-      "hard_negative": 0.0915,
-      "ordinary_negative": 0.0261
+      "positive": 0.5,
+      "hard_negative": 0.4,
+      "ordinary_negative": 0.1
     },
-    "unused_reviewed_negatives_preserved": 873
+    "unused_reviewed_negatives_preserved": 859
   },
-  "unique_groups": 131,
-  "unique_videos": 10,
+  "unique_groups": 363,
+  "unique_videos": 3,
   "deduplication": {
     "exact_duplicates": 0,
     "cross_split_near_duplicates": 0,
-    "adjacent_video_negative_duplicates": 1
+    "adjacent_video_negative_duplicates": 13
   },
   "roi_stats": {
-    "original_boxes": 380,
-    "retained_boxes": 440,
-    "truncated_boxes": 17,
-    "dropped_boxes_train": 0,
+    "original_boxes": 1366,
+    "retained_boxes": 1364,
+    "truncated_boxes": 7,
+    "dropped_boxes_train": 2,
     "dropped_boxes_eval_misses": 0
   },
   "effective_resolution_at_imgsz": {
     "640": {
-      "median_w_px": 32.7,
-      "median_h_px": 18.0,
-      "p10_w_px": 17.6,
-      "p10_h_px": 9.3,
-      "pct_boxes_min_side_lt_16px": 40.2
+      "median_w_px": 18.1,
+      "median_h_px": 9.4,
+      "p10_w_px": 9.4,
+      "p10_h_px": 4.7,
+      "pct_boxes_min_side_lt_16px": 80.3
     },
     "960": {
-      "median_w_px": 49.0,
-      "median_h_px": 27.0,
-      "p10_w_px": 26.4,
-      "p10_h_px": 14.0,
-      "pct_boxes_min_side_lt_16px": 14.5
+      "median_w_px": 27.1,
+      "median_h_px": 14.0,
+      "p10_w_px": 14.0,
+      "p10_h_px": 7.0,
+      "pct_boxes_min_side_lt_16px": 59.5
     },
     "1280": {
-      "median_w_px": 65.4,
-      "median_h_px": 36.0,
-      "p10_w_px": 35.2,
-      "p10_h_px": 18.6,
-      "pct_boxes_min_side_lt_16px": 7.5
+      "median_w_px": 36.2,
+      "median_h_px": 18.7,
+      "p10_w_px": 18.7,
+      "p10_h_px": 9.3,
+      "pct_boxes_min_side_lt_16px": 40.8
     }
   },
-  "verifier_dataset": {},
+  "verifier_dataset": {
+    "pad_fraction": 0.15,
+    "splits": {
+      "train": {
+        "pothole": 1087,
+        "non_pothole": 1630
+      },
+      "val": {
+        "pothole": 128,
+        "non_pothole": 93
+      },
+      "test": {
+        "pothole": 150,
+        "non_pothole": 30
+      }
+    },
+    "negative_subcategories_by_split": {
+      "train": {
+        "crack": 1284,
+        "manhole_cover": 139,
+        "repaired_patch": 194,
+        "road_marking": 1,
+        "shadow": 12
+      },
+      "val": {
+        "manhole_cover": 19,
+        "repaired_patch": 47,
+        "shadow": 17,
+        "crack": 10
+      },
+      "test": {
+        "manhole_cover": 14,
+        "repaired_patch": 11,
+        "crack": 5
+      }
+    }
+  },
   "validation_passed": true
 }

@@ -22,13 +22,13 @@
   "hint_date": "",
   "days_from_hint": "",
   "geographic_overlap_flag": false,
-  "annotation_source": "ai_generated",
-  "model_name": "grok-4.20-0309-non-reasoning",
-  "model_version": "vlm-tiled-roi-v1",
-  "review_status": "unreviewed",
-  "requires_human_review": true,
+  "annotation_source": "human_reviewed",
+  "model_name": "yolo26x_us_v5_960.pt",
+  "model_version": "yolo26x_us_v5_960",
+  "review_status": "reviewed",
+  "requires_human_review": false,
   "requires_manual_localization": true,
-  "triage_bucket": "strong_pothole_candidate",
+  "triage_bucket": "uncertain_detection",
   "road_visible": true,
   "pavement_wet": false,
   "pavement_condition": "dry",
@@ -46,72 +46,111 @@
   "unsuitable_reason": "",
   "negative_subcategory": "crack",
   "notes": "",
-  "pothole_boxes": [],
+  "pothole_boxes": [
+    {
+      "x": 2050,
+      "y": 2635,
+      "w": 91,
+      "h": 51,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081908557_0_geqq"
+    },
+    {
+      "x": 1894,
+      "y": 2209,
+      "w": 111,
+      "h": 54,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081908557_1_io4v"
+    },
+    {
+      "x": 2550,
+      "y": 2607,
+      "w": 175,
+      "h": 143,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081912612_zmzn9"
+    },
+    {
+      "x": 1453,
+      "y": 2918,
+      "w": 89,
+      "h": 82,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081916605_9k80y"
+    },
+    {
+      "x": 2027,
+      "y": 2932,
+      "w": 98,
+      "h": 67,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081917836_ed0om"
+    },
+    {
+      "x": 1546,
+      "y": 2810,
+      "w": 122,
+      "h": 75,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081922492_48hih"
+    },
+    {
+      "x": 1357,
+      "y": 2887,
+      "w": 103,
+      "h": 106,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081924500_bdhxl"
+    },
+    {
+      "x": 2423,
+      "y": 2478,
+      "w": 110,
+      "h": 68,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081928085_4kkmc"
+    },
+    {
+      "x": 2599,
+      "y": 2491,
+      "w": 79,
+      "h": 68,
+      "gt_event_id": "",
+      "_editor_id": "box_1796081929044_gykq8"
+    }
+  ],
   "negative_regions": [],
   "draft_ai_boxes": [
     {
-      "id": "ai_mly_586336647354971_0",
+      "id": "ai_mapillary_586336647354971_0",
       "category": "pothole",
-      "x": 882,
-      "y": 2186,
-      "w": 324,
-      "h": 166,
+      "x": 2050,
+      "y": 2635,
+      "w": 91,
+      "h": 51,
       "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Genuine open pothole with broken edges and depth visible in the asphalt surface ahead of the white truck."
+      "model_name": "yolo26x_us_v5_960.pt",
+      "model_version": "yolo26x_us_v5_960",
+      "confidence": 0.2652
     },
     {
-      "id": "ai_mly_586336647354971_1",
+      "id": "ai_mapillary_586336647354971_1",
       "category": "pothole",
-      "x": 1680,
-      "y": 2069,
-      "w": 2318,
-      "h": 914,
+      "x": 1894,
+      "y": 2209,
+      "w": 111,
+      "h": 54,
       "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": false,
-      "verified_by_visual_audit": false,
-      "note": "Extensive network of interconnected cracks with spalled and sunken sections forming a large deteriorated area across the foreground and mid-ground of the road surface."
-    },
-    {
-      "id": "ai_mly_586336647354971_2",
-      "category": "crack",
-      "x": 464,
-      "y": 2402,
-      "w": 1740,
-      "h": 333,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Extensive cracking and spalling in the foreground pavement."
-    },
-    {
-      "id": "ai_mly_586336647354971_3",
-      "category": "crack",
-      "x": 348,
-      "y": 2069,
-      "w": 1624,
-      "h": 167,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Network of alligator and longitudinal cracks across the road surface."
+      "model_name": "yolo26x_us_v5_960.pt",
+      "model_version": "yolo26x_us_v5_960",
+      "confidence": 0.2499
     }
   ],
   "annotation_version": 1,
   "ground_truth_verified": false,
   "video_id": "",
-  "_revision": 1
+  "_revision": 2,
+  "ai_draft_source": "ai_generated",
+  "split": "test"
 }

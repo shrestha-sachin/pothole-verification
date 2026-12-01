@@ -1492,7 +1492,7 @@ async def api_media_annotation(request: Request) -> Response:
     except (ValueError, PermissionError) as exc:
         return JSONResponse({"error": str(exc)}, status_code=403)
     mime = mimetypes.guess_type(str(resolved))[0] or "image/jpeg"
-    return FileResponse(str(resolved), media_type=mime)
+    return FileResponse(str(resolved), media_type=mime, headers={"Cache-Control": "private, max-age=300"})
 
 
 async def api_media_event(request: Request) -> Response:

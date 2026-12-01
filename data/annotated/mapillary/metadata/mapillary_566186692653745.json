@@ -22,13 +22,13 @@
   "hint_date": "",
   "days_from_hint": "",
   "geographic_overlap_flag": false,
-  "annotation_source": "ai_generated",
-  "model_name": "grok-4.20-0309-non-reasoning",
-  "model_version": "vlm-tiled-roi-v1",
-  "review_status": "unreviewed",
-  "requires_human_review": true,
+  "annotation_source": "human_reviewed",
+  "model_name": "yolo26x_us_v5_960.pt",
+  "model_version": "yolo26x_us_v5_960",
+  "review_status": "reviewed",
+  "requires_human_review": false,
   "requires_manual_localization": false,
-  "triage_bucket": "strong_pothole_candidate",
+  "triage_bucket": "no_detected_potholes",
   "road_visible": true,
   "pavement_wet": false,
   "pavement_condition": "dry",
@@ -46,42 +46,94 @@
   "unsuitable_reason": "",
   "negative_subcategory": "crack",
   "notes": "",
-  "pothole_boxes": [],
-  "negative_regions": [],
-  "draft_ai_boxes": [
+  "pothole_boxes": [
     {
-      "id": "ai_mly_566186692653745_0",
-      "category": "pothole",
-      "x": 725,
-      "y": 2120,
-      "w": 234,
-      "h": 84,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Genuine open pothole with broken edges and depth visible in the asphalt surface."
+      "x": 499,
+      "y": 2318,
+      "w": 183,
+      "h": 69,
+      "gt_event_id": "",
+      "_editor_id": "box_1796085625917_2iqbl"
     },
     {
-      "id": "ai_mly_566186692653745_1",
-      "category": "crack",
-      "x": 2208,
-      "y": 1969,
-      "w": 1169,
-      "h": 570,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Long irregular longitudinal crack with some branching, appears to be a fatigue crack but not a genuine open pothole or spalled breakout."
+      "x": 587,
+      "y": 2006,
+      "w": 216,
+      "h": 95,
+      "gt_event_id": "",
+      "_editor_id": "box_1796085627837_wc7pi"
+    },
+    {
+      "x": 1059,
+      "y": 1825,
+      "w": 75,
+      "h": 52,
+      "gt_event_id": "",
+      "_editor_id": "box_1796085629893_xmexa"
+    },
+    {
+      "x": 1164,
+      "y": 1757,
+      "w": 67,
+      "h": 52,
+      "gt_event_id": "",
+      "_editor_id": "box_1796085631405_79381"
+    },
+    {
+      "x": 2685,
+      "y": 2274,
+      "w": 223,
+      "h": 142,
+      "gt_event_id": "",
+      "_editor_id": "box_1796085634973_9ft3f"
+    },
+    {
+      "x": 2226,
+      "y": 1942,
+      "w": 114,
+      "h": 71,
+      "gt_event_id": "",
+      "_editor_id": "box_1796085636429_2vy3e"
+    },
+    {
+      "x": 1779,
+      "y": 2336,
+      "w": 91,
+      "h": 100,
+      "gt_event_id": "",
+      "_editor_id": "box_1796085637389_7udpz"
+    },
+    {
+      "x": 2120,
+      "y": 1861,
+      "w": 109,
+      "h": 55,
+      "gt_event_id": "",
+      "_editor_id": "box_1796085638708_wpm0d"
+    },
+    {
+      "x": 3160,
+      "y": 1901,
+      "w": 186,
+      "h": 50,
+      "gt_event_id": "",
+      "_editor_id": "box_1796085639861_t6bn2"
+    },
+    {
+      "x": 2678,
+      "y": 1764,
+      "w": 104,
+      "h": 33,
+      "gt_event_id": "",
+      "_editor_id": "box_1796085641260_4dg4h"
     }
   ],
+  "negative_regions": [],
+  "draft_ai_boxes": [],
   "annotation_version": 1,
   "ground_truth_verified": false,
   "video_id": "",
-  "_revision": 1
+  "_revision": 2,
+  "ai_draft_source": "ai_generated",
+  "split": "train"
 }

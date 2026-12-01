@@ -42,6 +42,7 @@ st.markdown('''<style>
 </style>''', unsafe_allow_html=True)
 
 
+@st.cache_data(ttl=30, show_spinner=False)
 def inventory():
     if INVENTORY_PATH.exists():
         with INVENTORY_PATH.open(newline='', encoding='utf-8') as file:
@@ -66,13 +67,16 @@ def inventory():
     return combined
 
 
-@st.cache_data(show_spinner=False)
+@st.cache_data(max_entries=64, show_spinner=False)
 def preview(path, modified):
     with Image.open(path) as source:
+        width, height = source.size
+        if source.format == 'JPEG' and max(width, height) > 1440:
+            source.draft('RGB', (1440, 1440))
         image = source.convert('RGB')
-        width, height = image.size
-        image.thumbnail((2048, 2048), Image.Resampling.LANCZOS)
-        out = io.BytesIO(); image.save(out, format='JPEG', quality=92)
+        image.thumbnail((1440, 1440), Image.Resampling.BILINEAR)
+        out = io.BytesIO()
+        image.save(out, format='JPEG', quality=80)
     return 'data:image/jpeg;base64,'+base64.b64encode(out.getvalue()).decode(), width, height
 
 
@@ -100,7 +104,7 @@ def manifest_index():
     return master, excluded, assisted
 
 
-@st.cache_data(ttl=15, show_spinner=False)
+@st.cache_data(ttl=120, show_spinner=False)
 def json_region_index():
     """Index per-image negative_region subtype counts and train splits without loading image pixels."""
     idx = {}
@@ -146,10 +150,13 @@ def persist(annotation):
         return path
     src_name = annotation.get('_src_name') or 'local_dashcam'
     src_dir = ANNOTATED_SOURCES.get(src_name, PROJECT_ROOT / 'data/annotated/local/dashcam')
-    img_id = annotation['image_id']
+    img_id = annotation.get('_canonical_id') or annotation['image_id']
     meta_json = src_dir / 'metadata' / f'{img_id}.json'
     meta_json.parent.mkdir(parents=True, exist_ok=True)
-    meta_json.write_text(json.dumps(annotation, indent=2), encoding='utf-8')
+    with tempfile.NamedTemporaryFile('w', encoding='utf-8', dir=meta_json.parent, suffix='.part', delete=False) as tf:
+        tmp_p = Path(tf.name)
+        json.dump(annotation, tf, indent=2, ensure_ascii=False)
+    os.replace(tmp_p, meta_json)
     iw = max(1, int(annotation.get('image_width') or 1))
     ih = max(1, int(annotation.get('image_height') or 1))
     yolo_lines = []
@@ -159,10 +166,13 @@ def persist(annotation):
         nw = float(b['w']) / iw
         nh = float(b['h']) / ih
         yolo_lines.append(f'0 {cx:.6f} {cy:.6f} {nw:.6f} {nh:.6f}')
-    if annotation.get('review_status') == 'reviewed':
+    if annotation.get('review_status') == 'reviewed' and not annotation.get('uncertain'):
         lbl_path = src_dir / 'labels' / f'{img_id}.txt'
         lbl_path.parent.mkdir(parents=True, exist_ok=True)
-        lbl_path.write_text('\n'.join(yolo_lines) + ('\n' if yolo_lines else ''), encoding='utf-8')
+        with tempfile.NamedTemporaryFile('w', encoding='utf-8', dir=lbl_path.parent, suffix='.part', delete=False) as ltf:
+            ltmp = Path(ltf.name)
+            ltf.write('\n'.join(yolo_lines) + ('\n' if yolo_lines else ''))
+        os.replace(ltmp, lbl_path)
     meta_csv = src_dir / 'metadata' / 'annotations.csv'
     if meta_csv.exists():
         updates = {key: str(annotation.get(key, '')).lower() if isinstance(annotation.get(key), bool)
@@ -171,6 +181,7 @@ def persist(annotation):
         updates['pothole_count'] = str(len(annotation.get('pothole_boxes', [])))
         update_inventory(meta_csv, img_id, updates)
     json_region_index.clear()
+    inventory.clear()
     return meta_json
 
 
@@ -381,18 +392,23 @@ if key not in st.session_state:
                         'h': max(1, int(round(bh * ih))),
                     })
         doc['_src_name'] = row.get('source', 'local_dashcam')
+        doc['_canonical_id'] = chosen
         if row.get('parent_video'):
             doc.setdefault('video_id', row['parent_video'])
         if row.get('timestamp_ms'):
             doc.setdefault('timestamp_ms', int(row['timestamp_ms']))
         ap = assist_idx.get(chosen, {})
-        if (not meta_json.exists() and row.get('review_status', 'unreviewed') == 'unreviewed'
-                and ap.get('boxes') and not doc['pothole_boxes']):
+        draft_boxes = ap.get('boxes') or doc.get('draft_ai_boxes') or []
+        if (row.get('review_status', 'unreviewed') == 'unreviewed'
+                and draft_boxes and not doc['pothole_boxes']):
             doc['pothole_boxes'] = [
                 {'x': b['x'], 'y': b['y'], 'w': b['w'], 'h': b['h'], '_editor_id': b['id']}
-                for b in ap['boxes']
+                for b in draft_boxes
             ]
-            st.session_state['annotation_assist_loaded_' + chosen] = ap
+            st.session_state['annotation_assist_loaded_' + chosen] = ap or {
+                'model_used': doc.get('model_name', 'yolo26x_us_v5_960.pt'),
+                'assist_bucket': doc.get('triage_bucket', ''),
+            }
     doc['source_filepath'] = row['filepath']
     st.session_state[key] = doc
     st.session_state['annotation_boxes_'+chosen] = editor_boxes(doc)

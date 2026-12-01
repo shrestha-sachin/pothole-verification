@@ -12,5 +12,13 @@
   "pothole_boxes": [],
   "negative_regions": [],
   "annotation_version": 1,
-  "standardized_id": "mapillary_236733639316147"
+  "standardized_id": "mapillary_236733639316147",
+  "_revision": 2,
+  "unsuitable": false,
+  "annotation_source": "human_reviewed",
+  "requires_human_review": false,
+  "unsuitable_reason": "",
+  "negative_subcategory": "",
+  "video_id": "",
+  "ground_truth_verified": false
 }

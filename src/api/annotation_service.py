@@ -113,16 +113,26 @@ class AnnotationService:
 
     def list_items(self, *, refresh: bool = False) -> list[dict[str, Any]]:
         now = time.monotonic()
-        if not refresh and self._index_cache and (now - self._index_cache[0]) < 20.0:
+        if not refresh and self._index_cache and (now - self._index_cache[0]) < 120.0:
             return self._index_cache[1]
 
         master, excluded, assisted = self._load_manifests()
         rows: list[dict[str, Any]] = []
+        valid_exts = {".jpg", ".jpeg", ".png", ".webp"}
         for src_name, src_dir in self.source_dirs().items():
             meta_csv = src_dir / "metadata" / "annotations.csv"
             if not meta_csv.exists():
                 continue
             meta_dir = src_dir / "metadata"
+            img_dir = src_dir / "images"
+            img_map: dict[str, str] = {}
+            if img_dir.is_dir():
+                with os.scandir(img_dir) as it:
+                    for entry in it:
+                        if entry.is_file():
+                            p = Path(entry.path)
+                            if p.suffix.lower() in valid_exts:
+                                img_map[p.stem] = p.relative_to(self.project_root).as_posix()
             with meta_csv.open(newline="", encoding="utf-8") as fh:
                 for r in csv.DictReader(fh):
                     img_id = (r.get("image_id") or "").strip()
@@ -136,13 +146,16 @@ class AnnotationService:
                         except Exception:
                             doc = None
 
-                    img_path = self._resolve_image_file(src_dir, img_id, doc)
-                    rel_path = ""
-                    if img_path is not None:
-                        try:
-                            rel_path = img_path.resolve().relative_to(self.project_root).as_posix()
-                        except ValueError:
-                            rel_path = str(img_path)
+                    rel_path = img_map.get(img_id, "")
+                    if not rel_path and doc and doc.get("source_filepath"):
+                        sf = Path(str(doc["source_filepath"]).replace("\\", "/"))
+                        resolved = sf if sf.is_absolute() else (self.project_root / sf)
+                        if resolved.is_file():
+                            try:
+                                rel_path = resolved.relative_to(self.project_root).as_posix()
+                            except ValueError:
+                                rel_path = str(resolved)
+                    img_available = bool(rel_path)
 
                     split = (r.get("split") or (master.get(img_id, {}).get("split")) or "train").strip().lower()
                     neg_boxes = doc.get("negative_regions", []) if doc else []
@@ -182,7 +195,7 @@ class AnnotationService:
                         "model_name": (doc.get("model_name") if doc else "") or ap.get("model_used", ""),
                         "original_filename": (Path(rel_path).name if rel_path else f"{img_id}.jpg"),
                         "filepath": rel_path,
-                        "image_available": img_path is not None,
+                        "image_available": img_available,
                         "split": split,
                         "group_id": r.get("group_id") or r.get("parent_video") or img_id,
                         "parent_video": r.get("parent_video") or (doc.get("video_id") if doc else "") or "",
@@ -563,6 +576,27 @@ class AnnotationService:
         tmp.replace(draft_path)
         return payload
 
+    def _update_cached_row(self, img_id: str, annotation: dict[str, Any]) -> None:
+        if not self._index_cache:
+            return
+        pos_boxes = annotation.get("pothole_boxes", [])
+        neg_boxes = annotation.get("negative_regions", [])
+        for row in self._index_cache[1]:
+            if row["image_id"] == img_id:
+                row["review_status"] = annotation.get("review_status") or row["review_status"]
+                row["pothole_count"] = len(pos_boxes)
+                row["negative_count"] = len(neg_boxes)
+                row["shadows_present"] = bool(annotation.get("shadows_present"))
+                row["patches_present"] = bool(annotation.get("patches_present"))
+                row["manholes_present"] = bool(annotation.get("manholes_present"))
+                row["negative_subcategory"] = annotation.get("negative_subcategory", "")
+                row["unsuitable"] = bool(annotation.get("unsuitable"))
+                row["ground_truth_verified"] = bool(annotation.get("ground_truth_verified"))
+                row["has_gt_event_id"] = any(bool(str(b.get("gt_event_id", "")).strip()) for b in pos_boxes)
+                if annotation.get("annotation_source"):
+                    row["annotation_source"] = annotation["annotation_source"]
+                break
+
     def save_boxes(
         self,
         image_id: str,
@@ -590,7 +624,7 @@ class AnnotationService:
             self._persist_canonical(detail["meta"], updated)
             (self.drafts_dir / f"{image_id}.json").unlink(missing_ok=True)
             self.db.log_audit(actor_role, "annotation_boxes_saved", "annotation_image", image_id, {"revision": updated["_revision"], "box_count": len(boxes)})
-            self.invalidate_index()
+            self._update_cached_row(image_id, updated)
             return {"annotation": updated, "boxes": editor_boxes(updated)}
 
     def save_review(
@@ -663,7 +697,7 @@ class AnnotationService:
             self._persist_canonical(detail["meta"], doc)
             (self.drafts_dir / f"{image_id}.json").unlink(missing_ok=True)
             self.db.log_audit(actor_role, "annotation_review_saved", "annotation_image", image_id, {"review_status": review_status, "revision": doc["_revision"]})
-            self.invalidate_index()
+            self._update_cached_row(image_id, doc)
             return {"annotation": doc, "boxes": editor_boxes(doc)}
 
     def _persist_canonical(self, row: dict[str, Any], annotation: dict[str, Any]) -> None:
@@ -783,6 +817,7 @@ class AnnotationService:
             )
         from ultralytics import YOLO
         from src.detector.inference import predict_frame_detections
+        from src.utils.config import resolve_device
 
         bgr = cv2.imread(str(src_path))
         if bgr is None:
@@ -800,6 +835,7 @@ class AnnotationService:
             conf=0.20,
             iou=0.50,
             imgsz=int(meta.get("input_imgsz", 960)),
+            device=resolve_device("auto"),
             roi=roi,
             tile_wide_roi=tile_wide,
             target_class_id=0,

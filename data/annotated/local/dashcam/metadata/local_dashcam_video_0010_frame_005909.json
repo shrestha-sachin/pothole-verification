@@ -1,0 +1,68 @@
+{
+  "image_id": "local_dashcam_video_0010_frame_005909",
+  "standardized_id": "local_dashcam_video_0010_frame_005909",
+  "legacy_image_id": "20261126232343_000006_0005909",
+  "source_filepath": "data/processed/video_frames/20261126232343_000006/20261126232343_000006_t000000196967.jpg",
+  "image_width": 3840,
+  "image_height": 2160,
+  "review_status": "reviewed",
+  "shadows_present": false,
+  "patches_present": false,
+  "manholes_present": false,
+  "uncertain": false,
+  "notes": "",
+  "pothole_boxes": [
+    {
+      "x": 2154,
+      "y": 1981,
+      "w": 190,
+      "h": 81,
+      "gt_event_id": "",
+      "_editor_id": "box_1796089493746_kmny5"
+    },
+    {
+      "x": 976,
+      "y": 1903,
+      "w": 208,
+      "h": 69,
+      "gt_event_id": "",
+      "_editor_id": "box_1796089495177_genof"
+    },
+    {
+      "x": 1258,
+      "y": 1934,
+      "w": 293,
+      "h": 81,
+      "gt_event_id": "",
+      "_editor_id": "box_1796089495930_7aaku"
+    },
+    {
+      "x": 711,
+      "y": 1826,
+      "w": 188,
+      "h": 106,
+      "gt_event_id": "",
+      "_editor_id": "box_1796089498059_24jc2"
+    }
+  ],
+  "negative_regions": [],
+  "annotation_version": 1,
+  "video_id": "",
+  "parent_video": "local_dashcam_video_0010",
+  "frame_index": 5909,
+  "timestamp_ms": 196967,
+  "split": "train",
+  "group_id": "dashcam_20261126",
+  "ground_truth_verified": false,
+  "target_annotation_complete": false,
+  "draft_ai_boxes": [],
+  "model_name": "yolo26x_us_v5_960.pt",
+  "model_version": "yolo26x_us_v5_960",
+  "triage_bucket": "no_detected_potholes",
+  "_revision": 2,
+  "unsuitable": false,
+  "annotation_source": "human_reviewed",
+  "requires_human_review": false,
+  "unsuitable_reason": "",
+  "negative_subcategory": ""
+}

@@ -22,11 +22,11 @@
   "hint_date": "",
   "days_from_hint": "",
   "geographic_overlap_flag": false,
-  "annotation_source": "ai_generated",
+  "annotation_source": "human_reviewed",
   "model_name": "grok-4.20-0309-non-reasoning",
   "model_version": "vlm-tiled-roi-v1",
   "review_status": "reviewed",
-  "requires_human_review": true,
+  "requires_human_review": false,
   "requires_manual_localization": false,
   "triage_bucket": "strong_pothole_candidate",
   "road_visible": true,
@@ -83,5 +83,7 @@
   "annotation_version": 1,
   "ground_truth_verified": false,
   "video_id": "",
-  "_revision": 2
+  "_revision": 6,
+  "ai_draft_source": "ai_generated",
+  "split": "train"
 }

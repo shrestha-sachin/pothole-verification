@@ -22,13 +22,13 @@
   "hint_date": "",
   "days_from_hint": "",
   "geographic_overlap_flag": false,
-  "annotation_source": "ai_generated",
-  "model_name": "grok-4.20-0309-non-reasoning",
-  "model_version": "vlm-tiled-roi-v1",
-  "review_status": "unreviewed",
-  "requires_human_review": true,
+  "annotation_source": "human_reviewed",
+  "model_name": "yolo26x_us_v5_960.pt",
+  "model_version": "yolo26x_us_v5_960",
+  "review_status": "reviewed",
+  "requires_human_review": false,
   "requires_manual_localization": false,
-  "triage_bucket": "strong_pothole_candidate",
+  "triage_bucket": "no_detected_potholes",
   "road_visible": true,
   "pavement_wet": false,
   "pavement_condition": "dry",
@@ -46,42 +46,142 @@
   "unsuitable_reason": "",
   "negative_subcategory": "",
   "notes": "",
-  "pothole_boxes": [],
-  "negative_regions": [],
-  "draft_ai_boxes": [
+  "pothole_boxes": [
     {
-      "id": "ai_mly_976761378612906_0",
-      "category": "pothole",
-      "x": 1693,
-      "y": 2086,
-      "w": 1520,
-      "h": 503,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Large irregular area of broken and spalled asphalt with multiple cavities and uneven broken edges visible in the foreground and mid-ground of the road surface."
+      "x": 1841,
+      "y": 2419,
+      "w": 175,
+      "h": 80,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087125203_pbl45"
     },
     {
-      "id": "ai_mly_976761378612906_1",
-      "category": "pothole",
-      "x": 889,
-      "y": 2204,
-      "w": 561,
-      "h": 218,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Large irregular area of broken and sunken asphalt with multiple connected cavities and spalled edges in the center of the road."
+      "x": 1623,
+      "y": 2393,
+      "w": 128,
+      "h": 35,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087126091_yhhvg"
+    },
+    {
+      "x": 1015,
+      "y": 2298,
+      "w": 231,
+      "h": 56,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087127419_s3i5a"
+    },
+    {
+      "x": 909,
+      "y": 2320,
+      "w": 108,
+      "h": 48,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087128531_filmh"
+    },
+    {
+      "x": 1009,
+      "y": 2276,
+      "w": 102,
+      "h": 69,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087129923_twxri"
+    },
+    {
+      "x": 1141,
+      "y": 2290,
+      "w": 110,
+      "h": 56,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087130754_5sjzu"
+    },
+    {
+      "x": 1139,
+      "y": 2421,
+      "w": 73,
+      "h": 33,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087131580_7x686"
+    },
+    {
+      "x": 1376,
+      "y": 2164,
+      "w": 154,
+      "h": 20,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087132667_6sj8w"
+    },
+    {
+      "x": 1365,
+      "y": 2197,
+      "w": 71,
+      "h": 24,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087133883_2a0ue"
+    },
+    {
+      "x": 1543,
+      "y": 2179,
+      "w": 76,
+      "h": 30,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087134763_pal9n"
+    },
+    {
+      "x": 1793,
+      "y": 2242,
+      "w": 69,
+      "h": 33,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087135691_8g2z2"
+    },
+    {
+      "x": 1685,
+      "y": 2177,
+      "w": 132,
+      "h": 43,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087137108_mpi9a"
+    },
+    {
+      "x": 2239,
+      "y": 2415,
+      "w": 534,
+      "h": 110,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087140899_gk185"
+    },
+    {
+      "x": 527,
+      "y": 2421,
+      "w": 215,
+      "h": 47,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087144867_dlz60"
+    },
+    {
+      "x": 226,
+      "y": 2436,
+      "w": 189,
+      "h": 59,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087145811_e3qth"
+    },
+    {
+      "x": 572,
+      "y": 2321,
+      "w": 211,
+      "h": 83,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087147283_75pxh"
     }
   ],
+  "negative_regions": [],
+  "draft_ai_boxes": [],
   "annotation_version": 1,
   "ground_truth_verified": false,
   "video_id": "",
-  "_revision": 1
+  "_revision": 2,
+  "ai_draft_source": "ai_generated",
+  "split": "train"
 }

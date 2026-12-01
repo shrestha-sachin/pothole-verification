@@ -22,13 +22,13 @@
   "hint_date": "",
   "days_from_hint": "",
   "geographic_overlap_flag": false,
-  "annotation_source": "ai_generated",
-  "model_name": "grok-4.20-0309-non-reasoning",
-  "model_version": "vlm-tiled-roi-v1",
-  "review_status": "unreviewed",
-  "requires_human_review": true,
+  "annotation_source": "human_reviewed",
+  "model_name": "yolo26x_us_v5_960.pt",
+  "model_version": "yolo26x_us_v5_960",
+  "review_status": "reviewed",
+  "requires_human_review": false,
   "requires_manual_localization": false,
-  "triage_bucket": "strong_pothole_candidate",
+  "triage_bucket": "no_detected_potholes",
   "road_visible": true,
   "pavement_wet": false,
   "pavement_condition": "dry",
@@ -46,42 +46,126 @@
   "unsuitable_reason": "",
   "negative_subcategory": "",
   "notes": "",
-  "pothole_boxes": [],
-  "negative_regions": [],
-  "draft_ai_boxes": [
+  "pothole_boxes": [
     {
-      "id": "ai_mly_1607299857027239_0",
-      "category": "pothole",
-      "x": 1099,
-      "y": 2204,
-      "w": 468,
-      "h": 167,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Genuine open pothole with broken edges and depth visible in the asphalt surface ahead of the vehicle."
+      "x": 1201,
+      "y": 2357,
+      "w": 76,
+      "h": 40,
+      "gt_event_id": "",
+      "_editor_id": "box_1796085809941_h8jeq"
     },
     {
-      "id": "ai_mly_1607299857027239_1",
-      "category": "pothole",
-      "x": 2558,
-      "y": 2204,
-      "w": 351,
-      "h": 167,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Genuine open pothole with broken edges visible in the asphalt just ahead of the white sedan's rear wheel, on the right side of the lane."
+      "x": 1114,
+      "y": 2396,
+      "w": 70,
+      "h": 39,
+      "gt_event_id": "",
+      "_editor_id": "box_1796085810941_4cyoi"
+    },
+    {
+      "x": 1292,
+      "y": 2380,
+      "w": 76,
+      "h": 47,
+      "gt_event_id": "",
+      "_editor_id": "box_1796085812125_zjmns"
+    },
+    {
+      "x": 1205,
+      "y": 2423,
+      "w": 38,
+      "h": 23,
+      "gt_event_id": "",
+      "_editor_id": "box_1796085813388_ku0d5"
+    },
+    {
+      "x": 1384,
+      "y": 2290,
+      "w": 58,
+      "h": 20,
+      "gt_event_id": "",
+      "_editor_id": "box_1796085814804_7q2u3"
+    },
+    {
+      "x": 1468,
+      "y": 2287,
+      "w": 59,
+      "h": 28,
+      "gt_event_id": "",
+      "_editor_id": "box_1796085816853_ve4ko"
+    },
+    {
+      "x": 1503,
+      "y": 2232,
+      "w": 44,
+      "h": 39,
+      "gt_event_id": "",
+      "_editor_id": "box_1796085817853_l96hj"
+    },
+    {
+      "x": 1595,
+      "y": 2169,
+      "w": 51,
+      "h": 32,
+      "gt_event_id": "",
+      "_editor_id": "box_1796085819108_csj9o"
+    },
+    {
+      "x": 1949,
+      "y": 2257,
+      "w": 135,
+      "h": 34,
+      "gt_event_id": "",
+      "_editor_id": "box_1796085823164_6iatp"
+    },
+    {
+      "x": 1893,
+      "y": 2301,
+      "w": 137,
+      "h": 47,
+      "gt_event_id": "",
+      "_editor_id": "box_1796085824364_ax1lk"
+    },
+    {
+      "x": 2004,
+      "y": 2160,
+      "w": 81,
+      "h": 29,
+      "gt_event_id": "",
+      "_editor_id": "box_1796085825588_htilq"
+    },
+    {
+      "x": 2053,
+      "y": 2220,
+      "w": 84,
+      "h": 50,
+      "gt_event_id": "",
+      "_editor_id": "box_1796085826780_zhizq"
+    },
+    {
+      "x": 2134,
+      "y": 2298,
+      "w": 55,
+      "h": 29,
+      "gt_event_id": "",
+      "_editor_id": "box_1796085829092_cbp5h"
+    },
+    {
+      "x": 2193,
+      "y": 2386,
+      "w": 63,
+      "h": 68,
+      "gt_event_id": "",
+      "_editor_id": "box_1796085830172_lskif"
     }
   ],
+  "negative_regions": [],
+  "draft_ai_boxes": [],
   "annotation_version": 1,
   "ground_truth_verified": false,
   "video_id": "",
-  "_revision": 1
+  "_revision": 2,
+  "ai_draft_source": "ai_generated",
+  "split": "train"
 }

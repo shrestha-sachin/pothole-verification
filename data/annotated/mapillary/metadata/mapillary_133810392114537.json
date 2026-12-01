@@ -22,11 +22,11 @@
   "hint_date": "2025-10-08",
   "days_from_hint": "-2713",
   "geographic_overlap_flag": false,
-  "annotation_source": "ai_generated",
-  "model_name": "grok-4.20-0309-non-reasoning + gemini-4-hydrogen-visual-review",
-  "model_version": "vlm-tiled-roi-v1",
-  "review_status": "unreviewed",
-  "requires_human_review": true,
+  "annotation_source": "human_reviewed",
+  "model_name": "yolo26x_us_v5_960.pt",
+  "model_version": "yolo26x_us_v5_960",
+  "review_status": "reviewed",
+  "requires_human_review": false,
   "requires_manual_localization": true,
   "triage_bucket": "uncertain_detection",
   "road_visible": true,
@@ -46,57 +46,59 @@
   "unsuitable_reason": "",
   "negative_subcategory": "repaired_patch",
   "notes": "Small distant dark hole flagged uncertain; drop car shadow boxes.",
-  "pothole_boxes": [],
+  "pothole_boxes": [
+    {
+      "x": 3133,
+      "y": 2620,
+      "w": 92,
+      "h": 35,
+      "gt_event_id": "",
+      "_editor_id": "box_1796077059601_hhz9"
+    },
+    {
+      "x": 3152,
+      "y": 2596,
+      "w": 56,
+      "h": 23,
+      "gt_event_id": "",
+      "_editor_id": "box_1796077081161_nr7l"
+    },
+    {
+      "x": 3124,
+      "y": 2600,
+      "w": 99,
+      "h": 65,
+      "gt_event_id": "",
+      "_editor_id": "box_1796078034846_0_refw"
+    },
+    {
+      "x": 3076,
+      "y": 2262,
+      "w": 125,
+      "h": 32,
+      "gt_event_id": "",
+      "_editor_id": "box_1796078040822_qwmu2"
+    }
+  ],
   "negative_regions": [],
   "draft_ai_boxes": [
     {
       "id": "ai_mapillary_133810392114537_0",
       "category": "pothole",
-      "x": 3532,
-      "y": 2452,
-      "w": 186,
-      "h": 67,
+      "x": 3124,
+      "y": 2600,
+      "w": 99,
+      "h": 65,
       "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning + gemini-4-hydrogen-visual-review",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": false,
-      "verified_by_visual_audit": true,
-      "note": "Small dark hole near right lane"
-    },
-    {
-      "id": "ai_mapillary_133810392114537_1",
-      "category": "repaired_patch",
-      "x": 1886,
-      "y": 2164,
-      "w": 743,
-      "h": 94,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning + gemini-4-hydrogen-visual-review",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": true,
-      "note": "Asphalt patch strip"
-    },
-    {
-      "id": "ai_mapillary_133810392114537_2",
-      "category": "repaired_patch",
-      "x": 2922,
-      "y": 2328,
-      "w": 276,
-      "h": 93,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning + gemini-4-hydrogen-visual-review",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": true,
-      "note": "Small patch"
+      "model_name": "yolo26x_us_v5_960.pt",
+      "model_version": "yolo26x_us_v5_960",
+      "confidence": 0.281
     }
   ],
   "annotation_version": 1,
   "ground_truth_verified": false,
   "video_id": "",
-  "_revision": 1
+  "_revision": 5,
+  "ai_draft_source": "ai_generated",
+  "split": "val"
 }

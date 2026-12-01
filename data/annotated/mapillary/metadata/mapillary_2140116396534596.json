@@ -22,13 +22,13 @@
   "hint_date": "",
   "days_from_hint": "",
   "geographic_overlap_flag": false,
-  "annotation_source": "ai_generated",
-  "model_name": "grok-4.20-0309-non-reasoning",
-  "model_version": "vlm-tiled-roi-v1",
-  "review_status": "unreviewed",
-  "requires_human_review": true,
+  "annotation_source": "human_reviewed",
+  "model_name": "yolo26x_us_v5_960.pt",
+  "model_version": "yolo26x_us_v5_960",
+  "review_status": "reviewed",
+  "requires_human_review": false,
   "requires_manual_localization": false,
-  "triage_bucket": "strong_pothole_candidate",
+  "triage_bucket": "uncertain_detection",
   "road_visible": true,
   "pavement_wet": false,
   "pavement_condition": "dry",
@@ -46,57 +46,103 @@
   "unsuitable_reason": "",
   "negative_subcategory": "crack",
   "notes": "",
-  "pothole_boxes": [],
+  "pothole_boxes": [
+    {
+      "x": 1526,
+      "y": 2186,
+      "w": 63,
+      "h": 35,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087465211_0_29lx"
+    },
+    {
+      "x": 1637,
+      "y": 2391,
+      "w": 73,
+      "h": 40,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087465211_1_pkzo"
+    },
+    {
+      "x": 1053,
+      "y": 2296,
+      "w": 254,
+      "h": 45,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087470451_ubwyy"
+    },
+    {
+      "x": 1286,
+      "y": 2350,
+      "w": 154,
+      "h": 36,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087471595_roeas"
+    },
+    {
+      "x": 956,
+      "y": 2351,
+      "w": 163,
+      "h": 61,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087472707_c3t5g"
+    },
+    {
+      "x": 1727,
+      "y": 2238,
+      "w": 121,
+      "h": 39,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087474514_ac3bu"
+    },
+    {
+      "x": 1440,
+      "y": 2250,
+      "w": 219,
+      "h": 41,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087475587_ac2cp"
+    },
+    {
+      "x": 1783,
+      "y": 2352,
+      "w": 157,
+      "h": 45,
+      "gt_event_id": "",
+      "_editor_id": "box_1796087477083_q9e78"
+    }
+  ],
   "negative_regions": [],
   "draft_ai_boxes": [
     {
-      "id": "ai_mly_2140116396534596_0",
+      "id": "ai_mapillary_2140116396534596_0",
       "category": "pothole",
-      "x": 889,
-      "y": 2204,
-      "w": 678,
-      "h": 251,
+      "x": 1526,
+      "y": 2186,
+      "w": 63,
+      "h": 35,
       "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Large irregular area of broken and spalled asphalt with sunken cavities and jagged broken edges in the center of the road."
+      "model_name": "yolo26x_us_v5_960.pt",
+      "model_version": "yolo26x_us_v5_960",
+      "confidence": 0.2767
     },
     {
-      "id": "ai_mly_2140116396534596_1",
-      "category": "crack",
-      "x": 1815,
-      "y": 2157,
-      "w": 1097,
-      "h": 312,
+      "id": "ai_mapillary_2140116396534596_1",
+      "category": "pothole",
+      "x": 1637,
+      "y": 2391,
+      "w": 73,
+      "h": 40,
       "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Network of alligator/fatigue cracks and surface deterioration on the asphalt, but no genuine open potholes or spalled breakouts with broken edges visible."
-    },
-    {
-      "id": "ai_mly_2140116396534596_2",
-      "category": "crack",
-      "x": 1684,
-      "y": 2136,
-      "w": 538,
-      "h": 68,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Network of interconnected cracks and minor spalling adjacent to the main pothole area."
+      "model_name": "yolo26x_us_v5_960.pt",
+      "model_version": "yolo26x_us_v5_960",
+      "confidence": 0.2104
     }
   ],
   "annotation_version": 1,
   "ground_truth_verified": false,
   "video_id": "",
-  "_revision": 1
+  "_revision": 2,
+  "ai_draft_source": "ai_generated",
+  "split": "train"
 }

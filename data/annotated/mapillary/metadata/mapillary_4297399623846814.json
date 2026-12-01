@@ -22,13 +22,13 @@
   "hint_date": "",
   "days_from_hint": "",
   "geographic_overlap_flag": false,
-  "annotation_source": "ai_generated",
-  "model_name": "grok-4.20-0309-non-reasoning",
-  "model_version": "vlm-tiled-roi-v1",
-  "review_status": "unreviewed",
-  "requires_human_review": true,
+  "annotation_source": "human_reviewed",
+  "model_name": "yolo26x_us_v5_960.pt",
+  "model_version": "yolo26x_us_v5_960",
+  "review_status": "reviewed",
+  "requires_human_review": false,
   "requires_manual_localization": true,
-  "triage_bucket": "strong_pothole_candidate",
+  "triage_bucket": "uncertain_detection",
   "road_visible": true,
   "pavement_wet": false,
   "pavement_condition": "dry",
@@ -46,42 +46,99 @@
   "unsuitable_reason": "",
   "negative_subcategory": "",
   "notes": "",
-  "pothole_boxes": [],
+  "pothole_boxes": [
+    {
+      "x": 1173,
+      "y": 2218,
+      "w": 131,
+      "h": 53,
+      "gt_event_id": "",
+      "_editor_id": "box_1796082421211_0_ohvj"
+    },
+    {
+      "x": 936,
+      "y": 2339,
+      "w": 141,
+      "h": 62,
+      "gt_event_id": "",
+      "_editor_id": "box_1796082425451_n7ohx"
+    },
+    {
+      "x": 900,
+      "y": 2410,
+      "w": 88,
+      "h": 27,
+      "gt_event_id": "",
+      "_editor_id": "box_1796082426586_ohow6"
+    },
+    {
+      "x": 1013,
+      "y": 2413,
+      "w": 78,
+      "h": 38,
+      "gt_event_id": "",
+      "_editor_id": "box_1796082427595_zzwij"
+    },
+    {
+      "x": 1072,
+      "y": 2305,
+      "w": 88,
+      "h": 40,
+      "gt_event_id": "",
+      "_editor_id": "box_1796082428898_bc90t"
+    },
+    {
+      "x": 1090,
+      "y": 2383,
+      "w": 47,
+      "h": 22,
+      "gt_event_id": "",
+      "_editor_id": "box_1796082429883_8tw41"
+    },
+    {
+      "x": 2009,
+      "y": 2341,
+      "w": 84,
+      "h": 66,
+      "gt_event_id": "",
+      "_editor_id": "box_1796082434571_4pvoq"
+    },
+    {
+      "x": 1889,
+      "y": 2334,
+      "w": 66,
+      "h": 23,
+      "gt_event_id": "",
+      "_editor_id": "box_1796082435707_rtl8u"
+    },
+    {
+      "x": 1853,
+      "y": 2207,
+      "w": 58,
+      "h": 41,
+      "gt_event_id": "",
+      "_editor_id": "box_1796082437018_1zw51"
+    }
+  ],
   "negative_regions": [],
   "draft_ai_boxes": [
     {
-      "id": "ai_mly_4297399623846814_0",
+      "id": "ai_mapillary_4297399623846814_0",
       "category": "pothole",
-      "x": 865,
-      "y": 2204,
-      "w": 351,
-      "h": 167,
+      "x": 1173,
+      "y": 2218,
+      "w": 131,
+      "h": 53,
       "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": false,
-      "note": "Genuine open pothole with broken edges and depth visible in the asphalt surface ahead of the vehicle."
-    },
-    {
-      "id": "ai_mly_4297399623846814_1",
-      "category": "pothole",
-      "x": 1693,
-      "y": 2086,
-      "w": 2339,
-      "h": 671,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": false,
-      "verified_by_visual_audit": false,
-      "note": "Large area of severely cracked, spalled, and broken asphalt with multiple open cavities and uneven sunken sections along the road surface."
+      "model_name": "yolo26x_us_v5_960.pt",
+      "model_version": "yolo26x_us_v5_960",
+      "confidence": 0.2454
     }
   ],
   "annotation_version": 1,
   "ground_truth_verified": false,
   "video_id": "",
-  "_revision": 1
+  "_revision": 2,
+  "ai_draft_source": "ai_generated",
+  "split": "train"
 }

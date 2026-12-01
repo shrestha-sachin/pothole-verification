@@ -22,13 +22,13 @@
   "hint_date": "2026-10-23",
   "days_from_hint": "-449",
   "geographic_overlap_flag": false,
-  "annotation_source": "ai_generated",
-  "model_name": "grok-4.20-0309-non-reasoning + gemini-4-hydrogen-visual-review",
-  "model_version": "vlm-tiled-roi-v1",
-  "review_status": "unreviewed",
-  "requires_human_review": true,
+  "annotation_source": "human_reviewed",
+  "model_name": "yolo26x_us_v5_960.pt",
+  "model_version": "yolo26x_us_v5_960",
+  "review_status": "reviewed",
+  "requires_human_review": false,
   "requires_manual_localization": true,
-  "triage_bucket": "potential_pothole_needs_localization",
+  "triage_bucket": "uncertain_detection",
   "road_visible": true,
   "pavement_wet": false,
   "pavement_condition": "dry",
@@ -46,42 +46,67 @@
   "unsuitable_reason": "",
   "negative_subcategory": "repaired_patch",
   "notes": "Distant/shallow defect requires human boundary review.",
-  "pothole_boxes": [],
+  "pothole_boxes": [
+    {
+      "x": 1290,
+      "y": 1804,
+      "w": 104,
+      "h": 38,
+      "gt_event_id": "",
+      "_editor_id": "box_1796077733583_dtvqn"
+    },
+    {
+      "x": 1043,
+      "y": 1983,
+      "w": 64,
+      "h": 72,
+      "gt_event_id": "",
+      "_editor_id": "box_1796077735246_7ehtl"
+    },
+    {
+      "x": 1094,
+      "y": 1884,
+      "w": 74,
+      "h": 36,
+      "gt_event_id": "",
+      "_editor_id": "box_1796077736878_oy98w"
+    },
+    {
+      "x": 780,
+      "y": 2005,
+      "w": 65,
+      "h": 21,
+      "gt_event_id": "",
+      "_editor_id": "box_1796077747774_379wq"
+    },
+    {
+      "x": 2039,
+      "y": 2198,
+      "w": 90,
+      "h": 50,
+      "gt_event_id": "",
+      "_editor_id": "box_1796077751662_0_fvx2"
+    }
+  ],
   "negative_regions": [],
   "draft_ai_boxes": [
     {
       "id": "ai_mapillary_1243026240410375_0",
       "category": "pothole",
-      "x": 907,
-      "y": 1759,
-      "w": 262,
-      "h": 78,
+      "x": 2039,
+      "y": 2198,
+      "w": 90,
+      "h": 50,
       "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning + gemini-4-hydrogen-visual-review",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": false,
-      "verified_by_visual_audit": true,
-      "note": "Shallow spalled alligator patch in distance"
-    },
-    {
-      "id": "ai_mapillary_1243026240410375_1",
-      "category": "repaired_patch",
-      "x": 121,
-      "y": 1963,
-      "w": 524,
-      "h": 141,
-      "annotation_source": "ai_generated",
-      "model_name": "grok-4.20-0309-non-reasoning + gemini-4-hydrogen-visual-review",
-      "model_version": "vlm-tiled-roi-v1",
-      "confidence": null,
-      "localizable": true,
-      "verified_by_visual_audit": true,
-      "note": "Foreground sealed patch"
+      "model_name": "yolo26x_us_v5_960.pt",
+      "model_version": "yolo26x_us_v5_960",
+      "confidence": 0.2303
     }
   ],
   "annotation_version": 1,
   "ground_truth_verified": false,
   "video_id": "",
-  "_revision": 1
+  "_revision": 2,
+  "ai_draft_source": "ai_generated",
+  "split": "test"
 }

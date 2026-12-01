@@ -1,0 +1,73 @@
+{
+  "image_id": "local_dashcam_video_0010_frame_003000",
+  "standardized_id": "local_dashcam_video_0010_frame_003000",
+  "legacy_image_id": "20261126232343_000006_0003000",
+  "source_filepath": "data/processed/video_frames/20261126232343_000006/20261126232343_000006_t000000100000.jpg",
+  "image_width": 3840,
+  "image_height": 2160,
+  "review_status": "reviewed",
+  "shadows_present": false,
+  "patches_present": false,
+  "manholes_present": false,
+  "uncertain": false,
+  "notes": "",
+  "pothole_boxes": [
+    {
+      "x": 1972,
+      "y": 1697,
+      "w": 44,
+      "h": 25,
+      "gt_event_id": "",
+      "_editor_id": "box_1796089012094_0_gy6v"
+    },
+    {
+      "x": 2051,
+      "y": 1748,
+      "w": 59,
+      "h": 37,
+      "gt_event_id": "",
+      "_editor_id": "box_1796089015110_yeei0"
+    },
+    {
+      "x": 2149,
+      "y": 1831,
+      "w": 63,
+      "h": 32,
+      "gt_event_id": "",
+      "_editor_id": "box_1796089016279_71z8w"
+    }
+  ],
+  "negative_regions": [],
+  "annotation_version": 1,
+  "video_id": "",
+  "parent_video": "local_dashcam_video_0010",
+  "frame_index": 3000,
+  "timestamp_ms": 100000,
+  "split": "train",
+  "group_id": "dashcam_20261126",
+  "ground_truth_verified": false,
+  "target_annotation_complete": false,
+  "draft_ai_boxes": [
+    {
+      "id": "ai_local_dashcam_video_0010_frame_003000_0",
+      "category": "pothole",
+      "x": 1972,
+      "y": 1697,
+      "w": 44,
+      "h": 25,
+      "annotation_source": "ai_generated",
+      "model_name": "yolo26x_us_v5_960.pt",
+      "model_version": "yolo26x_us_v5_960",
+      "confidence": 0.2449
+    }
+  ],
+  "model_name": "yolo26x_us_v5_960.pt",
+  "model_version": "yolo26x_us_v5_960",
+  "triage_bucket": "uncertain_detection",
+  "_revision": 2,
+  "unsuitable": false,
+  "annotation_source": "human_reviewed",
+  "requires_human_review": false,
+  "unsuitable_reason": "",
+  "negative_subcategory": ""
+}

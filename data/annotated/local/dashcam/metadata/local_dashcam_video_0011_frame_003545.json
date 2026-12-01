@@ -1,0 +1,85 @@
+{
+  "image_id": "local_dashcam_video_0011_frame_003545",
+  "standardized_id": "local_dashcam_video_0011_frame_003545",
+  "legacy_image_id": "20261126232838_000007_0003545",
+  "source_filepath": "data/processed/video_frames/20261126232838_000007/20261126232838_000007_t000000118167.jpg",
+  "image_width": 3840,
+  "image_height": 2160,
+  "review_status": "reviewed",
+  "shadows_present": false,
+  "patches_present": false,
+  "manholes_present": false,
+  "uncertain": false,
+  "notes": "",
+  "pothole_boxes": [
+    {
+      "x": 2291,
+      "y": 2031,
+      "w": 131,
+      "h": 60,
+      "gt_event_id": "",
+      "_editor_id": "box_1796088235967_0_jkb7"
+    },
+    {
+      "x": 911,
+      "y": 1923,
+      "w": 55,
+      "h": 32,
+      "gt_event_id": "",
+      "_editor_id": "box_1796088235967_1_ncp0"
+    },
+    {
+      "x": 2503,
+      "y": 2040,
+      "w": 143,
+      "h": 78,
+      "gt_event_id": "",
+      "_editor_id": "box_1796088239103_nfywe"
+    }
+  ],
+  "negative_regions": [],
+  "annotation_version": 1,
+  "video_id": "",
+  "parent_video": "local_dashcam_video_0011",
+  "frame_index": 3545,
+  "timestamp_ms": 118167,
+  "split": "train",
+  "group_id": "dashcam_20261126",
+  "ground_truth_verified": false,
+  "target_annotation_complete": false,
+  "draft_ai_boxes": [
+    {
+      "id": "ai_local_dashcam_video_0011_frame_003545_0",
+      "category": "pothole",
+      "x": 2291,
+      "y": 2031,
+      "w": 131,
+      "h": 60,
+      "annotation_source": "ai_generated",
+      "model_name": "yolo26x_us_v5_960.pt",
+      "model_version": "yolo26x_us_v5_960",
+      "confidence": 0.5368
+    },
+    {
+      "id": "ai_local_dashcam_video_0011_frame_003545_1",
+      "category": "pothole",
+      "x": 911,
+      "y": 1923,
+      "w": 55,
+      "h": 32,
+      "annotation_source": "ai_generated",
+      "model_name": "yolo26x_us_v5_960.pt",
+      "model_version": "yolo26x_us_v5_960",
+      "confidence": 0.2907
+    }
+  ],
+  "model_name": "yolo26x_us_v5_960.pt",
+  "model_version": "yolo26x_us_v5_960",
+  "triage_bucket": "high_conf_candidate",
+  "_revision": 2,
+  "unsuitable": false,
+  "annotation_source": "human_reviewed",
+  "requires_human_review": false,
+  "unsuitable_reason": "",
+  "negative_subcategory": ""
+}

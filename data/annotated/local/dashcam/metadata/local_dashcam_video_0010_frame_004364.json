@@ -1,0 +1,125 @@
+{
+  "image_id": "local_dashcam_video_0010_frame_004364",
+  "standardized_id": "local_dashcam_video_0010_frame_004364",
+  "legacy_image_id": "20261126232343_000006_0004364",
+  "source_filepath": "data/processed/video_frames/20261126232343_000006/20261126232343_000006_t000000145467.jpg",
+  "image_width": 3840,
+  "image_height": 2160,
+  "review_status": "reviewed",
+  "shadows_present": false,
+  "patches_present": false,
+  "manholes_present": false,
+  "uncertain": false,
+  "notes": "",
+  "pothole_boxes": [
+    {
+      "x": 2013,
+      "y": 1762,
+      "w": 57,
+      "h": 31,
+      "gt_event_id": "",
+      "_editor_id": "box_1796088367742_0_uq92"
+    },
+    {
+      "x": 1368,
+      "y": 1724,
+      "w": 47,
+      "h": 26,
+      "gt_event_id": "",
+      "_editor_id": "box_1796088367742_1_yzvj"
+    },
+    {
+      "x": 933,
+      "y": 1932,
+      "w": 120,
+      "h": 80,
+      "gt_event_id": "",
+      "_editor_id": "box_1796088367742_2_luyh"
+    },
+    {
+      "x": 2109,
+      "y": 1823,
+      "w": 46,
+      "h": 24,
+      "gt_event_id": "",
+      "_editor_id": "box_1796088367742_3_4bu4"
+    },
+    {
+      "x": 2684,
+      "y": 2028,
+      "w": 90,
+      "h": 103,
+      "gt_event_id": "",
+      "_editor_id": "box_1796088370901_ex995"
+    }
+  ],
+  "negative_regions": [],
+  "annotation_version": 1,
+  "video_id": "",
+  "parent_video": "local_dashcam_video_0010",
+  "frame_index": 4364,
+  "timestamp_ms": 145467,
+  "split": "train",
+  "group_id": "dashcam_20261126",
+  "ground_truth_verified": false,
+  "target_annotation_complete": false,
+  "draft_ai_boxes": [
+    {
+      "id": "ai_local_dashcam_video_0010_frame_004364_0",
+      "category": "pothole",
+      "x": 2013,
+      "y": 1762,
+      "w": 57,
+      "h": 31,
+      "annotation_source": "ai_generated",
+      "model_name": "yolo26x_us_v5_960.pt",
+      "model_version": "yolo26x_us_v5_960",
+      "confidence": 0.5923
+    },
+    {
+      "id": "ai_local_dashcam_video_0010_frame_004364_1",
+      "category": "pothole",
+      "x": 1368,
+      "y": 1724,
+      "w": 47,
+      "h": 26,
+      "annotation_source": "ai_generated",
+      "model_name": "yolo26x_us_v5_960.pt",
+      "model_version": "yolo26x_us_v5_960",
+      "confidence": 0.5675
+    },
+    {
+      "id": "ai_local_dashcam_video_0010_frame_004364_2",
+      "category": "pothole",
+      "x": 933,
+      "y": 1932,
+      "w": 120,
+      "h": 80,
+      "annotation_source": "ai_generated",
+      "model_name": "yolo26x_us_v5_960.pt",
+      "model_version": "yolo26x_us_v5_960",
+      "confidence": 0.2552
+    },
+    {
+      "id": "ai_local_dashcam_video_0010_frame_004364_3",
+      "category": "pothole",
+      "x": 2109,
+      "y": 1823,
+      "w": 46,
+      "h": 24,
+      "annotation_source": "ai_generated",
+      "model_name": "yolo26x_us_v5_960.pt",
+      "model_version": "yolo26x_us_v5_960",
+      "confidence": 0.2189
+    }
+  ],
+  "model_name": "yolo26x_us_v5_960.pt",
+  "model_version": "yolo26x_us_v5_960",
+  "triage_bucket": "high_conf_candidate",
+  "_revision": 2,
+  "unsuitable": false,
+  "annotation_source": "human_reviewed",
+  "requires_human_review": false,
+  "unsuitable_reason": "",
+  "negative_subcategory": ""
+}
