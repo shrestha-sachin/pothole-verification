@@ -229,6 +229,7 @@ export function HomePage({
           setData(payload);
           if (payload.available_detectors && payload.available_detectors.length > 0) {
             const preferred =
+              payload.available_detectors.find((n) => n.includes('yolo26x_balanced_v1')) ||
               payload.available_detectors.find((n) => n.includes('exp_c')) ||
               payload.available_detectors[0];
             setSelectedModel(preferred);
