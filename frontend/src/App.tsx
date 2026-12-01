@@ -5,6 +5,7 @@ import { AdminPages } from './pages/AdminPages';
 import { AnnotationStudioPage } from './pages/AnnotationStudioPage';
 import { ContributorPortalPage } from './pages/ContributorPortalPage';
 import { ContributorReviewQueuePage } from './pages/ContributorReviewQueuePage';
+import { HomePage } from './pages/HomePage';
 import { InspectionsPage } from './pages/InspectionsPage';
 import { MapPage } from './pages/MapPage';
 import { OverviewPage } from './pages/OverviewPage';
@@ -13,14 +14,15 @@ import { ResearchWorkspacePage } from './pages/ResearchWorkspacePage';
 import type { WorkspaceBootstrap, WorkspaceRole } from './types/platform';
 
 const DEFAULT_PAGE_FOR_ROLE: Record<WorkspaceRole, NavPageId> = {
-  public_contributor: 'contributions',
-  municipal_inspector: 'overview',
-  research_admin: 'overview',
+  public_contributor: 'home',
+  municipal_inspector: 'home',
+  research_admin: 'home',
 };
 
 const ROLE_ALLOWED_PAGES: Record<WorkspaceRole, Set<NavPageId>> = {
-  public_contributor: new Set(['contributions', 'map']),
+  public_contributor: new Set(['home', 'contributions', 'map']),
   municipal_inspector: new Set([
+    'home',
     'overview',
     'inspections',
     'reports',
@@ -29,6 +31,7 @@ const ROLE_ALLOWED_PAGES: Record<WorkspaceRole, Set<NavPageId>> = {
     'contributor-review',
   ]),
   research_admin: new Set([
+    'home',
     'overview',
     'inspections',
     'reports',
@@ -60,6 +63,7 @@ export function App() {
   const [focusedReportId, setFocusedReportId] = useState<string | null>(null);
   const [pendingReportsCount, setPendingReportsCount] = useState<number>(0);
   const [pendingContributionsCount, setPendingContributionsCount] = useState<number>(0);
+  const [presentationMode, setPresentationMode] = useState<boolean>(false);
   const [toasts, setToasts] = useState<Array<{ id: number; message: string; isError?: boolean }>>([]);
 
   const notify = useCallback((message: string, isError = false) => {
@@ -97,7 +101,21 @@ export function App() {
 
   useEffect(() => {
     window.location.hash = `#/${activePage}`;
-  }, [activePage]);
+    if (activePage !== 'home' && presentationMode) {
+      setPresentationMode(false);
+    }
+  }, [activePage, presentationMode]);
+
+  useEffect(() => {
+    if (!presentationMode) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setPresentationMode(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [presentationMode]);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -126,6 +144,15 @@ export function App() {
 
   const renderPage = () => {
     switch (activePage) {
+      case 'home':
+        return (
+          <HomePage
+            role={role}
+            onNavigate={setActivePage}
+            presentationMode={presentationMode}
+            onTogglePresentationMode={setPresentationMode}
+          />
+        );
       case 'overview':
         return (
           <OverviewPage
@@ -184,6 +211,17 @@ export function App() {
     }
   };
 
+  if (activePage === 'home') {
+    return (
+      <HomePage
+        role={role}
+        onNavigate={setActivePage}
+        presentationMode={presentationMode}
+        onTogglePresentationMode={setPresentationMode}
+      />
+    );
+  }
+
   return (
     <AppShell
       role={role}
@@ -193,6 +231,7 @@ export function App() {
       onNavigate={setActivePage}
       pendingReportsCount={pendingReportsCount}
       pendingContributionsCount={pendingContributionsCount}
+      presentationMode={presentationMode}
       toasts={toasts}
       onDismissToast={(id) => setToasts((t) => t.filter((x) => x.id !== id))}
     >

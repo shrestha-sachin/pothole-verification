@@ -8,6 +8,7 @@ import {
   Database as DbIcon,
   FileText,
   FlaskConical,
+  GraduationCap,
   HelpCircle,
   LayoutDashboard,
   Map as MapIcon,
@@ -27,6 +28,7 @@ import {
 import type { WorkspaceBootstrap, WorkspaceRole } from '../types/platform';
 
 export type NavPageId =
+  | 'home'
   | 'overview'
   | 'inspections'
   | 'reports'
@@ -46,7 +48,7 @@ export type NavPageId =
 export interface NavItem {
   id: NavPageId;
   label: string;
-  section: 'Operations' | 'Contributions' | 'Research' | 'Administration';
+  section: 'Symposium' | 'Operations' | 'Contributions' | 'Research' | 'Administration';
   icon: React.ReactNode;
   capability: string;
   badge?: number | string;
@@ -66,6 +68,7 @@ export function AppShell({
   onNavigate,
   pendingReportsCount,
   pendingContributionsCount,
+  presentationMode = false,
   toasts,
   onDismissToast,
   children,
@@ -77,6 +80,7 @@ export function AppShell({
   onNavigate: (page: NavPageId) => void;
   pendingReportsCount?: number;
   pendingContributionsCount?: number;
+  presentationMode?: boolean;
   toasts: Array<{ id: number; message: string; isError?: boolean }>;
   onDismissToast: (id: number) => void;
   children: React.ReactNode;
@@ -92,6 +96,13 @@ export function AppShell({
 
   const navItems: NavItem[] = useMemo(
     () => [
+      {
+        id: 'home',
+        label: 'Research Overview',
+        section: 'Symposium',
+        icon: <GraduationCap size={16} />,
+        capability: 'always_visible',
+      },
       {
         id: 'overview',
         label: 'Operations Overview',
@@ -203,9 +214,13 @@ export function AppShell({
     [pendingContributionsCount, pendingReportsCount],
   );
 
-  const visibleNav = useMemo(() => navItems.filter((item) => caps.has(item.capability)), [navItems, caps]);
-  const sections: Array<NavItem['section']> = ['Operations', 'Contributions', 'Research', 'Administration'];
+  const visibleNav = useMemo(
+    () => navItems.filter((item) => item.capability === 'always_visible' || caps.has(item.capability)),
+    [navItems, caps],
+  );
+  const sections: Array<NavItem['section']> = ['Symposium', 'Operations', 'Contributions', 'Research', 'Administration'];
   const currentItem = navItems.find((n) => n.id === activePage) || visibleNav[0];
+  const hideChrome = presentationMode && activePage === 'home';
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -230,6 +245,7 @@ export function AppShell({
         Skip to main content
       </a>
 
+      {!hideChrome && (
       <aside className={`rl-sidebar ${collapsed ? 'collapsed' : ''} ${mobileOpen ? 'mobile-open' : ''}`} aria-label="Primary navigation">
         <div className="rl-brand">
           <div className="rl-brand-mark">
@@ -291,8 +307,10 @@ export function AppShell({
           </div>
         )}
       </aside>
+      )}
 
       <div className="rl-main-wrap">
+        {!hideChrome && (
         <header className="rl-header">
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
             <button
@@ -346,8 +364,9 @@ export function AppShell({
             </button>
           </div>
         </header>
+        )}
 
-        {!bannerDismissed && (
+        {!hideChrome && !bannerDismissed && (
           <div className="rl-proto-banner">
             <span>
               <strong>Local Prototype Workspace Mode (No Auth):</strong> Switching roles previews capability boundaries enforced by the local API server. All inference outputs require human verification and 2D detection confidence does not measure physical depth or structural severity.
@@ -363,7 +382,12 @@ export function AppShell({
           </div>
         )}
 
-        <main id="main-content" className={`rl-content ${activePage === 'annotate' ? 'studio-full' : ''}`} tabIndex={-1}>
+        <main
+          id="main-content"
+          className={`rl-content ${activePage === 'annotate' ? 'studio-full' : ''}`}
+          style={hideChrome ? { padding: 0, maxWidth: '100%' } : undefined}
+          tabIndex={-1}
+        >
           {children}
         </main>
       </div>

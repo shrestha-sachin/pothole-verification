@@ -43,6 +43,8 @@ results/annotated_videos/
 results/evidence/
 results/predictions/
 results/evaluations/
+results/symposium_demo/*
+!results/symposium_demo/README.md
 results/reports/*
 !results/reports/.gitkeep
 !results/reports/*.md

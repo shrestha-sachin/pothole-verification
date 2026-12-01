@@ -1585,9 +1585,362 @@ async def api_media_video(request: Request) -> Response:
     return _range_file_response(resolved, request, mime)
 
 
+async def api_symposium_overview(request: Request) -> JSONResponse:
+    """Read-only research overview payload for the symposium homepage (no model loading)."""
+    ctx = _ctx(request)
+    demo_dirs = [
+        ctx.project_root / "results" / "symposium_demo",
+        ctx.project_root / "frontend" / "public" / "symposium",
+    ]
+
+    def _find_asset(rel_name: str) -> Optional[Path]:
+        for base in demo_dirs:
+            cand = (base / rel_name).resolve()
+            try:
+                cand.relative_to(base.resolve())
+            except ValueError:
+                continue
+            if cand.is_file():
+                return cand
+        return None
+
+    video_keys = ["original.mp4", "processed.mp4", "combined.mp4", "detector_only.mp4", "verified.mp4"]
+    videos: dict[str, dict[str, Any]] = {}
+    for vk in video_keys:
+        found = _find_asset(vk)
+        videos[vk] = {
+            "available": found is not None,
+            "url": f"/api/symposium/media/{vk}" if found is not None else None,
+            "size_mb": round(found.stat().st_size / (1024 * 1024), 2) if found is not None else None,
+        }
+
+    examples: dict[str, dict[str, Any]] = {}
+    for ex_name in ["pothole", "shadow", "repaired_patch", "manhole_cover"]:
+        found_ex: Optional[tuple[Path, str]] = None
+        for ext in [".jpg", ".jpeg", ".png", ".webp"]:
+            cand = _find_asset(f"examples/{ex_name}{ext}")
+            if cand is not None:
+                found_ex = (cand, f"examples/{ex_name}{ext}")
+                break
+        examples[ex_name] = {
+            "available": found_ex is not None,
+            "url": f"/api/symposium/media/{found_ex[1]}" if found_ex is not None else None,
+        }
+
+    # Read-only dataset summary & validation snapshot
+    summary_p = ctx.project_root / "data" / "splits" / "dataset_summary.json"
+    dataset_summary = json.loads(summary_p.read_text(encoding="utf-8")) if summary_p.is_file() else {}
+    snap_p = ctx.project_root / "results" / "reports" / "validation_metrics_snapshot.json"
+    snapshot = json.loads(snap_p.read_text(encoding="utf-8")) if snap_p.is_file() else {}
+    exp_p = ctx.project_root / "results" / "reports" / "experiment_comparison.json"
+    exp_data = json.loads(exp_p.read_text(encoding="utf-8")) if exp_p.is_file() else {}
+
+    det_dir = ctx.project_root / "models" / "detector"
+    det_weights = sorted(det_dir.glob("*.pt")) if det_dir.is_dir() else []
+    ver_dir = ctx.project_root / "models" / "verifier"
+    ver_weights = sorted(ver_dir.glob("*.pt")) if ver_dir.is_dir() else []
+    samples_dir = ctx.project_root / "results" / "symposium_demo" / "samples"
+    samples = []
+    if samples_dir.is_dir():
+        for sp in sorted(samples_dir.iterdir()):
+            if sp.is_file() and sp.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}:
+                samples.append({
+                    "name": sp.name,
+                    "url": f"/api/symposium/media/samples/{sp.name}",
+                })
+    crops_dir = ctx.project_root / "data" / "processed" / "verifier_crops"
+    has_verifier_crops = any(
+        p.suffix.lower() in {".jpg", ".jpeg", ".png"}
+        for p in (crops_dir.rglob("*") if crops_dir.is_dir() else [])
+        if p.is_file()
+    )
+    eval_dir = ctx.project_root / "results" / "evaluations"
+    eval_files = sorted(eval_dir.glob("*.json")) if eval_dir.is_dir() else []
+
+    return JSONResponse({
+        "demo_directory": "results/symposium_demo",
+        "videos": videos,
+        "examples": examples,
+        "samples": samples,
+        "available_detectors": [p.name for p in det_weights],
+        "available_verifiers": [p.name for p in ver_weights],
+        "dataset": {
+            "dataset_version": dataset_summary.get("dataset_version") or snapshot.get("dataset_version"),
+            "splits": dataset_summary.get("splits") or snapshot.get("splits") or {},
+            "raw_audit_by_source": dataset_summary.get("raw_audit_by_source") or snapshot.get("raw_audit_by_source") or {},
+            "by_source_and_split": dataset_summary.get("by_source_and_split") or snapshot.get("by_source_and_split") or {},
+            "train_composition": dataset_summary.get("train_composition") or snapshot.get("train_composition") or {},
+            "verifier_crops_available": has_verifier_crops,
+        },
+        "detector_experiments": {
+            "split": "val",
+            "evaluated": exp_data.get("evaluated") or [],
+            "defined_experiments": exp_data.get("defined_experiments") or {},
+        },
+        "pipeline_status": {
+            "detector_weights_available": len(det_weights) > 0,
+            "verifier_weights_available": len(ver_weights) > 0,
+            "event_evaluations_available": len(eval_files) > 0,
+        },
+    })
+
+
+async def api_symposium_media(request: Request) -> Response:
+    """Serve allowlisted symposium demonstration videos and example images with HTTP 206 Range support."""
+    ctx = _ctx(request)
+    rel = (request.path_params.get("asset_path") or "").strip().lstrip("/").replace("\\", "/")
+    allowed_exact = {"original.mp4", "processed.mp4", "combined.mp4", "detector_only.mp4", "verified.mp4"}
+    allowed_examples = {
+        f"examples/{name}{ext}"
+        for name in ("pothole", "shadow", "repaired_patch", "manhole_cover")
+        for ext in (".jpg", ".jpeg", ".png", ".webp")
+    }
+    is_sample = (
+        rel.startswith("samples/")
+        and "/" not in rel[len("samples/"):]
+        and Path(rel).suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}
+    )
+    if rel not in allowed_exact and rel not in allowed_examples and not is_sample:
+        return JSONResponse({"error": "Asset not allowlisted."}, status_code=404)
+
+    for base in (ctx.project_root / "results" / "symposium_demo", ctx.project_root / "frontend" / "public" / "symposium"):
+        cand = (base / rel).resolve()
+        try:
+            cand.relative_to(base.resolve())
+        except ValueError:
+            continue
+        if cand.is_file():
+            mime = mimetypes.guess_type(str(cand))[0] or "application/octet-stream"
+            if rel.endswith(".mp4"):
+                return _range_file_response(cand, request, "video/mp4")
+            return FileResponse(str(cand), media_type=mime)
+
+    return JSONResponse({"error": "Demonstration asset not found."}, status_code=404)
+
+
+async def api_symposium_predict(request: Request) -> JSONResponse:
+    """Run on-demand trained detector (+ optional verifier) inference on an uploaded image or video."""
+    import tempfile
+    import time
+    import cv2
+    import numpy as np
+
+    ctx = _ctx(request)
+    det_dir = ctx.project_root / "models" / "detector"
+    det_weights = sorted(det_dir.glob("*.pt")) if det_dir.is_dir() else []
+    if not det_weights:
+        return JSONResponse(
+            {
+                "error": "No trained detector checkpoint found in models/detector/. Place your trained .pt file (e.g. yolo11n_exp_c.pt) in models/detector/ to enable live model testing.",
+                "available": False,
+            },
+            status_code=400,
+        )
+
+    settings = load_settings(ctx.settings_path)
+    default_det = Path(settings.get("detector_path", ""))
+    if not default_det.is_absolute():
+        default_det = ctx.project_root / default_det
+
+    form = await request.form()
+    requested_model = str(form.get("model_name") or "").strip()
+    if requested_model:
+        model_path = (det_dir / Path(requested_model).name).resolve()
+        if not model_path.is_file() or model_path.parent != det_dir.resolve():
+            return JSONResponse({"error": f"Requested detector '{requested_model}' not found in models/detector/."}, status_code=400)
+    elif default_det.is_file():
+        model_path = default_det
+    else:
+        model_path = det_weights[0]
+
+    upload = form.get("file")
+    sample_rel = str(form.get("sample_path") or "").strip().lstrip("/").replace("\\", "/")
+
+    is_video = False
+    raw_bytes: Optional[bytes] = None
+    upload_ext = ".jpg"
+    bgr = None
+
+    if upload is not None and hasattr(upload, "read"):
+        fname = str(getattr(upload, "filename", "") or "").lower()
+        ctype = str(getattr(upload, "content_type", "") or "").lower()
+        upload_ext = Path(fname).suffix or ".bin"
+        is_video = ctype.startswith("video/") or upload_ext in {".mp4", ".mov", ".avi", ".webm", ".mkv"}
+        raw_bytes = await upload.read()
+        limit_mb = 60 if is_video else 15
+        if len(raw_bytes) > limit_mb * 1024 * 1024:
+            return JSONResponse({"error": f"File exceeds {limit_mb} MB limit."}, status_code=400)
+        if not is_video:
+            arr = np.frombuffer(raw_bytes, dtype=np.uint8)
+            bgr = cv2.imdecode(arr, cv2.IMREAD_COLOR)
+    elif sample_rel:
+        base_demo = (ctx.project_root / "results" / "symposium_demo").resolve()
+        cand = (base_demo / sample_rel).resolve()
+        try:
+            cand.relative_to(base_demo)
+        except ValueError:
+            return JSONResponse({"error": "Invalid sample path."}, status_code=403)
+        if cand.is_file():
+            if cand.suffix.lower() in {".mp4", ".mov", ".avi", ".webm"}:
+                is_video = True
+                raw_bytes = cand.read_bytes()
+                upload_ext = cand.suffix.lower()
+            else:
+                bgr = cv2.imread(str(cand))
+
+    if not is_video and bgr is None:
+        return JSONResponse({"error": "Please upload a valid image (JPG/PNG/WebP) or video (MP4/MOV/WebM)."}, status_code=400)
+
+    from ultralytics import YOLO
+    from src.detector.inference import predict_frame_detections
+    from src.preprocessing.roi import DEFAULT_SOURCE_ROIS, SourceROI
+    from src.verifier.interface import load_verifier
+    from src.verifier.preprocessing import extract_padded_crop
+
+    cache = getattr(request.app.state, "_symposium_cache", None)
+    if cache is None:
+        cache = {}
+        request.app.state._symposium_cache = cache
+
+    m_key = f"det:{model_path}"
+    if m_key not in cache:
+        cache[m_key] = YOLO(str(model_path))
+    yolo_model = cache[m_key]
+
+    meta = load_checkpoint_metadata(model_path)
+    profile = str(meta.get("preprocessing_profile", "full_frame"))
+    tile_wide = bool(meta.get("tile_wide_roi", False) or profile == "roi_tiled")
+    roi = None
+    if profile in {"roi", "roi_tiled"} or tile_wide:
+        coords = (meta.get("source_rois") or {}).get("local_smartphone") or (meta.get("source_rois") or {}).get("local_dashcam")
+        roi = SourceROI(*[float(v) for v in coords]) if isinstance(coords, (list, tuple)) and len(coords) == 4 else DEFAULT_SOURCE_ROIS["local_smartphone"]
+
+    imgsz = int(meta.get("input_imgsz", 960))
+    device = auto_device()
+
+    ver_dir = ctx.project_root / "models" / "verifier"
+    ver_weights = sorted(ver_dir.glob("*.pt")) if ver_dir.is_dir() else []
+    default_ver = Path(settings.get("verifier_path", ""))
+    if not default_ver.is_absolute():
+        default_ver = ctx.project_root / default_ver
+    ver_path = default_ver if default_ver.is_file() else (ver_weights[0] if ver_weights else None)
+
+    verifier = None
+    if ver_path is not None:
+        v_key = f"ver:{ver_path}"
+        if v_key not in cache:
+            cache[v_key] = load_verifier(ver_path, threshold=float(settings.get("verifier_threshold", 0.5)), device=device)
+        v_obj = cache[v_key]
+        if v_obj.is_configured():
+            verifier = v_obj
+
+    def _infer_frame(frame_bgr: np.ndarray) -> list[dict[str, Any]]:
+        preds = predict_frame_detections(
+            yolo_model,
+            frame_bgr,
+            conf=0.15,
+            iou=0.50,
+            imgsz=imgsz,
+            device=device,
+            roi=roi,
+            tile_wide_roi=tile_wide,
+            target_class_id=0,
+        )
+        out = []
+        for p in preds:
+            x1, y1, x2, y2 = float(p["x1"]), float(p["y1"]), float(p["x2"]), float(p["y2"])
+            ver_score = None
+            ver_pass = None
+            if verifier is not None:
+                crop = extract_padded_crop(frame_bgr, (int(round(x1)), int(round(y1)), int(round(x2)), int(round(y2))), pad_frac=0.15)
+                if crop is not None and crop.size > 0:
+                    vres = verifier.score_crop(crop)
+                    ver_score = round(float(vres.pothole_score), 4)
+                    ver_pass = bool(vres.is_pothole)
+            out.append({
+                "x1": round(x1, 1),
+                "y1": round(y1, 1),
+                "x2": round(x2, 1),
+                "y2": round(y2, 1),
+                "conf": round(float(p["conf"]), 4),
+                "verifier_score": ver_score,
+                "verified_pothole": ver_pass,
+            })
+        return out
+
+    t0 = time.perf_counter()
+
+    if is_video and raw_bytes is not None:
+        tmp_path: Optional[Path] = None
+        try:
+            with tempfile.NamedTemporaryFile(suffix=upload_ext, delete=False) as tf:
+                tf.write(raw_bytes)
+                tmp_path = Path(tf.name)
+            cap = cv2.VideoCapture(str(tmp_path))
+            if not cap.isOpened():
+                return JSONResponse({"error": "Unable to decode uploaded video file."}, status_code=400)
+            fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
+            total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
+            w = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH) or 0)
+            h = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT) or 0)
+            max_samples = 12
+            step = max(1, total_frames // max_samples) if total_frames > 0 else int(max(1, fps))
+            frame_results = []
+            idx = 0
+            while len(frame_results) < max_samples:
+                if total_frames > 0 and idx >= total_frames:
+                    break
+                cap.set(cv2.CAP_PROP_POS_FRAMES, idx)
+                ok, frame = cap.read()
+                if not ok or frame is None:
+                    break
+                if w == 0 or h == 0:
+                    h, w = frame.shape[:2]
+                frame_results.append({
+                    "t": round(idx / fps, 2),
+                    "detections": _infer_frame(frame),
+                })
+                idx += step
+            cap.release()
+        finally:
+            if tmp_path is not None and tmp_path.is_file():
+                tmp_path.unlink(missing_ok=True)
+
+        elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 1)
+        return JSONResponse({
+            "media_type": "video",
+            "model_used": model_path.name,
+            "preprocessing": "roi_tiled" if tile_wide else profile,
+            "verifier_used": ver_path.name if verifier is not None else None,
+            "inference_ms": elapsed_ms,
+            "image_width": int(w),
+            "image_height": int(h),
+            "detections": frame_results[0]["detections"] if frame_results else [],
+            "frame_results": frame_results,
+        })
+
+    h, w = bgr.shape[:2]
+    detections = _infer_frame(bgr)
+    elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 1)
+    return JSONResponse({
+        "media_type": "image",
+        "model_used": model_path.name,
+        "preprocessing": "roi_tiled" if tile_wide else profile,
+        "verifier_used": ver_path.name if verifier is not None else None,
+        "inference_ms": elapsed_ms,
+        "image_width": int(w),
+        "image_height": int(h),
+        "detections": detections,
+        "frame_results": [],
+    })
+
+
 def build_api_routes() -> list[Route]:
     return [
         Route("/api/health", api_health, methods=["GET"]),
+        Route("/api/symposium/overview", api_symposium_overview, methods=["GET"]),
+        Route("/api/symposium/media/{asset_path:path}", api_symposium_media, methods=["GET"]),
+        Route("/api/symposium/predict", api_symposium_predict, methods=["POST"]),
         Route("/api/workspace", api_workspace, methods=["GET"]),
         Route("/api/overview", api_overview, methods=["GET"]),
         Route("/api/inspections", api_inspections_list, methods=["GET"]),
