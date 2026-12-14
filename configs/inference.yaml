@@ -1,6 +1,6 @@
 # Canonical inference configuration
-detector_checkpoint: models/detector/yolo26x_us_v5_960.pt
-verifier_checkpoint: models/verifier/verifier_v1.pt
+detector_checkpoint: models/detector/yolo26x_balanced_v1.pt
+verifier_checkpoint: models/verifier/verifier_v2.pt
 imgsz: 960
 confidence_threshold: 0.25
 iou_threshold: 0.50

@@ -11,9 +11,12 @@ All models are compared against unchanged original images and ground-truth bound
 | `yolo11n_exp_a.pt` (`exp_a_full_90_10`) | `full_frame` | 960 | 0.1150 | 0.0559 | 0.3214 | 0.1184 | 0.1731 | 0.1776 | 22.7 | Evaluated |
 | `yolo11n_exp_b.pt` (`exp_b_roi_90_10`) | `roi` | 960 | 0.1128 | 0.0502 | 0.2619 | 0.1447 | 0.1864 | 0.2897 | 20.2 | Evaluated |
 | `yolo11n_exp_c.pt` (`exp_c_tiled_90_10`) | `roi_tiled` | 960 | 0.1686 | 0.0591 | 0.2299 | 0.2632 | 0.2454 | 0.6262 | 30.9 | Evaluated |
+| `yolo11n_exp_f_tiled.pt` (`exp_f_tiled_50_50`) | `roi_tiled` | 960 | 0.1534 | 0.0559 | 1.0000 | 0.0391 | 0.0752 | 0.0000 | 78.1 | Evaluated |
+| `yolo26x_balanced_v1.pt` (`exp_f_balanced_50_50`) | `roi` | 960 | 0.1703 | 0.0586 | 0.1786 | 0.2344 | 0.2027 | 0.9324 | 50.1 | Evaluated |
+| `yolo26x_exp_f_tiled.pt` (`exp_f_tiled_50_50`) | `roi_tiled` | 960 | 0.1611 | 0.0508 | 0.4038 | 0.1641 | 0.2333 | 0.2095 | 38.6 | Evaluated |
 | `yolo26x_us_v5_960.pt` (`legacy_us_v5_full_frame`) | `full_frame` | 960 | 0.1226 | 0.0451 | 0.3000 | 0.1184 | 0.1698 | 0.1963 | 31.4 | Evaluated |
-| `yolo11n_exp_d_best_1280` (`exp_d_best_1280`) | `roi` | 1280 | - | - | - | - | - | - | - | Pending training |
-| `yolo11n_exp_e_best_80_20` (`exp_e_best_80_20`) | `roi` | 960 | - | - | - | - | - | - | - | Pending training |
+| `yolo11n_exp_d_best_1280` (`exp_d_best_1280`) | `roi_tiled` | 1280 | - | - | - | - | - | - | - | Pending training |
+| `yolo11n_exp_e_best_80_20` (`exp_e_best_80_20`) | `roi_tiled` | 960 | - | - | - | - | - | - | - | Pending training |
 
 ## 2. Metrics by Data Source (Evaluated Checkpoints)
 
@@ -28,6 +31,12 @@ All models are compared against unchanged original images and ground-truth bound
 | `yolo11n_exp_c.pt` | `local_dashcam` | 53 | 61 | 0.0983 | 0.0352 | 0.2222 | 0.1639 | 0.1887 | 0.6604 | 38.4 |
 | `yolo11n_exp_c.pt` | `mapillary` | 39 | 3 | 0.6667 | 0.1167 | 0.0667 | 0.6667 | 0.1212 | 0.7179 | 23.3 |
 | `yolo11n_exp_c.pt` | `rdd2022_usa` | 15 | 12 | 0.6454 | 0.2696 | 0.6667 | 0.6667 | 0.6667 | 0.2667 | 24.6 |
+| `yolo11n_exp_f_tiled.pt` | `mapillary` | 133 | 116 | 0.1158 | 0.0366 | 1.0000 | 0.0086 | 0.0171 | 0.0000 | 81.1 |
+| `yolo11n_exp_f_tiled.pt` | `rdd2022_usa` | 15 | 12 | 0.4704 | 0.2456 | 1.0000 | 0.3333 | 0.5000 | 0.0000 | 52.1 |
+| `yolo26x_balanced_v1.pt` | `mapillary` | 133 | 116 | 0.1251 | 0.0331 | 0.1494 | 0.1983 | 0.1704 | 0.9850 | 52.0 |
+| `yolo26x_balanced_v1.pt` | `rdd2022_usa` | 15 | 12 | 0.5658 | 0.2911 | 0.5000 | 0.5833 | 0.5385 | 0.4667 | 33.1 |
+| `yolo26x_exp_f_tiled.pt` | `mapillary` | 133 | 116 | 0.1410 | 0.0373 | 0.3696 | 0.1466 | 0.2099 | 0.2180 | 41.2 |
+| `yolo26x_exp_f_tiled.pt` | `rdd2022_usa` | 15 | 12 | 0.3577 | 0.1801 | 0.6667 | 0.3333 | 0.4444 | 0.1333 | 15.4 |
 | `yolo26x_us_v5_960.pt` | `local_dashcam` | 53 | 61 | 0.0743 | 0.0204 | 0.2353 | 0.0656 | 0.1026 | 0.2453 | 44.6 |
 | `yolo26x_us_v5_960.pt` | `mapillary` | 39 | 3 | 0.0316 | 0.0065 | 0.0000 | 0.0000 | 0.0000 | 0.0513 | 17.5 |
 | `yolo26x_us_v5_960.pt` | `rdd2022_usa` | 15 | 12 | 0.4213 | 0.2226 | 0.4545 | 0.4167 | 0.4348 | 0.4000 | 21.1 |

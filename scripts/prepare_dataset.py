@@ -27,6 +27,7 @@ def main(argv: list[str] | None = None) -> None:
             "exp_d_best_1280",
             "exp_e_best_80_20",
             "exp_f_balanced_50_50",
+            "exp_f_tiled_50_50",
         ],
         help="Experiment configuration profile from configs/training.yaml (default: active_experiment)",
     )

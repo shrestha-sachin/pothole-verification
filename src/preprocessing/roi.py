@@ -15,6 +15,9 @@ class SourceROI:
     x2: float
     y2: float
 
+    def to_tuple(self) -> tuple[float, float, float, float]:
+        return (self.x1, self.y1, self.x2, self.y2)
+
     def to_pixels(self, width: int, height: int) -> tuple[int, int, int, int]:
         px1 = max(0, min(width - 1, int(round(self.x1 * width))))
         py1 = max(0, min(height - 1, int(round(self.y1 * height))))

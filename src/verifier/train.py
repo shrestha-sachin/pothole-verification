@@ -493,9 +493,9 @@ def train_verifier(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Train MobileNetV3-Small verifier on road crops.")
-    parser.add_argument("--inventory", type=Path, default=PROJECT_ROOT / "data" / "metadata" / "crop_inventory.csv",
-                        help="Path to crop_inventory.csv")
-    parser.add_argument("--output", type=Path, default=PROJECT_ROOT / "models" / "verifier_v1.pt",
+    parser.add_argument("--inventory", type=Path, default=PROJECT_ROOT / "data" / "processed" / "verifier" / "verifier_manifest.csv",
+                        help="Path to verifier_manifest.csv or crop_inventory.csv")
+    parser.add_argument("--output", type=Path, default=PROJECT_ROOT / "models" / "verifier" / "verifier_v2.pt",
                         help="Output checkpoint path")
     parser.add_argument("--epochs-frozen", type=int, default=5, help="Epochs for frozen backbone training")
     parser.add_argument("--epochs-finetune", type=int, default=5, help="Epochs for fine-tuning")

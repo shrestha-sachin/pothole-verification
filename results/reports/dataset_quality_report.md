@@ -1,6 +1,6 @@
 # Pothole Detection Dataset Quality & Curation Report
 
-**Active Experiment Profile:** `exp_f_balanced_50_50` (`roi`)
+**Active Experiment Profile:** `exp_f_tiled_50_50` (`roi`)
 
 ## 1. Original Annotated Inventory (Approved Sources Only)
 
@@ -27,25 +27,25 @@
 
 | Split | Images | Positive Images | Negative Images | Pothole Boxes |
 | :--- | ---: | ---: | ---: | ---: |
-| **train** | 790 | 395 | 395 | 1086 |
-| **val** | 148 | 56 | 92 | 128 |
-| **test** | 113 | 56 | 57 | 150 |
+| **train** | 1195 | 533 | 662 | 1355 |
+| **val** | 234 | 63 | 171 | 136 |
+| **test** | 184 | 77 | 107 | 175 |
 
 ### Training Composition (Target vs. Achieved)
 - **Target:** Positive `50%`, Hard-Negative `40%`, Ordinary-Negative `10%`
-- **Achieved:** Positive `50.00%`, Hard-Negative `40.00%`, Ordinary-Negative `10.00%`
+- **Achieved:** Positive `44.60%`, Hard-Negative `32.97%`, Ordinary-Negative `12.97%`
 - **Unused reviewed negatives preserved:** 859 (plus full RDD2022 USA pool)
 
 ## 3. Small-Object Effective Pixel Resolution (Full Frame vs. ROI vs. Horizontal 2-Tile)
 
 | Mode | imgsz=640 Median (W×H px) | imgsz=960 Median (W×H px) | imgsz=1280 Median (W×H px) | % <16px @960 |
 | :--- | :---: | :---: | :---: | ---: |
-| `full_frame` | 17.6×9.2 | 26.3×13.8 | 35.1×18.3 | 61.7% |
-| `roi` | 18.1×9.4 | 27.1×14.1 | 36.2×18.8 | 59.4% |
-| `roi_tiled` | 27.3×14.4 | 41.0×21.6 | 54.7×28.8 | 28.3% |
+| `full_frame` | 16.5×8.3 | 24.7×12.5 | 33.0×16.7 | 67.1% |
+| `roi` | 17.0×8.7 | 25.5×13.1 | 34.0×17.5 | 64.9% |
+| `roi_tiled` | 27.1×14.1 | 40.6×21.1 | 54.1×28.2 | 30.0% |
 
 ## 4. ROI Coverage, Deduplication & Exclusions
-- **ROI Box Retention:** 1364 / 1366 boxes retained (0 dropped, 0 truncated).
+- **ROI Box Retention:** 1666 / 1366 boxes retained (0 dropped, 0 truncated).
 - **Deduplication:** {'exact_duplicates': 0, 'cross_split_near_duplicates': 0, 'adjacent_video_negative_duplicates': 13}
 - **Excluded/Flagged records logged:** 14 (see `data/manifests/excluded_images.csv`).
 
