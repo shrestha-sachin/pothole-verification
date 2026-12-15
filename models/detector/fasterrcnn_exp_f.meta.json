@@ -1,0 +1,88 @@
+{
+  "checkpoint": "models/detector/fasterrcnn_exp_f.pt",
+  "architecture": "fasterrcnn_resnet50_fpn",
+  "base_model": "torchvision/fasterrcnn_resnet50_fpn_coco_v1",
+  "experiment_name": "fasterrcnn_exp_f_960",
+  "experiment_profile": "exp_f_balanced_50_50",
+  "dataset_version": "curated_v1",
+  "data_config": "configs/detector.yaml",
+  "manifests": {
+    "master_manifest": "data/manifests/master_manifest.csv",
+    "dataset_summary": "data/splits/dataset_summary.json",
+    "frozen_manifest": "data/manifests/curated_v1_exp_f_balanced_50_50_manifest.csv",
+    "frozen_manifest_sha256": "05cd103b1c80aa65114b79dd3edc4494ff2544cc23aee4c46ee83077e7a24b9b",
+    "frozen_summary": "data/manifests/curated_v1_exp_f_balanced_50_50_summary.json"
+  },
+  "split_counts": {
+    "train": 790,
+    "val": 148,
+    "test": 113
+  },
+  "preprocessing_profile": "roi",
+  "tile_wide_roi": false,
+  "source_rois": {
+    "local_dashcam": [
+      0.04,
+      0.64,
+      0.88,
+      0.992
+    ],
+    "local_smartphone": [
+      0.04,
+      0.46,
+      0.96,
+      0.992
+    ],
+    "mapillary": [
+      0.0,
+      0.5,
+      1.0,
+      1.0
+    ],
+    "rdd2022_usa": [
+      0.0,
+      0.45,
+      1.0,
+      1.0
+    ]
+  },
+  "input_imgsz": 960,
+  "hyperparameters": {
+    "epochs_requested": 30,
+    "epochs_completed": 17,
+    "batch": 8,
+    "imgsz": 960,
+    "optimizer": "AdamW",
+    "lr": 0.0001,
+    "weight_decay": 0.0001,
+    "trainable_backbone_layers": 5,
+    "amp": true,
+    "seed": 42,
+    "device": "cuda:0"
+  },
+  "val_metrics": {
+    "images_evaluated": 148,
+    "total_gt_boxes": 128,
+    "roi_excluded_gt_boxes": 0,
+    "map_conf_floor": 0.001,
+    "operating_conf": 0.25,
+    "iou_threshold": 0.5,
+    "tp": 65,
+    "fp": 1924,
+    "fn": 63,
+    "precision": 0.0327,
+    "recall": 0.5078,
+    "f1": 0.0614,
+    "false_positives_per_image": 13.0,
+    "mAP50": 0.142,
+    "mAP50_95": 0.044,
+    "best_epoch": 7
+  },
+  "created_at": "2026-12-14T22:16:24.575499+00:00",
+  "package_versions": {
+    "python": "3.13.7",
+    "torch": "2.14.1+cu126",
+    "ultralytics": "8.4.190",
+    "opencv": "5.0.0"
+  }
+}

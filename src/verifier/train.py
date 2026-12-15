@@ -52,6 +52,8 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 CLASS_NAMES = ["non_pothole", "pothole"]
 CLASS_TO_IDX = {"non_pothole": 0, "pothole": 1}
 SUBTYPES = ["shadow", "repaired_patch", "manhole", "ordinary_road", "pothole"]
+SUPPORTED_ARCHITECTURES = ("mobilenet_v3_small", "vit_small_patch16_224_dino")
+VIT_DINO_TIMM_NAME = "vit_small_patch16_224.dino"
 
 
 class CorruptSampleError(Exception):
@@ -281,6 +283,91 @@ def build_mobilenet_v3(
     return model.to(device)
 
 
+def build_vit_small_dino(
+    pretrained: bool = True,
+    num_classes: int = 2,
+    device: str = "cpu",
+) -> nn.Module:
+    """Build DINO-pretrained ViT-Small/16 classifier with binary linear head."""
+    import timm
+
+    model = timm.create_model(
+        VIT_DINO_TIMM_NAME,
+        pretrained=pretrained,
+        num_classes=num_classes,
+    )
+    return model.to(device)
+
+
+def build_verifier_model(
+    architecture: str = "mobilenet_v3_small",
+    *,
+    pretrained: bool = True,
+    num_classes: int = 2,
+    device: str = "cpu",
+) -> nn.Module:
+    """Factory supporting MobileNetV3-Small and ViT-Small/16 DINO verifiers."""
+    if architecture == "mobilenet_v3_small":
+        return build_mobilenet_v3(pretrained=pretrained, num_classes=num_classes, device=device)
+    if architecture == "vit_small_patch16_224_dino":
+        return build_vit_small_dino(pretrained=pretrained, num_classes=num_classes, device=device)
+    raise ValueError(f"Unsupported verifier architecture '{architecture}'. Expected one of {SUPPORTED_ARCHITECTURES}.")
+
+
+def _configure_stage_param_groups(
+    model: nn.Module,
+    architecture: str,
+    stage: int,
+    *,
+    lr_head: float,
+    lr_backbone: float,
+    finetune_blocks: int = 4,
+) -> list[dict[str, Any]]:
+    """Configure frozen/trainable parameter groups cleanly for Stage 1 (head) and Stage 2 (backbone)."""
+    for param in model.parameters():
+        param.requires_grad = False
+
+    if architecture == "mobilenet_v3_small":
+        for param in model.classifier.parameters():
+            param.requires_grad = True
+        if stage == 1:
+            return [{"params": [p for p in model.classifier.parameters() if p.requires_grad], "lr": lr_head}]
+        for param in model.features.parameters():
+            param.requires_grad = True
+        return [
+            {"params": [p for p in model.features.parameters() if p.requires_grad], "lr": lr_backbone},
+            {"params": [p for p in model.classifier.parameters() if p.requires_grad], "lr": lr_head * 0.5},
+        ]
+
+    # ViT-Small/16 DINO (`model.head` linear classifier, `model.blocks`, `model.norm`)
+    for param in model.head.parameters():
+        param.requires_grad = True
+    if stage == 1:
+        return [{"params": [p for p in model.head.parameters() if p.requires_grad], "lr": lr_head}]
+
+    backbone_params: list[nn.Parameter] = []
+    if hasattr(model, "norm"):
+        for p in model.norm.parameters():
+            p.requires_grad = True
+            backbone_params.append(p)
+    if finetune_blocks > 0 and hasattr(model, "blocks"):
+        target_blocks = list(model.blocks)[-finetune_blocks:]
+        for blk in target_blocks:
+            for p in blk.parameters():
+                p.requires_grad = True
+                backbone_params.append(p)
+    else:
+        for name, p in model.named_parameters():
+            if not name.startswith("head."):
+                p.requires_grad = True
+                backbone_params.append(p)
+
+    return [
+        {"params": backbone_params, "lr": lr_backbone},
+        {"params": [p for p in model.head.parameters() if p.requires_grad], "lr": lr_head * 0.5},
+    ]
+
+
 def evaluate_verifier(
     model: nn.Module,
     val_loader: DataLoader,
@@ -340,8 +427,10 @@ def train_verifier(
     train_samples: list[dict],
     val_samples: list[dict],
     output_checkpoint: str | Path = "models/verifier/verifier_v2.pt",
+    architecture: str = "mobilenet_v3_small",
     epochs_frozen: int = 5,
     epochs_finetune: int = 5,
+    finetune_blocks: int = 4,
     batch_size: int = 32,
     lr_head: float = 1e-3,
     lr_backbone: float = 1e-4,
@@ -349,11 +438,13 @@ def train_verifier(
     seed: int = 42,
     allow_skip_invalid: bool = False,
 ) -> Path:
-    """Run reproducible two-stage training for MobileNetV3-Small with validation checkpoint selection."""
+    """Run reproducible two-stage training for MobileNetV3-Small or ViT-Small/16 DINO."""
     if not train_samples:
         raise ValueError("Cannot train verifier: train_samples is empty.")
     if not val_samples:
         raise ValueError("Cannot train verifier: val_samples is empty. Held-out validation data is required.")
+    if architecture not in SUPPORTED_ARCHITECTURES:
+        raise ValueError(f"Unsupported architecture '{architecture}'. Expected {SUPPORTED_ARCHITECTURES}.")
 
     # Seed reproducibility
     random.seed(seed)
@@ -368,7 +459,7 @@ def train_verifier(
     dev = "cuda" if torch.cuda.is_available() and device in ("auto", "cuda") else (
         "mps" if torch.backends.mps.is_available() and device in ("auto", "mps") else "cpu"
     )
-    logger.info("Training MobileNetV3-Small on %s (Seed: %d)", dev, seed)
+    logger.info("Training %s verifier on %s (Seed: %d)", architecture, dev, seed)
 
     # Check split independence
     check_split_independence(train_samples, val_samples)
@@ -379,20 +470,26 @@ def train_verifier(
     train_loader = DataLoader(train_ds, batch_size=batch_size, shuffle=True, drop_last=False)
     val_loader = DataLoader(val_ds, batch_size=batch_size, shuffle=False, drop_last=False)
 
-    model = build_mobilenet_v3(pretrained=True, num_classes=2, device=dev)
+    model = build_verifier_model(architecture=architecture, pretrained=True, num_classes=2, device=dev)
     criterion = nn.CrossEntropyLoss()
 
     best_val_f1 = -1.0
     best_val_loss = float("inf")
     best_state_dict: Optional[dict] = None
     best_metrics: dict[str, Any] = {}
+    stage1_best_metrics: dict[str, Any] = {}
 
     # ── Stage 1: Freeze backbone, train classification head ──
     logger.info("Stage 1: Training classifier head with frozen backbone (%d epochs)...", epochs_frozen)
-    for param in model.features.parameters():
-        param.requires_grad = False
-
-    optimizer = torch.optim.Adam(model.classifier.parameters(), lr=lr_head)
+    param_groups = _configure_stage_param_groups(
+        model,
+        architecture,
+        stage=1,
+        lr_head=lr_head,
+        lr_backbone=lr_backbone,
+        finetune_blocks=finetune_blocks,
+    )
+    optimizer = torch.optim.AdamW(param_groups, weight_decay=1e-4)
     for ep in range(epochs_frozen):
         model.train()
         total_loss = 0.0
@@ -419,17 +516,20 @@ def train_verifier(
             best_val_loss = val_eval["val_loss"]
             best_state_dict = {k: v.cpu().clone() for k, v in model.state_dict().items()}
             best_metrics = {**val_eval, "best_epoch": ep + 1, "best_stage": 1}
+            stage1_best_metrics = dict(best_metrics)
 
-    # ── Stage 2: Unfreeze backbone with lower learning rate ──
+    # ── Stage 2: Limited or full backbone fine-tuning with lower LR ──
     if epochs_finetune > 0:
-        logger.info("Stage 2: Fine-tuning full model (%d epochs)...", epochs_finetune)
-        for param in model.features.parameters():
-            param.requires_grad = True
-
-        optimizer = torch.optim.Adam([
-            {"params": model.features.parameters(), "lr": lr_backbone},
-            {"params": model.classifier.parameters(), "lr": lr_head * 0.5},
-        ])
+        logger.info("Stage 2: Fine-tuning (%d epochs, finetune_blocks=%d)...", epochs_finetune, finetune_blocks)
+        param_groups = _configure_stage_param_groups(
+            model,
+            architecture,
+            stage=2,
+            lr_head=lr_head,
+            lr_backbone=lr_backbone,
+            finetune_blocks=finetune_blocks,
+        )
+        optimizer = torch.optim.AdamW(param_groups, weight_decay=1e-4)
         for ep in range(epochs_finetune):
             model.train()
             total_loss = 0.0
@@ -458,15 +558,20 @@ def train_verifier(
 
     # Save checkpoint with full audit metadata
     checkpoint_data = {
+        "architecture": architecture,
+        "timm_model_name": VIT_DINO_TIMM_NAME if architecture == "vit_small_patch16_224_dino" else None,
         "model_state_dict": best_state_dict or model.state_dict(),
         "class_to_idx": CLASS_TO_IDX,
         "classes": CLASS_NAMES,
         "subtypes": SUBTYPES,
         "selection_criterion": "highest_validation_f1_then_lowest_loss",
+        "stage1_best_val_metrics": stage1_best_metrics,
         "best_val_metrics": best_metrics,
         "training_settings": {
+            "architecture": architecture,
             "epochs_frozen": epochs_frozen,
             "epochs_finetune": epochs_finetune,
+            "finetune_blocks": finetune_blocks,
             "batch_size": batch_size,
             "lr_head": lr_head,
             "lr_backbone": lr_backbone,
@@ -487,18 +592,23 @@ def train_verifier(
         },
     }
     torch.save(checkpoint_data, str(save_path))
-    logger.info("Saved best verifier checkpoint to %s (Val F1: %.4f)", save_path, best_val_f1)
+    logger.info("Saved best %s verifier checkpoint to %s (Val F1: %.4f)", architecture, save_path, best_val_f1)
     return save_path
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Train MobileNetV3-Small verifier on road crops.")
+    parser = argparse.ArgumentParser(description="Train secondary verifier (MobileNetV3-Small or ViT-Small/16 DINO) on road crops.")
     parser.add_argument("--inventory", type=Path, default=PROJECT_ROOT / "data" / "processed" / "verifier" / "verifier_manifest.csv",
                         help="Path to verifier_manifest.csv or crop_inventory.csv")
+    parser.add_argument("--architecture", choices=list(SUPPORTED_ARCHITECTURES), default="mobilenet_v3_small",
+                        help="Verifier backbone architecture")
     parser.add_argument("--output", type=Path, default=PROJECT_ROOT / "models" / "verifier" / "verifier_v2.pt",
                         help="Output checkpoint path")
     parser.add_argument("--epochs-frozen", type=int, default=5, help="Epochs for frozen backbone training")
-    parser.add_argument("--epochs-finetune", type=int, default=5, help="Epochs for fine-tuning")
+    parser.add_argument("--epochs-finetune", type=int, default=5, help="Epochs for Stage 2 fine-tuning")
+    parser.add_argument("--finetune-blocks", type=int, default=4, help="Transformer blocks to unfreeze in Stage 2 (<=0 = full backbone)")
+    parser.add_argument("--lr-head", type=float, default=1e-3, help="Learning rate for binary classification head")
+    parser.add_argument("--lr-backbone", type=float, default=1e-4, help="Learning rate for unfrozen backbone layers")
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--seed", type=int, default=42, help="Random seed for reproducibility")
     parser.add_argument("--allow-skip-invalid", action="store_true",
@@ -511,6 +621,7 @@ def main() -> None:
     train_samples, val_samples, excluded = load_dataset_splits(inv, allow_skip_invalid=args.allow_skip_invalid)
 
     print("\n--- Verifier Dataset Split Summary ---")
+    print(f"Architecture:                      {args.architecture}")
     print(f"Train samples (split='train'):     {len(train_samples)}")
     print(f"Val samples (split='val'):         {len(val_samples)}")
     print(f"Excluded (test/pilot/uncertain):   {len(excluded)}")
@@ -536,9 +647,13 @@ def main() -> None:
         train_samples=train_samples,
         val_samples=val_samples,
         output_checkpoint=args.output,
+        architecture=args.architecture,
         epochs_frozen=args.epochs_frozen,
         epochs_finetune=args.epochs_finetune,
+        finetune_blocks=args.finetune_blocks,
         batch_size=args.batch_size,
+        lr_head=args.lr_head,
+        lr_backbone=args.lr_backbone,
         seed=args.seed,
         allow_skip_invalid=args.allow_skip_invalid,
     )

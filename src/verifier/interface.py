@@ -62,6 +62,7 @@ class VerifierInterface:
         self._model = None
         self._configured = False
         self._model_version = "not_configured"
+        self.architecture = "mobilenet_v3_small"
         self._device = self._resolve_device(device)
         self.class_to_idx: dict[str, int] = {"non_pothole": 0, "pothole": 1}
         self.pothole_class_idx: int = 1
@@ -119,12 +120,14 @@ class VerifierInterface:
             from torchvision.models import mobilenet_v3_small
             import torch.nn as nn
 
-            state = torch.load(str(path), map_location="cpu")
+            state = torch.load(str(path), map_location="cpu", weights_only=False)
             class_to_idx = {"non_pothole": 0, "pothole": 1}
+            architecture = "mobilenet_v3_small"
 
             if isinstance(state, dict):
                 model_state = state.get("model_state_dict", state)
                 self._model_version = state.get("version", path.stem)
+                architecture = str(state.get("architecture") or "mobilenet_v3_small")
                 if "class_to_idx" in state and isinstance(state["class_to_idx"], dict):
                     class_to_idx = state["class_to_idx"]
                 elif "classes" in state and isinstance(state["classes"], list):
@@ -133,14 +136,21 @@ class VerifierInterface:
                 model_state = state
                 self._model_version = path.stem
 
+            self.architecture = architecture
             self.class_to_idx = class_to_idx
             self.pothole_class_idx = class_to_idx.get("pothole", 1)
 
             # Build architecture matching training
             num_classes = max(2, len(class_to_idx))
-            model = mobilenet_v3_small(weights=None)
-            in_features = model.classifier[-1].in_features
-            model.classifier[-1] = nn.Linear(in_features, num_classes)
+            if architecture == "vit_small_patch16_224_dino":
+                import timm
+
+                timm_name = state.get("timm_model_name") or "vit_small_patch16_224.dino"
+                model = timm.create_model(timm_name, pretrained=False, num_classes=num_classes)
+            else:
+                model = mobilenet_v3_small(weights=None)
+                in_features = model.classifier[-1].in_features
+                model.classifier[-1] = nn.Linear(in_features, num_classes)
 
             model.load_state_dict(model_state)
             model.eval()
@@ -148,8 +158,8 @@ class VerifierInterface:
             self._model = model
             self._configured = True
             logger.info(
-                "Verifier loaded from %s (device=%s, pothole_idx=%d, classes=%s)",
-                path, self._device, self.pothole_class_idx, self.class_to_idx,
+                "Verifier loaded from %s (arch=%s, device=%s, pothole_idx=%d, classes=%s)",
+                path, self.architecture, self._device, self.pothole_class_idx, self.class_to_idx,
             )
         except Exception as exc:
             logger.warning("Failed to load verifier from %s: %s", path, exc)

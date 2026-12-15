@@ -99,34 +99,42 @@ def predict_frame_detections(
     for rect in rects:
         rx1, ry1, rx2, ry2 = rect
         sub_bgr = frame_bgr[ry1:ry2, rx1:rx2]
-        results = model.predict(
-            sub_bgr,
-            conf=conf,
-            iou=iou,
-            imgsz=imgsz,
-            device=device,
-            verbose=False,
-        )
-        rect_preds: list[dict[str, Any]] = []
-        for r in results:
-            if r.boxes is None:
-                continue
-            for box in r.boxes:
-                cls_id = int(box.cls[0].item()) if hasattr(box.cls[0], "item") else int(box.cls[0])
-                if cls_id != target_class_id:
+        if hasattr(model, "predict_bgr"):
+            rect_preds = model.predict_bgr(
+                sub_bgr,
+                conf=conf,
+                iou=iou,
+                target_class_id=target_class_id,
+            )
+        else:
+            results = model.predict(
+                sub_bgr,
+                conf=conf,
+                iou=iou,
+                imgsz=imgsz,
+                device=device,
+                verbose=False,
+            )
+            rect_preds = []
+            for r in results:
+                if r.boxes is None:
                     continue
-                b_conf = float(box.conf[0].item()) if hasattr(box.conf[0], "item") else float(box.conf[0])
-                xyxy = box.xyxy[0].tolist() if hasattr(box.xyxy[0], "tolist") else list(box.xyxy[0])
-                rect_preds.append(
-                    {
-                        "x1": float(xyxy[0]),
-                        "y1": float(xyxy[1]),
-                        "x2": float(xyxy[2]),
-                        "y2": float(xyxy[3]),
-                        "conf": b_conf,
-                        "class_id": cls_id,
-                    }
-                )
+                for box in r.boxes:
+                    cls_id = int(box.cls[0].item()) if hasattr(box.cls[0], "item") else int(box.cls[0])
+                    if cls_id != target_class_id:
+                        continue
+                    b_conf = float(box.conf[0].item()) if hasattr(box.conf[0], "item") else float(box.conf[0])
+                    xyxy = box.xyxy[0].tolist() if hasattr(box.xyxy[0], "tolist") else list(box.xyxy[0])
+                    rect_preds.append(
+                        {
+                            "x1": float(xyxy[0]),
+                            "y1": float(xyxy[1]),
+                            "x2": float(xyxy[2]),
+                            "y2": float(xyxy[3]),
+                            "conf": b_conf,
+                            "class_id": cls_id,
+                        }
+                    )
         # Map boxes back to original-frame coords without pre-NMS distortion across tiles
         merged_raw.extend(map_predictions_to_original(rect_preds, rect, nms_iou_thresh=1.01))
 

@@ -49,6 +49,12 @@ results/reports/*
 !results/reports/.gitkeep
 !results/reports/*.md
 !results/reports/*.json
+!results/reports/visuals/
+results/reports/visuals/*
+!results/reports/visuals/comparison_4way_metrics.png
+!results/reports/visuals/vit_precision_recall_tradeoff.png
+!results/reports/visuals/verifier_architecture_comparison.png
+!results/reports/visuals/qualitative_hard_negatives.png
 results/*.db
 results/*.db-*
 configs/dashboard_settings.json

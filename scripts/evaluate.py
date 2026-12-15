@@ -25,6 +25,10 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from src.detector.faster_rcnn import (
+    is_faster_rcnn_checkpoint,
+    load_faster_rcnn_checkpoint,
+)
 from src.detector.inference import predict_frame_detections
 from src.preprocessing.roi import (
     DEFAULT_SOURCE_ROIS,
@@ -246,7 +250,16 @@ def run_original_space_evaluation(
     if not rows:
         raise ValueError(f"No rows found for split='{split}' in {chosen_manifest}")
 
-    model = YOLO(str(model_path))
+    if is_faster_rcnn_checkpoint(model_path, ckpt_meta):
+        model = load_faster_rcnn_checkpoint(
+            model_path,
+            device=resolved_dev,
+            conf_floor=conf_floor,
+            nms_iou=nms_iou,
+            imgsz=resolved_imgsz,
+        )
+    else:
+        model = YOLO(str(model_path))
     preds_by_image: dict[str, list[dict[str, Any]]] = {}
     gt_by_image: dict[str, list[tuple[float, float, float, float]]] = {}
     sources_by_key: dict[str, str] = {}

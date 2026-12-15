@@ -95,24 +95,30 @@ All curated profiles enforce source/video/sequence split isolation, freeze immut
 .venv\Scripts\python.exe scripts/validate_dataset.py
 ```
 
-### 3. Train Stage 1 Detector (YOLO11 / YOLO26)
-[`scripts/train_detector.py`](scripts/train_detector.py) enforces COCO-base initialization (blocking accidental fine-tuned weight chaining unless `--allow-finetuned-init` is passed), explicitly passes `AdamW` + `lr0=0.001` (preventing `optimizer=auto` overrides), and writes a companion `<checkpoint>.meta.json` recording preprocessing profile, `source_rois`, `tile_wide_roi`, frozen manifest checksum, and hyperparameters:
+### 3. Train Stage 1 Detectors (YOLO11 / YOLO26 & Faster R-CNN ResNet-50-FPN)
+[`scripts/train_detector.py`](scripts/train_detector.py) enforces COCO-base initialization (blocking accidental fine-tuned weight chaining unless `--allow-finetuned-init` is passed), explicitly passes `AdamW` + `lr0=0.001` (preventing `optimizer=auto` overrides), and writes a companion `<checkpoint>.meta.json` recording preprocessing profile, `source_rois`, `tile_wide_roi`, frozen manifest checksum, and hyperparameters. [`scripts/train_faster_rcnn.py`](scripts/train_faster_rcnn.py) trains Torchvision Faster R-CNN (`fasterrcnn_resnet50_fpn`) on the exact same staged `data/processed/detector/` split with identical provenance sidecars:
 ```powershell
-# Dry-run check (verifies CUDA device, base weights hash, split counts, and hyperparameters)
+# Dry-run checks (verify CUDA device, base weights, split counts, and hyperparameters)
 .venv\Scripts\python.exe scripts/train_detector.py --dry-run
+.venv\Scripts\python.exe scripts/train_faster_rcnn.py --dry-run
 
 # Train YOLO11n or YOLO26x on GPU
-.venv\Scripts\python.exe scripts/train_detector.py --model models/detector/yolo11n.pt --batch 16 --device 0 --experiment-name yolo11n_exp_f_tiled_960 --output models/detector/yolo11n_exp_f_tiled.pt
+.venv\Scripts\python.exe scripts/train_detector.py --model models/detector/yolo11n.pt --batch 16 --device 0 --experiment-name yolo11n_exp_f_roi_960 --experiment-profile exp_f_balanced_50_50 --output models/detector/yolo11n_exp_f.pt
 .venv\Scripts\python.exe scripts/train_detector.py --model models/detector/yolo26x.pt --batch 8 --device 0 --experiment-name yolo26x_exp_f_tiled_960 --output models/detector/yolo26x_exp_f_tiled.pt
+
+# Train Faster R-CNN (ResNet-50-FPN) on identical exp_f_balanced_50_50 split
+.venv\Scripts\python.exe scripts/train_faster_rcnn.py --experiment-name fasterrcnn_exp_f_960 --experiment-profile exp_f_balanced_50_50 --output models/detector/fasterrcnn_exp_f.pt --epochs 30 --patience 10 --batch 8 --imgsz 960 --lr 1e-4 --seed 42
 ```
 
-### 4. Evaluate Fairly in Original-Image Space
-[`scripts/evaluate.py`](scripts/evaluate.py) `--original-space` reads each checkpoint's `.meta.json` and frozen manifest, runs matching `full_frame` / `roi` / `roi_tiled` inference, maps/NMS-merges tile predictions back to uncropped coordinates, computes confidence-ranked `mAP50` and `mAP50-95` down to `conf_floor=0.001` separately from fixed operating-threshold (`conf=0.25`) P/R/F1/FP-per-image, and updates [`results/reports/experiment_comparison.md`](results/reports/experiment_comparison.md):
+### 4. Evaluate Fairly in Original-Image Space & 4-Way Comparison
+[`scripts/evaluate.py`](scripts/evaluate.py) `--original-space` supports both Ultralytics YOLO and Torchvision Faster R-CNN checkpoints, reading `.meta.json` and frozen manifests to compute confidence-ranked `mAP50`/`mAP50-95` down to `conf_floor=0.001` separately from fixed operating-threshold P/R/F1/FP-per-image, and updates [`results/reports/experiment_comparison.md`](results/reports/experiment_comparison.md). For the controlled 4-way comparative evaluation (`YOLO11n` vs. `Faster R-CNN` +/- `ViT-Small/16 DINO`) and report figures:
 ```powershell
-.venv\Scripts\python.exe scripts/evaluate.py --original-space --model models/detector/yolo26x_balanced_v1.pt --split val
+.venv\Scripts\python.exe scripts/evaluate.py --original-space --model models/detector/yolo11n_exp_f.pt --split val
+.venv\Scripts\python.exe scripts/evaluate_comparison.py
+.venv\Scripts\python.exe scripts/generate_comparison_figures.py
 ```
 
-### 5. Mine Hard Negatives & Train Stage 2 Verifier (MobileNetV3-Small)
+### 5. Mine Hard Negatives & Train Stage 2 Verifier (`MobileNetV3-Small` / `ViT-Small/16 DINO`)
 ```powershell
 # Optional: mine additional false-positive crops strictly from the training split
 .venv\Scripts\python.exe scripts/mine_hard_negatives.py --model models/detector/yolo26x_balanced_v1.pt
@@ -120,6 +126,9 @@ All curated profiles enforce source/video/sequence split isolation, freeze immut
 # Dry-run split hygiene verification & two-stage training (head frozen -> fine-tune)
 .venv\Scripts\python.exe scripts/train_verifier.py --dry-run
 .venv\Scripts\python.exe scripts/train_verifier.py --epochs-frozen 5 --epochs-finetune 10 --batch-size 32 --seed 42
+
+# Train ViT-Small/16 DINO secondary verifier (vit_small_patch16_224.dino via timm)
+.venv\Scripts\python.exe -m src.verifier.train --architecture vit_small_patch16_224_dino --output models/verifier/vit_small_dino_v1.pt --epochs-frozen 8 --epochs-finetune 8 --finetune-blocks 4 --lr-head 1e-3 --lr-backbone 5e-5 --batch-size 32 --seed 42
 ```
 
 ### 6. End-to-End Video Inference & Inspection Dashboards
@@ -145,6 +154,12 @@ Both [`scripts/analyze_video.py`](scripts/analyze_video.py) and [`dashboard/app.
   - Held-out Test (`180` crops): `Accuracy=0.9278`, `Precision=0.9477`, `Recall=0.9667`, **`F1=0.9571`**.
 - **Final Held-Out Test Check (`113` images / `150` GT boxes, `yolo26x_balanced_v1 @ 0.25` + `verifier_v2 @ 0.50`):**
   - Detector `mAP50=0.1057`, `mAP50-95=0.0369`; Two-stage operating point: `TP=36`, `FP=173`, `FN=114`, `Precision=0.1722`, `Recall=0.2400`, `F1=0.2006`.
+- **Comparative Extension (`YOLO11n` vs. `Faster R-CNN ResNet-50-FPN` +/- `ViT-Small/16 DINO`, `exp_f_balanced_50_50`):** See [`results/reports/comparative_evaluation_report.md`](results/reports/comparative_evaluation_report.md) and [`results/reports/visuals/`](results/reports/visuals/).
+  - `(A) YOLO11n alone` (`det=0.20`): `mAP50=0.1074`, `P=0.2222`, `R=0.1867`, `F1=0.2029` (`145.9 ms/img`, `5.26 MB`).
+  - `(B) Faster R-CNN alone` (`det=0.80`): `mAP50=0.1115`, `P=0.2194`, `R=0.2267`, `F1=0.2230` (`121.3 ms/img`, `158.04 MB`).
+  - `(C) YOLO11n + ViT-Small/16` (`det=0.20, vit=0.70`): `P=0.2348`, `R=0.1800`, `F1=0.2038` (removes `10/98` FPs; `RDD2022 USA` F1 `0.4828 -> 0.5185`).
+  - `(D) Faster R-CNN + ViT-Small/16` (`det=0.80, vit=0.90`): `P=0.2215`, `R=0.2200`, `F1=0.2207` (shared `vit=0.70`: `F1=0.2252`, `0` TPs lost).
+  - **ViT-Small/16 DINO Verifier (`vit_small_dino_v1.pt`):** `val F1=0.9609` (`221` crops), `test Acc=0.9333 / F1=0.9605` (`180` crops).
 
 ---
 
